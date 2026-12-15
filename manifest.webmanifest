@@ -1,13 +1,13 @@
 {
-  "name": "文書エディタ",
-  "short_name": "文書エディタ",
-  "description": "Wordに似たワープロ（オフラインで使える試作品）",
+  "name": "Beyond",
+  "short_name": "Beyond",
+  "description": "書く・描く・伝わる。Wordを超えるワープロ（オフラインで使える試作品）",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#185abd",
+  "theme_color": "#C2255C",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
