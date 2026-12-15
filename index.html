@@ -22181,8 +22181,9 @@ const VTBL=/(表|一覧|リスト|テーブル)(に|を)(して|まとめて|作
 const DMSG={not_granted:'マイクの使用が許可されていません',unavailable:'この言語・環境では音声入力を使えません',rate_limited:'少し待ってからもう一度お試しください',upstream_error:'音声入力でエラーが起きました（音声入力には通常ネット接続が必要です。キーボードのマイクならオフラインでも使えます）',time_limit:'60分経ったので音声入力を止めました',dismissed:'音声入力をキャンセルしました'};
 dicP.then(d=>{
   if(!d)return;dic=d;$('#dicGrp').style.display='';$('#aiMic').style.display='';
-  d.onPartial(({text})=>{const b=$('#dicBub');b.textContent=text;b.classList.toggle('on',!!text)});
+  d.onPartial(({text})=>{if(window.__oaDict)return;const b=$('#dicBub');b.textContent=text;b.classList.toggle('on',!!text)});
   d.onFinal(({text})=>{
+    if(window.__oaDict)return;
     $('#dicBub').classList.remove('on');
     if(dicTarget==='ai'){const q=$('#aiQ');q.value=(q.value+(text||'')).replace(/^\s+/,'');return}
     if(/^ip/.test(dicTarget)){ipBuf+=(text||'');return}
@@ -22217,7 +22218,7 @@ dicP.then(d=>{
       insertDict(out,lg||null);dSess='';toast('翻訳を入れました：'+out.slice(0,40));if(lg){const keep=T.speak;T.speak=true;speakTr(out,lg);T.speak=keep}
     }catch(e){trFail(e);insertDict(full);dSess=''}
   }
-  d.onState(({state,reason})=>{
+  d.onState(({state,reason})=>{if(window.__oaDict)return;
     const on=state!=='idle';$('#micBtn').classList.toggle('rec',on&&dicTarget==='ed');$('#ipMe').classList.toggle('rec',on&&dicTarget==='ipMe');$('#ipYou').classList.toggle('rec',on&&dicTarget==='ipYou');$('#ipAuto').classList.toggle('rec',on&&dicTarget==='ipAuto');$('#ipAuto b').textContent=on&&dicTarget==='ipAuto'?(state==='listening'?'聞いています…（終わったらもう一度押す）':'準備中…'):'話す（どちらの方も・言語は自動で聞き分け）';
     if(!on&&/^ip/.test(dicTarget)){const who=dicTarget;dicTarget='ed';const t=ipBuf.trim();ipBuf='';if(t)ipProcess(who,t);else if(reason==='stopped'||reason==='viewer_stopped')$('#ipSt').textContent='聞き取れませんでした。もう一度どうぞ'}$('#aiMic').classList.toggle('rec',on&&dicTarget==='ai');
     if(!on&&dicTarget==='ai'&&(reason==='stopped'||reason==='viewer_stopped')&&$('#aiQ').value.trim())setTimeout(()=>$('#aiForm').requestSubmit(),50);
@@ -23163,6 +23164,7 @@ document.fonts&&document.fonts.ready.then(()=>{setZoom(zoom);stats()});
 #oaP .step{font-weight:700;margin:12px 0 4px;color:light-dark(#185abd,#7fb0ff)}
 #oaP .row2{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 #oaP .note{font-size:12px;color:var(--mut);line-height:1.6}
+#oaMic.rec{background:#d13438;border-color:#d13438}
 #oaP select,#oaP input[type=text]{height:36px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:16px;background:light-dark(#fff,#1f1f1f);color:var(--ink);width:100%}
 @media print{#offAiTop,#offAiFab{display:none!important}}`;
   document.head.appendChild(st);
@@ -23170,7 +23172,8 @@ document.fonts&&document.fonts.ready.then(()=>{setZoom(zoom);stats()});
   const dlg=document.createElement('div');dlg.className='dlg';dlg.id='oaP';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');
   dlg.innerHTML=`<div class="box"><h3>AIに頼む（スマホのAIを使います）</h3><div class="in">
     <div id="oaTgt" class="note"></div>
-    <div class="step">① 何をしますか？</div>
+    <div class="step">① 何をしますか？（声でも頼めます）</div>
+    <div class="row2" id="oaVoiceRow" style="display:none;margin-bottom:8px"><button class="btn pri" id="oaMic" type="button" style="height:46px;font-size:16px"><span class="ms" style="vertical-align:-4px">mic</span> 声で頼む</button><span id="oaMicSt" class="note" style="align-self:center">例：「要約して」「インドネシア語に翻訳して」「表にして」</span></div>
     <div class="acts3" id="oaActs">${ACTS.map(a=>`<button type="button" data-k="${a[0]}">${a[1]}</button>`).join('')}</div>
     <div id="oaLangRow" style="display:none"><select id="oaLang">${LANGS.map(l=>`<option value="${l[0]}">${l[0]}</option>`).join('')}</select></div>
     <div id="oaFreeRow" style="display:none"><input type="text" id="oaFree" placeholder="例：もっと短く　／　主人公の名前を考えて"></div>
@@ -23178,8 +23181,9 @@ document.fonts&&document.fonts.ready.then(()=>{setZoom(zoom);stats()});
     <div class="row2"><button class="btn pri" id="oaRun" type="button" style="display:none">この端末のAIで実行</button><button class="btn pri" id="oaShare" type="button">AIアプリに送る</button><button class="btn" id="oaCopy" type="button">お願いをコピー</button></div>
     <div class="note" id="oaHow">共有画面で Gemini・ChatGPT・Claude などのAIアプリを選んでください。AIの答えが出たら、答えをコピーしてここに戻ります。</div>
     <div class="step">③ AIの答えを貼り付けて反映</div>
+    <label class="note" id="oaSpkRow" style="display:none;margin-bottom:4px"><input type="checkbox" id="oaSpk"> 答えを声で読み上げる</label>
     <textarea id="oaAns" placeholder="ここにAIの答えを貼り付けます"></textarea>
-    <div class="row2"><button class="btn" id="oaPaste" type="button">コピーした答えを貼り付け</button><button class="btn pri" id="oaRep" type="button">選んだ部分と置き換え</button><button class="btn" id="oaIns" type="button">カーソル位置に入れる</button><button class="btn" id="oaTbl" type="button">表として入れる</button></div>
+    <div class="row2"><button class="btn" id="oaPaste" type="button">コピーした答えを貼り付け</button><button class="btn pri" id="oaRep" type="button">選んだ部分と置き換え</button><button class="btn" id="oaIns" type="button">カーソル位置に入れる</button><button class="btn" id="oaTbl" type="button">表として入れる</button><button class="btn" id="oaListen" type="button" style="display:none">答えを聞く</button></div>
   </div><div class="acts"><button class="btn" id="oaClose" type="button">閉じる</button></div></div>`;
   document.body.appendChild(dlg);
 
@@ -23243,6 +23247,47 @@ document.fonts&&document.fonts.ready.then(()=>{setZoom(zoom);stats()});
     let n=range?range.endContainer:null;while(n&&n.parentNode!==ed)n=n.parentNode;
     if(n)n.after(tpl.content);else ed.append(tpl.content);changed();dlg.classList.remove('on');toast('表として入れました（表計算タブで合計やグラフも作れます）',5000);
   };
+  /* 声で頼む・答えを読み上げる */
+  const LCODE={'英語':'en-US','中国語（簡体字）':'zh-CN','中国語（繁体字）':'zh-TW','韓国語':'ko-KR','スペイン語':'es-ES','フランス語':'fr-FR','ドイツ語':'de-DE','ポルトガル語':'pt-BR','ベトナム語':'vi-VN','インドネシア語':'id-ID','タイ語':'th-TH','日本語':'ja-JP'};
+  let dic=null,tts=null,vbuf='',listening=false;
+  const C=window.claude;
+  if(C&&C.use){
+    C.use('dictation').then(d=>{if(!d)return;dic=d;$('#oaVoiceRow').style.display='';
+      d.onPartial(({text})=>{if(listening&&text)$('#oaMicSt').textContent='聞いています：'+text});
+      d.onFinal(({text})=>{if(listening)vbuf+=text});
+      d.onState(({state})=>{const on=state!=='idle';if(!listening)return;$('#oaMic').classList.toggle('rec',on);$('#oaMic').lastChild.textContent=on?' 話し終えたら押す':' 声で頼む';if(!on){listening=false;window.__oaDict=false;handleVoice(vbuf.trim());vbuf=''}});
+    });
+    C.use('tts').then(t=>{if(!t)return;tts=t;$('#oaSpkRow').style.display='';$('#oaListen').style.display='';try{$('#oaSpk').checked=localStorage.getItem('wp-oa-spk')==='1'}catch(e){}});
+  }
+  $('#oaSpk')&&($('#oaSpk').onchange=e=>{try{localStorage.setItem('wp-oa-spk',e.target.checked?'1':'0')}catch(_){}});
+  $('#oaMic').onclick=()=>{
+    if(!dic)return;
+    if(listening){dic.stop();return}
+    if(tts&&tts.active())tts.stop();
+    listening=true;window.__oaDict=true;vbuf='';$('#oaMicSt').textContent='どうぞお話しください…';
+    dic.start({language:'ja'}).catch(e=>{listening=false;window.__oaDict=false;$('#oaMicSt').textContent=e&&e.code==='not_granted'?'マイクの使用が許可されていません':'音声を聞き取れませんでした（音声入力には通常ネット接続が必要です）'});
+  };
+  function handleVoice(t){
+    if(!t){$('#oaMicSt').textContent='聞き取れませんでした。もう一度どうぞ';return}
+    let k='free';
+    if(/翻訳|訳して|訳す/.test(t)){k='tr';const hit=Object.keys(LCODE).find(n=>t.includes(n.replace(/（.*/,'')));if(hit)$('#oaLang').value=hit}
+    else if(/要約|まとめて/.test(t))k='sum';else if(/校正|誤字|脱字/.test(t))k='fix';else if(/表に|一覧/.test(t))k='table';
+    else if(/続き/.test(t))k='cont';else if(/丁寧|敬語/.test(t))k='polite';else if(/箇条書き/.test(t))k='bullet';
+    else if(/アイデア|展開/.test(t))k='idea';else if(/読みやすく/.test(t))k='read';
+    act=k;if(k==='free')$('#oaFree').value=t;refresh();
+    const name=(ACTS.find(a=>a[0]===k)||[])[1];
+    $('#oaMicSt').textContent=`「${t}」→ ${name}${k==='tr'?'（'+$('#oaLang').value+'）':''}`;
+    if(lm())$('#oaRun').click();else toast('「AIアプリに送る」を押してください',4000);
+  }
+  function guessLang(t){if(act==='tr')return LCODE[$('#oaLang').value];if(/[぀-ヿ]/.test(t))return 'ja-JP';if(/[가-힯]/.test(t))return 'ko-KR';if(/[฀-๿]/.test(t))return 'th-TH';if(/[一-鿿]/.test(t))return 'zh-CN';return undefined}
+  function speak(t){
+    if(!tts||!t)return;
+    const lines=t.split(/\n+/).map(x=>x.replace(/^[|\s*#・-]+/,'').replace(/\|/g,'、').trim()).filter(Boolean).slice(0,60).map(x=>({text:x,language:guessLang(x)}));
+    tts.speak(lines).catch(()=>{});
+  }
+  $('#oaListen').onclick=()=>{if(tts&&tts.active()){tts.stop();return}speak(answer())};
+  const _paste=$('#oaPaste').onclick;$('#oaPaste').onclick=async()=>{await _paste();if($('#oaSpk')&&$('#oaSpk').checked)speak(answer())};
+  const _run=$('#oaRun').onclick;$('#oaRun').onclick=async()=>{await _run();if($('#oaSpk')&&$('#oaSpk').checked&&answer()&&!/考えています/.test(answer()))speak(answer())};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on')){e.preventDefault();dlg.classList.remove('on')}});
 })();
 
