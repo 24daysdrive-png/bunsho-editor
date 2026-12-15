@@ -23119,6 +23119,135 @@ document.fonts&&document.fonts.ready.then(()=>{setZoom(zoom);stats()});
 }
 </script>
 <script>
+/* オフライン版・スマホ版：本人の端末のAI（AIアプリ／Chrome内蔵AI）に頼む */
+(function(){
+  const $=s=>document.querySelector(s);
+  const ed=$('#ed');if(!ed)return;
+  let saved=null,lastRange=null;
+  document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&ed.contains(s.anchorNode))saved=s.getRangeAt(0).cloneRange()});
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const toast=(m,ms=3200)=>{const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),ms)};
+  const changed=()=>ed.dispatchEvent(new Event('input',{bubbles:true}));
+  const docText=()=>ed.innerText.replace(/​/g,'').replace(/\n{3,}/g,'\n\n').trim();
+
+  const LANGS=[['英語','English'],['中国語（簡体字）','Simplified Chinese'],['中国語（繁体字）','Traditional Chinese'],['韓国語','Korean'],['スペイン語','Spanish'],['フランス語','French'],['ドイツ語','German'],['ポルトガル語','Portuguese'],['ベトナム語','Vietnamese'],['インドネシア語','Indonesian'],['タイ語','Thai'],['日本語','Japanese']];
+  const ACTS=[
+    ['sum','要約','次の文章を、要点が分かるように3〜6行で要約してください。答えだけを書いてください。'],
+    ['fix','校正','次の文章の誤字脱字・文法・表記ゆれを直した文章だけを返してください。意味や文体は変えないでください。'],
+    ['read','読みやすく','次の文章を、意味を変えずに読みやすく整えた文章だけを返してください。'],
+    ['polite','丁寧な文に','次の文章を、丁寧な「です・ます」調（必要なら敬語）に書き換えた文章だけを返してください。'],
+    ['bullet','箇条書きに','次の文章の内容を、行頭に「・」を付けた箇条書きに整理して、それだけを返してください。'],
+    ['cont','続きを書く','次の文章の流れと文体に合わせて、続きを1〜3段落書いてください。続きの文章だけを返してください。'],
+    ['idea','展開のアイデア','次の文章（物語やプロットならその筋）について、この先の展開や改善のアイデアを5つ、短い説明付きで挙げてください。'],
+    ['table','一覧表に','次の文章から情報を読み取り、一覧表にしてください。1行目を見出しにして、列は「|」で区切った表（Markdownの表）だけを返してください。数値は単位を見出しに書き、数字だけを入れてください。'],
+    ['tr','翻訳',null],
+    ['free','自由に頼む',null],
+  ];
+
+  /* 画面：上部ボタンと右下ボタン */
+  const top=$('#btnSaveTop');
+  const b1=document.createElement('button');b1.id='offAiTop';b1.title='スマホのAIに頼む';b1.innerHTML='<span class="ms">auto_awesome</span><span>AI</span>';
+  top.parentNode.insertBefore(b1,top);
+  const fab=document.createElement('button');fab.id='offAiFab';fab.title='スマホのAIに頼む';fab.innerHTML='<span class="ms">auto_awesome</span><span>AI</span>';
+  ($('#work')||document.body).appendChild(fab);
+
+  const st=document.createElement('style');st.textContent=`
+#top #offAiTop{background:#fff;color:#185abd;font-weight:700;padding:0 12px 0 9px}#top #offAiTop .ms{color:#185abd}
+#offAiFab{position:fixed;right:14px;bottom:40px;z-index:12;height:48px;padding:0 16px 0 12px;border-radius:24px;border:0;background:#185abd;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;box-shadow:0 6px 20px #185abd66}
+#offAiFab .ms{font-size:22px;width:22px}
+#oaP .box{width:min(560px,100%)}
+#oaP .acts3{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin:6px 0 10px}
+#oaP .acts3 button{border:1px solid var(--line);background:light-dark(#fff,#1f1f1f);border-radius:8px;padding:9px 6px;font-size:13.5px;cursor:pointer}
+#oaP .acts3 button.on{border-color:#185abd;background:light-dark(#e8f0fe,#21364f);font-weight:700}
+#oaP textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px;background:light-dark(#fff,#1f1f1f);color:var(--ink);resize:vertical}
+#oaP .step{font-weight:700;margin:12px 0 4px;color:light-dark(#185abd,#7fb0ff)}
+#oaP .row2{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#oaP .note{font-size:12px;color:var(--mut);line-height:1.6}
+#oaP select,#oaP input[type=text]{height:36px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:16px;background:light-dark(#fff,#1f1f1f);color:var(--ink);width:100%}
+@media print{#offAiTop,#offAiFab{display:none!important}}`;
+  document.head.appendChild(st);
+
+  const dlg=document.createElement('div');dlg.className='dlg';dlg.id='oaP';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');
+  dlg.innerHTML=`<div class="box"><h3>AIに頼む（スマホのAIを使います）</h3><div class="in">
+    <div id="oaTgt" class="note"></div>
+    <div class="step">① 何をしますか？</div>
+    <div class="acts3" id="oaActs">${ACTS.map(a=>`<button type="button" data-k="${a[0]}">${a[1]}</button>`).join('')}</div>
+    <div id="oaLangRow" style="display:none"><select id="oaLang">${LANGS.map(l=>`<option value="${l[0]}">${l[0]}</option>`).join('')}</select></div>
+    <div id="oaFreeRow" style="display:none"><input type="text" id="oaFree" placeholder="例：もっと短く　／　主人公の名前を考えて"></div>
+    <div class="step">② AIに送る</div>
+    <div class="row2"><button class="btn pri" id="oaRun" type="button" style="display:none">この端末のAIで実行</button><button class="btn pri" id="oaShare" type="button">AIアプリに送る</button><button class="btn" id="oaCopy" type="button">お願いをコピー</button></div>
+    <div class="note" id="oaHow">共有画面で Gemini・ChatGPT・Claude などのAIアプリを選んでください。AIの答えが出たら、答えをコピーしてここに戻ります。</div>
+    <div class="step">③ AIの答えを貼り付けて反映</div>
+    <textarea id="oaAns" placeholder="ここにAIの答えを貼り付けます"></textarea>
+    <div class="row2"><button class="btn" id="oaPaste" type="button">コピーした答えを貼り付け</button><button class="btn pri" id="oaRep" type="button">選んだ部分と置き換え</button><button class="btn" id="oaIns" type="button">カーソル位置に入れる</button><button class="btn" id="oaTbl" type="button">表として入れる</button></div>
+  </div><div class="acts"><button class="btn" id="oaClose" type="button">閉じる</button></div></div>`;
+  document.body.appendChild(dlg);
+
+  let act='sum',range=null;
+  const lm=()=>self.LanguageModel||(self.ai&&self.ai.languageModel)||null;
+  const selText=()=>range&&!range.collapsed?range.toString():'';
+  function prompt(){
+    const t=selText()||docText();
+    const a=ACTS.find(x=>x[0]===act);
+    let ins=a[2];
+    if(act==='tr')ins=`次の文章を${$('#oaLang').value}に翻訳してください。訳文だけを返してください。`;
+    if(act==='free')ins=($('#oaFree').value.trim()||'次の文章について手伝ってください。')+'（答えだけを書いてください）';
+    return `${ins}\n\n---\n${t.slice(0,20000)}`;
+  }
+  function refresh(){
+    document.querySelectorAll('#oaActs button').forEach(b=>b.classList.toggle('on',b.dataset.k===act));
+    $('#oaLangRow').style.display=act==='tr'?'':'none';$('#oaFreeRow').style.display=act==='free'?'':'none';
+    $('#oaTbl').style.display=act==='table'?'':'none';
+    const s=selText();$('#oaTgt').textContent=s?`対象：選んだ部分（${s.replace(/\s/g,'').length}文字）`:'対象：文書全体（一部だけにしたいときは、先にその部分を選んでから開いてください）';
+  }
+  function open(){
+    range=saved?saved.cloneRange():null;
+    $('#oaRun').style.display=lm()?'':'none';
+    refresh();dlg.classList.add('on');
+  }
+  b1.onclick=open;fab.onclick=open;
+  b1.addEventListener('mousedown',e=>e.preventDefault());fab.addEventListener('mousedown',e=>e.preventDefault());
+  document.querySelectorAll('#oaActs button').forEach(b=>b.onclick=()=>{act=b.dataset.k;refresh()});
+  $('#oaClose').onclick=()=>dlg.classList.remove('on');
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('on')});
+  $('#oaShare').onclick=async()=>{
+    const p=prompt();
+    if(navigator.share){try{await navigator.share({text:p});return}catch(e){if(e&&e.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(p);toast('お願いをコピーしました。AIアプリに貼り付けてください',5000)}catch(e){toast('この端末では送れませんでした。「お願いをコピー」をお試しください')}
+  };
+  $('#oaCopy').onclick=async()=>{try{await navigator.clipboard.writeText(prompt());toast('お願いをコピーしました。AIアプリに貼り付けてください',5000)}catch(e){toast('コピーできませんでした')}};
+  $('#oaPaste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t){$('#oaAns').value=t;toast('貼り付けました')}else toast('コピーされた文字がありません')}catch(e){toast('貼り付けを許可するか、答えの欄を長押しして貼り付けてください',5000)}};
+  $('#oaRun').onclick=async()=>{
+    const L=lm();if(!L)return;$('#oaRun').disabled=true;$('#oaAns').value='この端末のAIが考えています…';
+    try{
+      const avail=L.availability?await L.availability():'available';
+      if(avail==='unavailable')throw new Error('unavailable');
+      const s=await (L.create?L.create():L.createTextSession());
+      const r=await s.prompt(prompt());$('#oaAns').value=String(r).trim();
+    }catch(e){$('#oaAns').value='';toast('この端末のAIは使えませんでした。「AIアプリに送る」をお使いください',5000)}
+    finally{$('#oaRun').disabled=false}
+  };
+  const answer=()=>$('#oaAns').value.replace(/^\s*```[a-z]*\n?|\n?```\s*$/g,'').trim();
+  function place(r){ed.focus({preventScroll:true});const s=getSelection();s.removeAllRanges();if(r){s.addRange(r)}else{const x=document.createRange();x.selectNodeContents(ed);x.collapse(false);s.addRange(x)}}
+  const toHtml=t=>t.split('\n').map(l=>`<p>${esc(l.replace(/^\s*[*#]+\s*/,'').replace(/\*\*(.+?)\*\*/g,'$1'))||'<br>'}</p>`).join('');
+  $('#oaRep').onclick=()=>{const a=answer();if(!a){toast('答えを貼り付けてください');return}if(!range||range.collapsed){toast('置き換える部分が選ばれていません。「カーソル位置に入れる」を使ってください');return}
+    place(range);document.execCommand(a.includes('\n')?'insertHTML':'insertText',false,a.includes('\n')?toHtml(a):a);changed();dlg.classList.remove('on');toast('置き換えました')};
+  $('#oaIns').onclick=()=>{const a=answer();if(!a){toast('答えを貼り付けてください');return}const r=range?range.cloneRange():null;if(r)r.collapse(false);place(r);document.execCommand('insertHTML',false,toHtml(a));changed();dlg.classList.remove('on');toast('入れました')};
+  $('#oaTbl').onclick=()=>{
+    const a=answer();const lines=a.split('\n').map(l=>l.trim()).filter(l=>l.includes('|')||l.includes('\t'));
+    const rows=lines.filter(l=>!/^\|?\s*:?-{2,}/.test(l)).map(l=>(l.includes('|')?l.replace(/^\|/,'').replace(/\|$/,'').split('|'):l.split('\t')).map(c=>c.trim()));
+    if(rows.length<2){toast('表の形の答えが見つかりません。「カーソル位置に入れる」をお使いください',5000);return}
+    const C=Math.max(...rows.map(r=>r.length));
+    let h='<table><tbody>'+rows.map((r,i)=>'<tr>'+Array.from({length:C},(_,j)=>{const v=r[j]||'';return i===0?`<td style="background-color:#d9e2f3"><b>${esc(v)}</b></td>`:`<td>${esc(v)||'<br>'}</td>`}).join('')+'</tr>').join('')+'</tbody></table><p><br></p>';
+    const tpl=document.createElement('template');tpl.innerHTML=h;
+    let n=range?range.endContainer:null;while(n&&n.parentNode!==ed)n=n.parentNode;
+    if(n)n.after(tpl.content);else ed.append(tpl.content);changed();dlg.classList.remove('on');toast('表として入れました（表計算タブで合計やグラフも作れます）',5000);
+  };
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on')){e.preventDefault();dlg.classList.remove('on')}});
+})();
+
+</script>
+<script>
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById('installBtn');if(b)b.style.display=''});
