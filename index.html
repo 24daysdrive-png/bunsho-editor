@@ -23292,6 +23292,7 @@ document.fonts&&document.fonts.ready.then(()=>{setZoom(zoom);stats()});
 
   /* ===== ヘルプ（声で質問・読み上げ） ===== */
   const HELP=[
+   ['声で操作する','声 音声 操作 コマンド マイク 話して 声で保存','画面上のマイクボタン（「？」の左）を押して、「保存して」「PDFで保存」「印刷して」「元に戻して」「太字にして」「見出しにして」「中央揃え」「改ページ」「表を入れて」「今日の日付」「読み上げて」「止めて」「〇〇を検索」「拡大して」「ヘルプ」などと話します。書式の操作は、先に文字を選んでおきます。文章を書くときは「ホーム」タブの「音声入力」を使います。'],
    ['保存する（Word・PDF）','保存 ワード word docx pdf ダウンロード ファイルにする','画面右上の下向き矢印ボタンで、Word形式（.docx）で保存します。PDFにするときは「ファイル」タブの「PDFで保存」を押します。保存したファイルは、スマホの「ダウンロード」に入ります。'],
    ['印刷する','印刷 プリント プリンター','「ファイル」タブの「印刷」を押すと、スマホの印刷画面が開きます。プリンターを選ぶか、「PDFとして保存」を選びます。'],
    ['ファイルを開く','開く 読み込む 読み込み docx txt ワードを開く','「ファイル」タブの「開く」を押して、Word（.docx）かテキスト（.txt）のファイルを選びます。文字・太字・見出し・箇条書き・表・画像が読み込まれます。'],
@@ -23384,6 +23385,80 @@ document.fonts&&document.fonts.ready.then(()=>{setZoom(zoom);stats()});
   $('#hlAiRun').onclick=async()=>{const q=$('#hlQ').value.trim();const L=lm();if(!q||!L)return;const r=$('#hlRes');r.innerHTML='<div class="hlItem"><p>端末のAIが考えています…</p></div>';
     try{const s=await (L.create?L.create():L.createTextSession());const a=String(await s.prompt(helpPrompt(q))).trim();r.innerHTML='';const d=document.createElement('div');d.className='hlItem';d.innerHTML=`<b>AIの答え</b><p>${esc(a)}</p>`;r.appendChild(d);hlSpeak(a)}
     catch(e){r.innerHTML='<div class="hlItem"><p>端末のAIは使えませんでした。「AIアプリに聞く」をお使いください。</p></div>'}};
+
+  /* ===== 声で操作 ===== */
+  const click=sel=>{const el=typeof sel==='string'?document.querySelector(sel):sel;if(el){el.click();return true}return false};
+  const CMDS=[
+    [/pdf|ピーディーエフ/i,'PDFで保存',()=>click('.card[data-f="pdf"]')],
+    [/エクセル|excel|xlsx/i,'Excel形式で保存',()=>click('#cXAll')],
+    [/テフ|tex|ラテフ|latex/i,'TeXに変換',()=>click('#texDoc')],
+    [/印刷|プリント/,'印刷',()=>click('.card[data-f="print"]')],
+    [/保存|セーブ|ワード/,'Word形式で保存',()=>click('#btnSaveTop')],
+    [/元に戻|取り消|アンドゥ/,'元に戻す',()=>click('[data-cmd="undo"]')],
+    [/やり直/,'やり直す',()=>click('[data-cmd="redo"]')],
+    [/太字|ボールド/,'太字',()=>click('[data-cmd="bold"]')],
+    [/斜体|イタリック/,'斜体',()=>click('[data-cmd="italic"]')],
+    [/下線|アンダーライン/,'下線',()=>click('[data-cmd="underline"]')],
+    [/中央|センター/,'中央揃え',()=>click('[data-cmd="justifyCenter"]')],
+    [/右揃え|右寄せ/,'右揃え',()=>click('[data-cmd="justifyRight"]')],
+    [/左揃え|左寄せ/,'左揃え',()=>click('[data-cmd="justifyLeft"]')],
+    [/見出し(1|１|一)?$|見出し(1|１|一)|大見出し/,'見出し1',()=>click('.sty[data-tag="h1"]')],
+    [/見出し(2|２|二)|中見出し/,'見出し2',()=>click('.sty[data-tag="h2"]')],
+    [/見出し(3|３|三)|小見出し/,'見出し3',()=>click('.sty[data-tag="h3"]')],
+    [/標準に|普通の文字|本文に/,'標準',()=>click('.sty[data-tag="p"]')],
+    [/箇条書き/,'箇条書き',()=>click('[data-cmd="insertUnorderedList"]')],
+    [/番号/,'段落番号',()=>click('[data-cmd="insertOrderedList"]')],
+    [/改ページ/,'改ページ',()=>click('#pbBtn')],
+    [/表を(入れ|挿入|作)/,'表の挿入',()=>click('#tblBtn')],
+    [/日付/,'今日の日付',()=>click('#dateBtn')],
+    [/横線|線を引/,'横線',()=>click('#hrBtn')],
+    [/(読み上げ|音読)/,'音読',()=>click('#rdBtn')],
+    [/(止め|ストップ|停止)/,'読み上げを止める',()=>{if(tts)tts.stop()}],
+    [/文字を?大きく/,'文字を大きく',()=>click('#grow')],
+    [/文字を?小さく/,'文字を小さく',()=>click('#shrink')],
+    [/拡大|ズームイン/,'拡大',()=>click('#zIn')],
+    [/縮小|ズームアウト/,'縮小',()=>click('#zOut')],
+    [/スマホ表示|用紙/,'スマホ表示の切り替え',()=>click('#mobBtn')],
+    [/新しい文書|新規/,'新規文書',()=>click('.card[data-f="new"]')],
+    [/ヘルプ|使い方|説明/,'ヘルプ',()=>openHelp()],
+    [/^(ai|エーアイ)|aiに|エーアイに|ai画面/i,'AIに頼む',()=>open()],
+    [/全部選|すべて選/,'すべて選択',()=>click('[data-cmd="selectAll"]')],
+  ];
+  function runCommand(t){
+    const n=t.normalize('NFKC').replace(/[。、！!？?\s]/g,'');
+    const sm=/(.+?)を?(検索|探して|さがして)/.exec(n);
+    if(sm&&!/^(検索|探)/.test(n)){click('#findBtn');const q=document.getElementById('fq');if(q){q.value=sm[1].replace(/を$/,'');click('#fNext')}return '「'+sm[1]+'」を検索'}
+    for(const [re,label,fn] of CMDS){if(re.test(n)){try{fn()}catch(e){}return label}}
+    return null;
+  }
+  const vb=document.createElement('button');vb.id='voiceCmdTop';vb.title='声で操作（例：保存して／印刷して／元に戻して）';vb.innerHTML='<span class="ms">mic</span>';vb.style.display='none';vb.style.padding='0 8px';
+  top.parentNode.insertBefore(vb,hb);
+  const vs=document.createElement('style');vs.textContent='#top #voiceCmdTop.rec{background:#d13438!important}#vcBub{position:fixed;left:50%;top:52px;transform:translateX(-50%);background:#1f1f1f;color:#fff;border-radius:10px;padding:10px 16px;z-index:40;font-size:15px;display:none;max-width:90vw;text-align:center;box-shadow:0 6px 20px #0005}#vcBub.on{display:block}#vcBub small{display:block;opacity:.75;font-size:12px;margin-top:2px}';
+  document.head.appendChild(vs);
+  const vbub=document.createElement('div');vbub.id='vcBub';document.body.appendChild(vbub);
+  let vcOn=false,vcBuf='';
+  const vcShow=(a,b)=>{vbub.innerHTML=esc(a)+(b?'<small>'+esc(b)+'</small>':'');vbub.classList.add('on')};
+  vb.addEventListener('mousedown',e=>e.preventDefault());
+  vb.onclick=()=>{
+    if(!dic)return;if(vcOn){dic.stop();return}
+    if(tts&&tts.active())tts.stop();
+    vcOn=true;window.__oaDict=true;vcBuf='';vb.classList.add('rec');vcShow('どうぞ（操作を言ってください）','例：保存して／印刷して／元に戻して／太字にして');
+    dic.start({language:'ja'}).catch(e=>{vcOn=false;window.__oaDict=false;vb.classList.remove('rec');vcShow(e&&e.code==='not_granted'?'マイクの使用が許可されていません':'聞き取れませんでした（通常ネット接続が必要です）');setTimeout(()=>vbub.classList.remove('on'),3000)});
+  };
+  if(window.claude&&window.claude.use)window.claude.use('dictation').then(d=>{if(!d)return;vb.style.display='';
+    d.onPartial(({text})=>{if(vcOn&&text)vcShow('聞いています：'+text,'話し終えたらマイクをもう一度押します')});
+    d.onFinal(({text})=>{if(vcOn){vcBuf+=text;if(runPending())dic.stop()}});
+    d.onState(({state})=>{if(!vcOn||state!=='idle')return;vcOn=false;window.__oaDict=false;vb.classList.remove('rec');finishCmd()});
+  });
+  function runPending(){return /(して|てください|して下さい|を検索|探して|保存|印刷|戻して|止めて)$/.test(vcBuf.normalize('NFKC').replace(/[。、\s]/g,''))}
+  function finishCmd(){
+    const t=vcBuf.trim();vcBuf='';
+    if(!t){vcShow('聞き取れませんでした','もう一度マイクを押してください');setTimeout(()=>vbub.classList.remove('on'),2500);return}
+    const r=runCommand(t);
+    if(r){vcShow('「'+t+'」','→ '+r);if(tts)tts.speak([{text:r+'をしました',language:'ja-JP'}]).catch(()=>{})}
+    else{vcShow('「'+t+'」','その操作は見つかりませんでした。ヘルプで探します');setTimeout(()=>openHelp(t,true),900)}
+    setTimeout(()=>vbub.classList.remove('on'),3500);
+  }
   /* AIに頼む画面で使い方を聞かれたらヘルプへ */
   window.__oaHelp=(t)=>{dlg.classList.remove('on');openHelp(t,true)};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(hp.classList.contains('on')){e.preventDefault();hp.classList.remove('on')}else if(dlg.classList.contains('on')){e.preventDefault();dlg.classList.remove('on')}}});
