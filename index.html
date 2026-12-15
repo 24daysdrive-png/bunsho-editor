@@ -669,7 +669,7 @@ body.aiopen #aiFab{display:none}
 <div id="dicBub" aria-live="polite"></div>
 <style>
 /* オフライン版：ネットが必要な機能を隠す */
-#aiGrp,#aiPane,#aiTop,#aiFab,#aiTip,.aitab,#p-ai,#cAiGrp,#trGrp,#ipBtn,#ipBtn2,#texAI,#dicGrp,#trSpkRow,.ipv{display:none!important}
+#aiGrp,#aiPane,#aiTop,#aiFab,#aiTip,.aitab,#p-ai,#cAiGrp,#trGrp,#ipBtn,#ipBtn2,#texAI,#aiMic,.trOnly,#trSpkRow,.ipv{display:none!important}
 #ribbon.collapsed{display:none}
 
 /* スマホ表示：用紙の枠をなくして画面幅で読み書きする */
@@ -21400,7 +21400,36 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   const tts=makeTTS();
   try{window.speechSynthesis&&window.speechSynthesis.getVoices()}catch(_){}
 
-  window.claude={use:async name=>name==='downloads'?downloads:name==='tts'?tts:null};
+  /* 音声入力：端末のChromeの音声認識（SpeechRecognition） */
+  function makeDictation(){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+    const LM={ja:'ja-JP',en:'en-US',zh:'zh-CN',ko:'ko-KR',es:'es-ES',fr:'fr-FR',de:'de-DE'};
+    const H={p:[],f:[],s:[]};let rec=null,state='idle',stopWait=null;
+    const emit=(k,e)=>H[k].forEach(h=>{try{h(e)}catch(_){}});
+    const set=(st,reason)=>{state=st;emit('s',reason?{state:st,reason}:{state:st})};
+    return {
+      start(opt={}){
+        if(rec)return Promise.resolve();
+        return new Promise((res,rej)=>{
+          const r=new SR();rec=r;
+          r.lang=LM[opt.language]||opt.language||(navigator.language&&navigator.language.startsWith('ja')?'ja-JP':navigator.language)||'ja-JP';
+          r.continuous=true;r.interimResults=true;r._err=null;
+          set('starting');
+          r.onstart=()=>{set('listening');res()};
+          r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)emit('f',{text:x[0].transcript});else interim+=x[0].transcript}emit('p',{text:interim})};
+          r.onerror=e=>{const er=e.error;r._err=(er==='not-allowed'||er==='service-not-allowed')?'not_granted':er==='no-speech'||er==='aborted'?null:'upstream_error';if(state==='starting'&&r._err)rej({code:r._err,message:er})};
+          r.onend=()=>{if(rec===r)rec=null;emit('p',{text:''});set('idle',r._err||'stopped');if(stopWait){const w=stopWait;stopWait=null;w()}};
+          try{r.start()}catch(err){rec=null;set('idle','upstream_error');rej({code:'upstream_error',message:String(err)})}
+        });
+      },
+      stop(){if(!rec)return Promise.resolve();return new Promise(w=>{stopWait=w;set('finishing');try{rec.stop()}catch(_){w()}})},
+      active(){return state!=='idle'},
+      onPartial(h){H.p.push(h);return()=>{}},onFinal(h){H.f.push(h);return()=>{}},onState(h){H.s.push(h);return()=>{}},
+    };
+  }
+  const dictation=makeDictation();
+
+  window.claude={use:async name=>name==='downloads'?downloads:name==='tts'?tts:name==='dictation'?dictation:null};
 
   /* 印刷：端末の印刷（プリンター・PDF） */
   const PAPERS={A4:[210,297],A5:[148,210],A3:[297,420],B5:[182,257],B4:[257,364],Letter:[215.9,279.4]};
@@ -22149,7 +22178,7 @@ const dicP=(window.claude&&claude.use)?claude.use('dictation').catch(()=>null):P
 let dic=null,wasOn=false,dicTarget='ed',dSess='',ipBuf='';
 const VCMD=/(翻訳|訳)(して|しろ|せよ|をお願い|お願い|してほしい|して欲しい|したい|すると)|translate/i;
 const VTBL=/(表|一覧|リスト|テーブル)(に|を)(して|まとめて|作って|つくって|お願い)|(グラフ)(に|を)(して|作って|つくって|お願い|描いて)/;
-const DMSG={not_granted:'マイクの使用が許可されていません',unavailable:'この言語・環境では音声入力を使えません',rate_limited:'少し待ってからもう一度お試しください',upstream_error:'音声入力でエラーが起きました',time_limit:'60分経ったので音声入力を止めました',dismissed:'音声入力をキャンセルしました'};
+const DMSG={not_granted:'マイクの使用が許可されていません',unavailable:'この言語・環境では音声入力を使えません',rate_limited:'少し待ってからもう一度お試しください',upstream_error:'音声入力でエラーが起きました（音声入力には通常ネット接続が必要です。キーボードのマイクならオフラインでも使えます）',time_limit:'60分経ったので音声入力を止めました',dismissed:'音声入力をキャンセルしました'};
 dicP.then(d=>{
   if(!d)return;dic=d;$('#dicGrp').style.display='';$('#aiMic').style.display='';
   d.onPartial(({text})=>{const b=$('#dicBub');b.textContent=text;b.classList.toggle('on',!!text)});
@@ -22157,7 +22186,7 @@ dicP.then(d=>{
     $('#dicBub').classList.remove('on');
     if(dicTarget==='ai'){const q=$('#aiQ');q.value=(q.value+(text||'')).replace(/^\s+/,'');return}
     if(/^ip/.test(dicTarget)){ipBuf+=(text||'');return}
-    if(VTBL.test(text||'')){
+    if(false&&VTBL.test(text||'')){
       const sessTxt=dSess,n=dSess.length;dSess='';
       restore();const sel=getSelection();if(n&&sel.modify){for(let i=0;i<n;i++)sel.modify('extend','backward','character');if(!sel.isCollapsed)document.execCommand('delete')}
       const ask=(sessTxt+text).trim();const wantChart=/グラフ/.test(text);
@@ -22165,7 +22194,7 @@ dicP.then(d=>{
       const body=sessTxt.replace(VTBL,'').trim();
       dq=dq.then(()=>aiToTable({ask,chart,sum:true,srcText:body.length>20?body:docText()}));return;
     }
-    if(VCMD.test(text||'')){const full=(dSess+text).trim(),n=dSess.length;dSess='';dq=dq.then(()=>voiceCmd(full,n));return}
+    if(false&&VCMD.test(text||'')){const full=(dSess+text).trim(),n=dSess.length;dSess='';dq=dq.then(()=>voiceCmd(full,n));return}
     if(T.to&&(text||'').trim()){const src=text.trim();dq=dq.then(()=>translate([src],'quick').then(([t])=>{insertDict(t,T.to);speakTr(t,T.to)}).catch(e=>{trFail(e);insertDict(src)}));return}
     insertDict(text||'');
   });
