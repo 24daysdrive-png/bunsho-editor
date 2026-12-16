@@ -1,0 +1,3 @@
+This folder contains MediaPipe Pose (@mediapipe/pose 0.5.1675469404) by Google, used for pose detection in Beyond.
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Source: https://github.com/google/mediapipe
