@@ -959,7 +959,8 @@ body.aiopen #aiSplit{display:block}
 .hbchks{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
 @media(max-width:900px){.hbwrap{flex-direction:column}.hbleft{width:auto}.hbsl2{grid-template-columns:1fr}}
 .usebox{display:flex;flex-direction:column;justify-content:center;min-width:128px;padding:0 10px}.usev{font-size:22px;font-weight:700;color:light-dark(var(--brand),#FF9DBF);line-height:1.2}.usev.usewarn{color:#d13438}.usesub{font-size:11.5px;color:var(--mut)}.usebar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:5px}.usebar i{display:block;height:100%;background:var(--brand)}
-#dlg .box:has(.used){width:min(680px,100%)}.used h4{margin:14px 0 4px;font-size:14px;color:light-dark(var(--brand),#FF9DBF)}.used h4:first-child{margin-top:0}.uset{width:100%;border-collapse:collapse;font-size:13px}.uset th,.uset td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;font-weight:400;vertical-align:top}.usenote{font-size:12px;color:var(--mut);line-height:1.65;margin:6px 0 0}
+#dlg .box:has(.used){width:min(680px,100%)}.used h4{margin:14px 0 4px;font-size:14px;color:light-dark(var(--brand),#FF9DBF)}.used h4:first-child{margin-top:0}.uset{width:100%;border-collapse:collapse;font-size:13px}.uset th,.uset td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;font-weight:400;vertical-align:top}.svcq b{font-size:15px}.svcq .uset{margin:8px 0}.svcq .uset th{white-space:nowrap;width:5.5em}
+.usenote{font-size:12px;color:var(--mut);line-height:1.65;margin:6px 0 0}
 #ed.fpdrag{outline:3px dashed #C2255C;outline-offset:6px}
 @media(max-width:900px){.drwrap{display:flex;flex-direction:column;overflow:auto}.drtools{flex:none;overflow:visible}.drstage{flex:none;min-height:260px;height:60vh}.drtools .tl{grid-template-columns:repeat(4,1fr)}.drside{overflow:visible;flex:none}}
 </style>
@@ -22787,7 +22788,8 @@ const BGS={osm:{n:'OpenStreetMap',u:(z,x,y)=>`https://tile.openstreetmap.org/${z
 try{const b=localStorage.getItem(KEY+'-rtbg');if(b&&BGS[b])RTS.bg=b}catch(e){}
 function rtTileImg(bg,z,x,y){const B=BGS[bg];if(!B||!B.u)return null;const n=2**z;x=((x%n)+n)%n;if(y<0||y>=n)return null;const u=B.u(z,x,y);let im=RTS.tiles.get(u);
   if(!im){USE.add('tile');im=new Image();im.crossOrigin='anonymous';im.onload=()=>{clearTimeout(RTS.tt);RTS.tt=setTimeout(()=>{if(RTS.redraw)RTS.redraw()},60)};im.onerror=()=>{im.bad=true};im.src=u;RTS.tiles.set(u,im)}return im}
-function rtTiles(x,bg,z,ox,oy,W,H,extra=0){const B=BGS[bg];if(!B||!B.u)return 0;const zt=Math.min(z,B.max),sc=2**(z-zt),ts=256*sc;let n=0;
+const bgSvc=bg=>bg==='osm'?'osm':(bg==='std'||bg==='photo'||bg==='hill')?'gsi':null;
+function rtTiles(x,bg,z,ox,oy,W,H,extra=0){const B=BGS[bg];if(!B||!B.u)return 0;const sv=bgSvc(bg);if(sv&&!SVC.ok(sv)){if(SVC.state(sv)!=='no'&&SVC.state(sv)!=='never'&&!RTS.asking){RTS.asking=1;SVC.ask(sv).then(ok=>{RTS.asking=0;if(ok&&RTS.redraw)RTS.redraw()})}return 0}const zt=Math.min(z,B.max),sc=2**(z-zt),ts=256*sc;let n=0;
   for(let ty=Math.floor((oy-extra)/ts);ty<=Math.floor((oy+H+extra)/ts);ty++)for(let tx=Math.floor((ox-extra)/ts);tx<=Math.floor((ox+W+extra)/ts);tx++){const im=rtTileImg(bg,zt,tx,ty);if(im&&im.complete&&im.naturalWidth&&!im.bad){x.drawImage(im,tx*ts-ox,ty*ts-oy,ts,ts);n++}}return n}
 function rtGrid(x,ox,oy,W,H,extra=0){x.strokeStyle='#E4DDD3';x.lineWidth=1;const g=50;for(let gx=((-ox%g)+g)%g-extra-g;gx<W+extra;gx+=g){x.beginPath();x.moveTo(gx,-extra);x.lineTo(gx,H+extra);x.stroke()}for(let gy=((-oy%g)+g)%g-extra-g;gy<H+extra;gy+=g){x.beginPath();x.moveTo(-extra,gy);x.lineTo(W+extra,gy);x.stroke()}}
 function rtDeco(x,W,H,lat,z,rot,tiles,bg){const mpp=156543.034*Math.cos(lat*RAD)/2**z;const nice=[5,10,20,50,100,200,500,1000].find(v=>v/mpp>=70)||1000,bw=nice/mpp;
@@ -22850,7 +22852,7 @@ function rtOriStart(R){const on=e=>{if(e.type==='deviceorientationabsolute')RTS.
   window.addEventListener('deviceorientationabsolute',on);window.addEventListener('deviceorientation',on)}
 async function rtOriPermission(){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'&&/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document){const r=await DeviceOrientationEvent.requestPermission();return r!=='denied'}}catch(e){}return !!window.DeviceOrientationEvent}
 /* 標高（国土地理院の標高API。使えないときはGPSの高さ） */
-async function demAt(lat,lon){const k=lat.toFixed(5)+','+lon.toFixed(5);if(RTS.dem.has(k))return RTS.dem.get(k);
+async function demAt(lat,lon){const k=lat.toFixed(5)+','+lon.toFixed(5);if(RTS.dem.has(k))return RTS.dem.get(k);if(!await SVC.ask('gsi'))throw new Error('svc');
   USE.add('dem');const r=await fetch(`https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=${lon.toFixed(6)}&lat=${lat.toFixed(6)}&outtype=JSON`);const j=await r.json();const e=parseFloat(j.elevation);const v=isFinite(e)?Math.round(e*10)/10:null;RTS.dem.set(k,v);return v}
 async function demMany(list,onProg){const out=new Array(list.length).fill(null);let i=0,fail=0;const work=async()=>{while(i<list.length){const k=i++;try{out[k]=await demAt(list[k].lat,list[k].lon)}catch(e){fail++;out[k]=null}if(onProg)onProg(k)}};
   await Promise.all([work(),work(),work(),work()]);return{vals:out,fail}}
@@ -23095,7 +23097,7 @@ const HDEF={nose:[0,1.60,.09],earL:[.075,1.62,0],earR:[-.075,1.62,0],shL:[.19,1.
 const HSEG=[['shL','elL'],['elL','wrL'],['shR','elR'],['elR','wrR'],['hipL','knL'],['knL','anL'],['hipR','knR'],['knR','anR'],['anL','toL'],['anR','toR']];
 const v3={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len:a=>Math.hypot(a[0],a[1],a[2]),nrm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]},cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],mid:(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2]};
 function hbDefault(){const J={};for(const k in HDEF)J[k]=HDEF[k].slice();return J}
-async function hbLib(){if(window.Pose)return true;try{await loadScript(MP_BASE+'pose.js');return !!window.Pose}catch(e){return false}}
+async function hbLib(){if(window.Pose)return true;if(/^https?:/.test(MP_BASE)&&!await SVC.ask('mp'))return false;try{await loadScript(MP_BASE+'pose.js');return !!window.Pose}catch(e){return false}}
 let HBPOSE=null;
 async function hbDetect(img){if(!await hbLib())throw Object.assign(new Error('lib'),{why:'骨格を読み取るAIの部品を読み込めませんでした（初めて使うときはネットが必要です）'});
   if(!HBPOSE){HBPOSE=new Pose({locateFile:f=>MP_BASE+f});HBPOSE.setOptions({modelComplexity:1,smoothLandmarks:false,enableSegmentation:false,minDetectionConfidence:.4});await HBPOSE.initialize()}
@@ -23272,9 +23274,11 @@ async function useDetail(){dialog('使用状況（詳しく）','<div id="useD" 
     <h4>この文書</h4><table class="uset">${tr('文字数',D.chars.toLocaleString()+' 字','')}${tr('画像',`${D.n}枚（${fmtB(D.img)}）`,'')}${tr('添付ファイル',`${D.na}個（${fmtB(D.att)}）`,'')}${tr('文書全体の大きさ',fmtB(D.html),'')}</table>
     <h4>メモリと端末</h4><table class="uset">${tr('このアプリが使っているメモリ',M?`${fmtB(M.used)} ／ 上限 約${fmtB(M.limit)}`:'このブラウザでは分かりません（Chrome・Edgeで表示されます）','')}${tr('端末のメモリ',navigator.deviceMemory?`約${navigator.deviceMemory}GB`:'不明','')}${tr('CPU',navigator.hardwareConcurrency?navigator.hardwareConcurrency+'コア':'不明','')}<tr id="useBat" style="display:none"></tr></table>
     <h4>通信量（今回開いてから）</h4><table class="uset">${tr('合計',fmtB(N.s),'')}${Object.entries(N.by).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>tr('　'+esc(k),fmtB(v),'')).join('')}</table>
+    <h4>外部サービスの許可</h4><table class="uset">${Object.entries(SVCS).map(([id,S])=>{const v=SVC.state(id);const lab=v==='always'?'許可（次から聞かない）':v==='never'?'使わない':v==='once'?'今回だけ許可':v==='no'?'今回は使わない':'まだ聞いていません';return`<tr><th>${esc(S.n)}<br><small>${esc(SVCFEE[S.fee])}</small></th><td>${lab}</td><td>${v?`<button type="button" class="btn" data-svcr="${id}">取り消す</button>`:''}${v!=='never'?`<button type="button" class="btn" data-svcn="${id}">使わない</button>`:''}</td></tr>`}).join('')}</table><p class="usenote">外部のサービスは、初めて使う前に「何を送るか」と料金を確認します。<b>有料のサービスを使う機能では、使うたびに必ず許可を確認します</b>（いまのBeyondには有料のサービスはありません）。ソフトの部品とフォントは、開いたときにjsDelivr・cdnjs・Google Fonts（いずれも無料）から読み込みます。</p>
     <h4>AI・外部サービスの使用回数</h4><table class="uset"><tr><th></th><td><b>今日</b></td><td><b>今月</b></td></tr>${USEROWS.map(([k,n,u])=>tr(n,USE.sum(k,'today').toLocaleString()+' '+u,USE.sum(k,'month').toLocaleString()+' '+u)).join('')}</table>
     <p class="usenote">回数はこの端末のBeyondで数えたものです（${USE.since()} から）。Claudeの利用上限や残りは、Beyondからは分かりません。claude.ai の「設定」の使用状況で確かめてください。地図の画像は OpenStreetMap と国土地理院、標高は国土地理院の無料のサービスを使っています。短い時間に大量に使うと、一時的に使えなくなることがあります。</p>`;
-  box().innerHTML=h;if($('#usePer'))$('#usePer').onclick=async()=>{try{const ok=await navigator.storage.persist();toast(ok?'消されにくい設定にしました':'ブラウザが許可しませんでした（ホーム画面に追加したアプリやよく使うサイトなら許可されやすくなります）',6000);useDetail()}catch(e){}};
+  box().innerHTML=h;$$('#useD [data-svcr]').forEach(b=>b.onclick=()=>{SVC.reset(b.dataset.svcr);toast('取り消しました。次に使うときに、もう一度確認します');useDetail()});$$('#useD [data-svcn]').forEach(b=>b.onclick=()=>{SVC.set(b.dataset.svcn,'never');toast('このサービスは使わない設定にしました');useDetail()});
+  if($('#usePer'))$('#usePer').onclick=async()=>{try{const ok=await navigator.storage.persist();toast(ok?'消されにくい設定にしました':'ブラウザが許可しませんでした（ホーム画面に追加したアプリやよく使うサイトなら許可されやすくなります）',6000);useDetail()}catch(e){}};
   try{if(navigator.getBattery){const b=await navigator.getBattery();const r=$('#useBat');if(r){r.style.display='';r.innerHTML=`<th>電池</th><td>${Math.round(b.level*100)}%${b.charging?'（充電中）':''}</td><td></td>`}}}catch(e){}}
 
 /* ---------- 印刷プレビュー（ソフトプルーフ） ---------- */
@@ -23691,6 +23695,28 @@ const LANGS=[['','オフ'],['ja','日本語'],['en','English（英語）'],['zh-
 const LNAME={ja:'Japanese',en:'English','zh-Hans':'Simplified Chinese','zh-Hant':'Traditional Chinese',ko:'Korean',es:'Spanish',fr:'French',de:'German',it:'Italian',pt:'Portuguese',ru:'Russian',ar:'Arabic',th:'Thai',vi:'Vietnamese',id:'Indonesian',hi:'Hindi'};
 const T={to:'',enter:true,keep:false,speak:false};
 try{Object.assign(T,JSON.parse(localStorage.getItem(KEY+'-tr')||'{}'))}catch(e){}
+/* ---------- 外部サービスの利用確認（初めて使う前に許可を聞く。有料のものは毎回聞く） ---------- */
+const SVCS={
+  claude:{n:'Claude（AI）',who:'Anthropic',fee:'plan',sends:'頼んだ文章、選んだ部分や文書の内容、送った画像',why:'AIチャット・要約・校正・翻訳・表づくりなど'},
+  osm:{n:'OpenStreetMap（地図の画像）',who:'OpenStreetMap財団',fee:'free',sends:'表示している地図の範囲（場所が分かります）',why:'道のりマップの背景'},
+  gsi:{n:'国土地理院（地図の画像・標高）',who:'国土地理院',fee:'free',sends:'表示している地図の範囲、歩いた場所や写真の場所の緯度・経度',why:'地理院地図の背景と、高低差の計算'},
+  mp:{n:'骨格読み取りAIの部品（jsDelivr）',who:'jsDelivr／Google（MediaPipe）',fee:'free',sends:'なし（部品を受け取るだけで、写真は送りません。読み取りはこの端末の中で行います）',why:'人体アングル'}};
+const SVCFEE={free:'無料',plan:'claude.aiのプランの範囲（追加料金はかかりませんが、プランの使用量に数えられます）',paid:'有料'};
+var SVC=(function(){const K=KEY+'-svc';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}const ses={},pend={};
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};let Q=Promise.resolve();
+  return{state:id=>ses[id]||st[id]||null,
+    ok(id){const s=ses[id]||st[id];return s==='always'||s==='once'},
+    set(id,v){if(v==null){delete st[id];delete ses[id]}else st[id]=v;save()},
+    ask(id){const S=SVCS[id];if(!S)return Promise.resolve(true);if(S.fee!=='paid'&&this.ok(id))return Promise.resolve(true);if(st[id]==='never'&&!ses[id])return Promise.resolve(false);
+      if(pend[id])return pend[id];
+      const me=this;return pend[id]=(Q=Q.then(()=>{if(S.fee!=='paid'&&me.ok(id))return true;if(ses[id]==='no')return false;return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;delete pend[id];mo.disconnect();res(v)};
+        const paid=S.fee==='paid';
+        dialog(paid?'有料のサービスを使います（許可が必要です）':'外部のサービスを使います',`<div class="svcq"><b>${esc(S.n)}</b><table class="uset"><tr><th>使う機能</th><td>${esc(S.why)}</td></tr><tr><th>料金</th><td>${paid?`<b style="color:#d13438">${esc(S.price||'有料')}</b>`:esc(SVCFEE[S.fee])}</td></tr><tr><th>送る情報</th><td>${esc(S.sends)}</td></tr><tr><th>運営</th><td>${esc(S.who)}</td></tr></table>
+          <p class="usenote">${paid?'有料のサービスは、使うたびに確認します。':'許可はいつでも「使用状況」タブの「詳しく見る」で取り消せます。'}「使わない」を選んでも、ほかの機能はそのまま使えます。</p></div>`,
+          paid?[['使わない',()=>fin(false)],['今回だけ許可する',()=>{ses[id]='once';fin(true)},1]]
+              :[['使わない',()=>{ses[id]='no';fin(false)}],['今回だけ',()=>{ses[id]='once';fin(true)}],['許可する（次から聞かない）',()=>{st[id]='always';save();fin(true)},1]]);
+        const mo=new MutationObserver(()=>{if(!$('#dlg').classList.contains('on'))setTimeout(()=>fin(false),0)});mo.observe($('#dlg'),{attributes:true,attributeFilter:['class']})})}).then(v=>{delete pend[id];return v}))},
+    reset(id){if(id){delete st[id];delete ses[id]}else{st={};for(const k in ses)delete ses[k]}save()},all:()=>({...st})}})();
 /* ---------- 使用状況（保存容量・メモリ・AIや外部サービスの使用回数） ---------- */
 var USE=(function(){const K=KEY+'-use';let d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}if(!d.days)d.days={};let t=0;
   const day=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
@@ -23698,8 +23724,9 @@ var USE=(function(){const K=KEY+'-use';let d={};try{d=JSON.parse(localStorage.ge
   return{add(k,n=1){const dd=d.days[day()]||(d.days[day()]={});dd[k]=(dd[k]||0)+n;save();if(typeof usePanel==='function'&&$('#p-use')&&$('#p-use').classList.contains('on'))usePanel()},
     sum(k,scope){const td=day(),mon=td.slice(0,7);let s=0;for(const[dk,v]of Object.entries(d.days)){if(scope==='today'&&dk!==td)continue;if(scope==='month'&&!dk.startsWith(mon))continue;s+=v[k]||0}return s},
     since(){const ks=Object.keys(d.days).sort();return ks[0]||day()},reset(){d={days:{}};try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}}})();
-function useWrapSample(s){if(!s)return s;return new Proxy(s,{apply(tg,th,args){USE.add('ai');USE.add('aiIn',String(args[0]||'').length);const o=args[1]||{};if(o.images)USE.add('aiImg',o.images.length);
-  return Reflect.apply(tg,th,args).then(r=>{USE.add('aiOut',String(r&&r.text||'').length);return r})}})}
+function useWrapSample(s){if(!s)return s;return new Proxy(s,{async apply(tg,th,args){if(!await SVC.ask('claude'))throw Object.assign(new Error('AIの利用が許可されていません'),{code:'svc_denied',message:'AIを使わない設定です。「使用状況」タブの「詳しく見る」で許可できます'});USE.add('ai');USE.add('aiIn',String(args[0]||'').length);const o=args[1]||{};if(o.images)USE.add('aiImg',o.images.length);
+  const r=await Reflect.apply(tg,th,args);USE.add('aiOut',String(r&&r.text||'').length);return r},
+  get(tg,pr){const v=tg[pr];if(pr==='json'&&typeof v==='function')return async(...a)=>{if(!await SVC.ask('claude'))throw Object.assign(new Error('svc'),{code:'svc_denied'});USE.add('ai');USE.add('aiIn',String(a[0]||'').length);const r=await v.apply(tg,a);try{USE.add('aiOut',JSON.stringify(r&&(r.json??r.value??r)).length)}catch(e){}return r};return typeof v==='function'?v.bind(tg):v}})}
 const smpP=(window.claude&&claude.use)?claude.use('sample').then(useWrapSample).catch(()=>null):Promise.resolve(null);
 let dq=Promise.resolve(),trBusy=0,trToast='';
 $$('.trTo').forEach(s=>{s.innerHTML=LANGS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');s.onchange=()=>{T.to=s.value;syncTr()}});
@@ -23713,7 +23740,7 @@ function syncTr(){
   try{localStorage.setItem(KEY+'-tr',JSON.stringify(T))}catch(e){}
 }
 smpP.then(s=>{if(!s){$('#trGrp').innerHTML='<div class="body" style="padding:10px;max-width:260px;color:var(--mut)">この表示では翻訳を使えません。claude.ai でこのページを開いてください。</div><div class="lab">翻訳</div>';$$('.trOnly').forEach(x=>x.style.display='none');T.to='';syncTr()}});
-const TRMSG={not_granted:'翻訳の利用が許可されませんでした',sampling_disabled:'このアカウントでは翻訳を使えません',rate_limited:'利用が混み合っています。少し待ってからお試しください',session_expired:'claude.ai にログインし直してください',refused:'この文章は翻訳できませんでした',prompt_too_large:'文章が長すぎます。範囲を分けてお試しください'};
+const TRMSG={svc_denied:'AIを使わない設定です（「使用状況」タブの「詳しく見る」で許可できます）',not_granted:'翻訳の利用が許可されませんでした',sampling_disabled:'このアカウントでは翻訳を使えません',rate_limited:'利用が混み合っています。少し待ってからお試しください',session_expired:'claude.ai にログインし直してください',refused:'この文章は翻訳できませんでした',prompt_too_large:'文章が長すぎます。範囲を分けてお試しください'};
 function trFail(e){const c=e&&e.code;if(c==='cancelled')return;toast(TRMSG[c]||'翻訳できませんでした。もう一度お試しください')}
 /* 翻訳の残り時間の目安（実際にかかった時間から学習） */
 const EST={};try{Object.assign(EST,JSON.parse(localStorage.getItem(KEY+'-est')||'{}'))}catch(e){}
@@ -24307,6 +24334,7 @@ AIチャット：広い画面では右側（初期は幅の約30%）にAIのチ�
 ・手書き文字（挿入タブの「手書き文字」）：作りたい文字を追加し（「一式を追加」でひらがな・数字など）、マウスや指で1文字ずつ描く（1画戻す・消す・ペンの太さ・前／次の文字）。「フォントを登録」で自分の手書きフォントを作り、フォントの一覧の「手書き」から選べる（文字を選んで「選んだ文字にこのフォントを使う」でも可）。描いていない文字はふつうのフォントで表示。描いた文字はブラウザに保存され次回も使える。「フォントを書き出す（.otf）」でフォントのファイルとして保存し、パソコンにインストールできる。「今の絵を画像として挿入」で描いた絵を画像として文書に入れる。画面とPDFでは手書きのまま出るが、Word形式で渡した相手のパソコンにはこのフォントがないため置き換わる。
 ・お絵かき（挿入タブの「お絵かき（漫画・挿絵）」）：道具はペン、消しゴム、直線、スプレー、四角、丸、塗りつぶし、文字（縦書き・横書き、大きさ、書体、手書きフォントも可）、移動（レイヤーごと動かす）、コマ枠、吹き出し（ふつう・叫び・考え中、中にセリフ）、トーン（網点の四角・丸）、集中線（中心からドラッグ）。用紙は横長・縦長（漫画1ページ）・正方形、「コマ割りを入れる」で4コマ・2×2・3段・大ゴマ＋2コマ。レイヤーは追加・複製・削除・上へ・下へ、表示・非表示（目のマーク）、ロック（鍵）、透明度、名前の変更（ダブルクリック）、「写真を下絵にする」。戻す・やり直し、このレイヤーを消す、背景を白にする。名前を付けて「マイ挿絵に登録」すると一覧に並び、押すと文書に入る（何度でも）。一覧の「描き直す」や、文書の絵をクリックして「描き直す」で修正でき、登録し直すと文書の中の同じ絵も新しくなる。「PNGで書き出す」で画像として保存。描いた絵はブラウザに保存される。
 ・選択（お絵かきの「投げ縄」「四角で選ぶ」「点で囲む」）：範囲を囲むと上にボタンが出て、「中を消す」「外を消す」「囲んで動かす」「切り取り」「コピー」「貼り付け」「選択を解除」ができる。点で囲むは、点を打って最初の点を押す（またはダブルクリック）と閉じる。貼り付けた絵や動かす絵はドラッグで移動、右下の■で大きさ、「左右反転」もでき、「確定」で置く。選んでいるレイヤーの絵が対象。キーボードは Delete で中を消す、Ctrl+C／X／V、Enter で確定、Esc で解除。
+・外部サービスの許可：AI（Claude）、地図の画像（OpenStreetMap・国土地理院）、標高（国土地理院）、骨格読み取りAIの部品（jsDelivr）などの外部サービスは、初めて使う前に、使う機能・料金・送る情報・運営者を示して「使わない／今回だけ／許可する（次から聞かない）」を聞く。有料のサービスを使う機能は、使うたびに必ず許可を聞く（いまのBeyondには有料のサービスはない。Claudeはclaude.aiのプランの範囲で追加料金なし、使用量には数えられる）。許可は使用状況タブの「詳しく見る」の「外部サービスの許可」で取り消したり「使わない」にしたりできる。「使わない」にしても、ほかの機能はそのまま使える（地図は背景なし、標高はGPSの高さで代用）。
 ・使用状況タブ（オリジナル機能の左）：保存容量（全体と上限）、下書き用の保存場所（約5MBまで。いっぱいになると自動保存できない）、いまのメモリ（Chrome・Edgeのみ）、今日のAIの回数、地図・標高・骨格などの外部サービスの回数。「詳しく見る」で、保存容量の内訳（下書きの文書・マイ挿絵・手書きフォント・設定、マップの写真・道のりの動画・位置の記録、アプリ本体の保存）、この文書の文字数・画像・添付ファイルの大きさ、メモリ・端末のメモリ・CPU・電池、今回開いてからの通信量、AI（回数・送った文字数・返ってきた文字数・画像）と読み上げ・音声入力・地図の画像・標高データ・骨格の読み取り・道のりの撮影・ファイルの貼り付けの今日と今月の回数。「消されにくくする」でブラウザに保存データを残すよう頼める。「記録を消す」で回数の記録を消せる。Claudeの利用上限や残りはBeyondからは分からない（claude.aiの設定の使用状況で確認）。
 ・人体アングル（挿入タブ）：人物の写真を1〜2枚選び、「使ってよい写真であることを確認しました」にチェックを入れて「骨格を読み取って人形にする」を押すと、AI（MediaPipe Pose）が関節の位置を読み取り、その人の体型（手足の長さ）とポーズのデッサン人形を作る（ポーズは写真1、手足の長さは2枚の平均）。写真なしでも標準の立ちポーズの人形で使える。アングルのボタン（正面・斜め前・横・後ろ・仰角（あおり）・強い仰角・俯瞰・鳥瞰・真上）、スライダー（周りの角度、見上げる⇔見下ろす、レンズ14〜200mm、頭身2〜9）、人形のドラッグで角度を変える。地面のマス目、アイレベル（目の高さ）の線、縦のパース線と消失点を表示。顔の向きは十字線で示す。「お絵かきの下絵にする」（薄く表示・ロック済みのレイヤー）、「画像を保存」、「文書に入れる」、「画像生成AIへの頼み方」（下絵と参考写真を使って推定画像を頼む日本語と英語の文章。コピーできる）。写真に写っていない手足は標準のポーズで補う。人形は写真のような見た目にはならない（体型・ポーズ・パースの参考）。写真の注意（最初に出どころを選ぶ）：自分で撮った写真・自作のデータは使える（人物は本人の了解を）。使用を許可された共有データ・フリー素材は許可や利用規約（商用利用・加工・AIへの入力・クレジット）の範囲で使える。ネットなどで見つけた画像は見本・参考資料としてだけ使える（人形を作るところまで。画像生成AIに渡す・描き写す・加工して使うのは不可。その場合、画像生成AIへの頼み方には写真を含めない）。他の人が撮った写真には撮影者の著作権、写っている人には肖像権がある。写真を画像生成AIに渡して人物の絵を作るのは「見本」ではなく「その人物を描く」ことになり、本人の了解が必要。写真は画面の中だけで使い、保存しない。
 ・道のりマップ／マップファイル（挿入タブの「道のりマップ」）：写真や途切れた動画を「コマ」として1つのマップファイルにまとめ、1枚の局所マップ（半径1kmくらいまで）に重ねる。「新しいマップファイル」→「歩いて撮影」（動画＋GPS＋カメラの向き。撮影中は右下の「写真」ボタンで向き付きの写真も撮れる）、「写真を追加」（今までの写真。撮影場所・向き・日時を自動で読み取る。記録がない写真は「場所を決める」「向きを決める」で地図を押して決める）。地図にはコマの番号、動画の道のり（色分け）、写真の向きの扇形、縮尺、北の印。背景は OpenStreetMap／地理院地図（標準・航空写真・地形の凸凹）／背景なしを選べる。写真を開くと、向いている方角と「左手＝西・右手＝東・背後＝南」のような左右の方角、標高（国土地理院）、日時が出る（絵を描くときの部屋や建物の向きの確認に使える）。画角（写真のデータの35mm換算焦点距離から計算し、地図の扇形の幅に反映。Beyondで撮った写真は目安の値）とカメラの傾き（ほぼ水平・やや見上げ・見下ろしなど。Beyondで撮影したときに記録）も出るので、パースや画角の確認にも使える。マップ全体の範囲（半径）と、いちばん高い所・低い所・高低差・どちら側が高いかを表示。動画のコマを開くとナビ画面：動画と地図が連動し、カメラの向き・左右の方角・「あと約40mで右に曲がる」・高低差の断面図（登り・下り・いちばん急な所）、「進行方向を上にする」切り替え。「文書に入れる」（地図＋コマの説明＋写真）、「地図を画像で保存」、「マップファイルを書き出す」（.beyondmap、動画を入れるか選べる）、「マップファイルを読み込む」、動画ごとの「GPXで書き出す」「動画を保存」。画面を消すと記録が止まる。1回最大20分。標高は日本国内でネットにつながっているときのみ（ほかはGPSの高さで代用、誤差大）。コンパスは鉄骨や車の近くでずれることがある。
@@ -25006,7 +25034,8 @@ document.fonts&&document.fonts.ready.then(()=>{setZoom(zoom);stats()});
    ['並べ替え・絞り込み','並べ替え ソート 順番 絞り込み フィルター 昇順 降順','表の並べたい列をタップしてから、「表計算」タブの「昇順に並べ替え」「降順に並べ替え」を押します。「絞り込み」では、条件に合う行だけを表示します。「絞り込み解除」で元に戻ります。'],
    ['手書き文字・自分のフォントを作る','手書き 手描き 描く フォントを作る 自分の字 オリジナルフォント otf','「挿入」タブの「手書き文字」を押し、作りたい文字を追加して（「一式を追加」でひらがな・数字など）、指で1文字ずつ描きます。「フォントを登録」を押すと自分の手書きフォントができ、フォントの一覧の「手書き」から選べます。「フォントを書き出す」でフォントのファイルとして保存もできます。'],
    ['読めない字を手書きで入力','読めない 読み方 わからない 漢字 手書き入力 手書きパッド 描いて入力','入力したい場所にカーソルを置き、「挿入」タブの「手書きで入力」を押して字を指で描き、「認識」を押します。端末に手書き認識がある場合は候補が出て、押すとその場に入ります。ない場合は、描いた字をAIアプリに送って調べられます。入れた字は前後の文字と同じ書体になります。'],
-   ['使用状況','使用状況 容量 メモリ 保存 いっぱい 通信量 回数 電池','「使用状況」タブで、保存容量、下書き用の保存場所（約5MBまで）、メモリ、地図や標高などの外部サービスの使用回数が分かります。「詳しく見る」で内訳や、この文書の大きさ、通信量、電池も見られます。下書き用の場所がいっぱいに近いときは、文書をファイルに保存してください。'],
+   ['外部サービスの許可','許可 外部 サービス 有料 無料 料金 送る 地図 標高 取り消す','地図の背景（OpenStreetMap・国土地理院）や標高（国土地理院）などの外部サービスは、初めて使う前に、料金と送る情報を示して許可を聞きます。有料のサービスを使う機能では、使うたびに必ず許可を聞きます（いまは有料のサービスはありません）。許可は「使用状況」タブの「詳しく見る」で取り消したり、「使わない」にしたりできます。'],
+  ['使用状況','使用状況 容量 メモリ 保存 いっぱい 通信量 回数 電池','「使用状況」タブで、保存容量、下書き用の保存場所（約5MBまで）、メモリ、地図や標高などの外部サービスの使用回数が分かります。「詳しく見る」で内訳や、この文書の大きさ、通信量、電池も見られます。下書き用の場所がいっぱいに近いときは、文書をファイルに保存してください。'],
   ['人体アングル','人体 アングル デッサン人形 ポーズ 骨格 仰角 あおり 俯瞰 鳥瞰 パース 頭身 画角 人物','「挿入」タブの「人体アングル」で、人物の写真を1〜2枚選び、使ってよい写真であることを確認してチェックを入れ、「骨格を読み取って人形にする」を押すと、その人の体型とポーズのデッサン人形ができます。仰角・俯瞰・鳥瞰のボタンやスライダーで角度・レンズ・頭身を変え、「お絵かきの下絵にする」でなぞって描けます。写真は、最初に出どころを選びます。自分で撮った写真・自作のデータは使えます。許可を得た共有データやフリー素材は、その範囲で使えます。ネットなどで見つけた画像は、見本・参考資料としてだけ使えます（画像生成AIに渡したり、描き写したりはできません）。骨格を読み取るAIは、初めて使うときだけネットが必要です。'],
   ['道のりマップ・マップファイル','道のり マップ 地図 ナビ 道順 歩く 撮影 GPS 位置 案内図 写真 向き 方角 標高 高低差 画角 パース 左右 コマ','「挿入」タブの「道のりマップ」で「新しいマップファイル」を作り、「歩いて撮影」（動画と道のりとカメラの向きを記録。撮影中は右下のボタンで写真も撮れます）や「写真を追加」（今までの写真の撮影場所と向きを読み取ります）で「コマ」を入れると、1枚の地図にまとまります。写真を開くと、向いている方角、左手・右手・背後の方角、画角、カメラの傾き、標高が出るので、絵を描くときの向きやパースの確認にも使えます。動画のコマを開くと、地図と連動したナビ画面と高低差のグラフが出ます。標高と地図の背景はネットにつながっているときだけ表示されます。'],
   ['ファイルの貼り付け（中身・添付）','ファイル 丸ごと 貼り付け 中身 取り込む ドラッグ ワード エクセル PDF CSV 挿入 添付 アイコン','ファイルの入れ方は2つあります。「挿入」タブの「ファイルの中身」は、中身を丸ごと文章・表・画像として入れます。「ファイルを添付」は、元のファイルをアイコンのまま文書にしまいます（1つ3MBまで）。アイコンを押すと、ファイルを保存して取り出したり、あとから中身を展開したりできます。パソコンでファイルをコピーして貼り付けたときは、どちらで入れるかを聞かれます。'],
