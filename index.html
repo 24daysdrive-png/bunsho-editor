@@ -985,7 +985,7 @@ sup.fn{color:#C2255C;cursor:pointer;font-weight:700;padding:0 1px}.fnlist{border
 span.cmt{background:light-dark(#fff1a8,#5a4a10);border-bottom:2px solid #F5B942;cursor:pointer}.exporting span.cmt{background:none;border:0}.flash{outline:3px solid #F5B942;outline-offset:2px;border-radius:2px}
 .trkb{color:light-dark(#9A5B00,#F5B942);font-weight:700}#trkBtn.on{background:light-dark(#FCE4EE,#4A2236)}
 .trkv ins{background:#d6f5dc;color:#11632a;text-decoration:underline}.trkv del{background:#fde2e4;color:#b42318}.trki{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;display:flex;flex-direction:column;gap:6px}.trks{font-size:13.5px;line-height:1.7;word-break:break-all}.trki .btn{align-self:flex-end}.trkt{font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;align-self:flex-start}.trka{background:#d6f5dc;color:#11632a}.trkd{background:#fde2e4;color:#b42318}.trkm{background:#FCE4EE;color:#8E1A44}
-#dlg .box:has(.trkv),#dlg .box:has(.cml){width:min(680px,100%)}.cml{display:flex;flex-direction:column;gap:6px}.cmi{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:light-dark(#fff,#1f1f1f);color:var(--ink);cursor:pointer;font:inherit}.cmi small{color:var(--mut)}.cmv .cmq{color:var(--mut);font-size:13px}.cmv .cmb{margin:6px 0;font-size:15px;line-height:1.6}.cmv .cmm{font-size:12px;color:var(--mut)}.cmre{border-left:3px solid #F5B942;padding-left:8px;font-size:13.5px!important}.hfdlg{display:flex;flex-direction:column;gap:8px}.hfdlg .fld input{width:100%;height:34px;font-size:15px}.hfdlg .row{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:13px}.hftok{padding:3px 8px;font-size:12px}
+#dlg .box:has(.trkv),#dlg .box:has(.cml){width:min(680px,100%)}.cml{display:flex;flex-direction:column;gap:6px}.cmi{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:light-dark(#fff,#1f1f1f);color:var(--ink);cursor:pointer;font:inherit}.cmi small{color:var(--mut)}.cmv .cmq{color:var(--mut);font-size:13px}.cmv .cmb{margin:6px 0;font-size:15px;line-height:1.6}.cmv .cmm{font-size:12px;color:var(--mut)}.cmre{border-left:3px solid #F5B942;padding-left:8px;font-size:13.5px!important}.hfdlg{display:flex;flex-direction:column;gap:8px}.hfdlg .fld input{width:100%;height:34px;font-size:15px}.hfdlg .row{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:13px}.hftok{padding:3px 8px;font-size:12px}.mfpo{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;font-size:14px}.mfpo input{margin-top:4px}.mfpo small{color:var(--mut);line-height:1.5}
 #ed.fpdrag{outline:3px dashed #C2255C;outline-offset:6px}
 @media(max-width:900px){.drwrap{display:flex;flex-direction:column;overflow:auto}.drtools{flex:none;overflow:visible}.drstage{flex:none;min-height:260px;height:60vh}.drtools .tl{grid-template-columns:repeat(4,1fr)}.drside{overflow:visible;flex:none}}
 </style>
@@ -22801,7 +22801,7 @@ function rtMerc(lat,lon,z){const s=256*2**z,sl=Math.sin(lat*RAD);return[(lon+180
 const fmtM=m=>m>=1000?(m/1000).toFixed(2)+' km':Math.round(m)+' m';
 const fmtT=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒'};
 const fmtC=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const fmtD=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const fmtD=t=>{if(t!=null&&t<1e9)return '';const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const tiltTx=p=>p==null?'':Math.abs(p)<4?'ほぼ水平':p>0?(p<15?`やや見上げ ${Math.round(p)}°`:`見上げ ${Math.round(p)}°`):(p>-15?`やや見下ろし ${Math.round(-p)}°`:`見下ろし ${Math.round(-p)}°`);
 const fovOf=(f35,portrait)=>f35?Math.round(2*Math.atan((portrait?24:36)/(2*f35))/RAD):null;
 const lrHint=h=>`左手＝${rtDir8(h-90)}・右手＝${rtDir8(h+90)}・背後＝${rtDir8(h+180)}`;
@@ -22816,7 +22816,7 @@ try{const b=localStorage.getItem(KEY+'-rtbg');if(b&&BGS[b])RTS.bg=b}catch(e){}
 function rtTileImg(bg,z,x,y){const B=BGS[bg];if(!B||!B.u)return null;const n=2**z;x=((x%n)+n)%n;if(y<0||y>=n)return null;const u=B.u(z,x,y);let im=RTS.tiles.get(u);
   if(!im){USE.add('tile');im=new Image();im.crossOrigin='anonymous';im.onload=()=>{clearTimeout(RTS.tt);RTS.tt=setTimeout(()=>{if(RTS.redraw)RTS.redraw()},60)};im.onerror=()=>{im.bad=true};im.src=u;RTS.tiles.set(u,im)}return im}
 const bgSvc=bg=>bg==='osm'?'osm':(bg==='std'||bg==='photo'||bg==='hill')?'gsi':null;
-function rtTiles(x,bg,z,ox,oy,W,H,extra=0){const B=BGS[bg];if(!B||!B.u)return 0;const sv=bgSvc(bg);if(sv&&!SVC.ok(sv)){if(SVC.state(sv)!=='no'&&SVC.state(sv)!=='never'&&!RTS.asking){RTS.asking=1;SVC.ask(sv).then(ok=>{RTS.asking=0;if(ok&&RTS.redraw)RTS.redraw()})}return 0}const zt=Math.min(z,B.max),sc=2**(z-zt),ts=256*sc;let n=0;
+function rtTiles(x,bg,z,ox,oy,W,H,extra=0){if(RTS.anonView)return 0;const B=BGS[bg];if(!B||!B.u)return 0;const sv=bgSvc(bg);if(sv&&!SVC.ok(sv)){if(SVC.state(sv)!=='no'&&SVC.state(sv)!=='never'&&!RTS.asking){RTS.asking=1;SVC.ask(sv).then(ok=>{RTS.asking=0;if(ok&&RTS.redraw)RTS.redraw()})}return 0}const zt=Math.min(z,B.max),sc=2**(z-zt),ts=256*sc;let n=0;
   for(let ty=Math.floor((oy-extra)/ts);ty<=Math.floor((oy+H+extra)/ts);ty++)for(let tx=Math.floor((ox-extra)/ts);tx<=Math.floor((ox+W+extra)/ts);tx++){const im=rtTileImg(bg,zt,tx,ty);if(im&&im.complete&&im.naturalWidth&&!im.bad){x.drawImage(im,tx*ts-ox,ty*ts-oy,ts,ts);n++}}return n}
 function rtGrid(x,ox,oy,W,H,extra=0){x.strokeStyle='#E4DDD3';x.lineWidth=1;const g=50;for(let gx=((-ox%g)+g)%g-extra-g;gx<W+extra;gx+=g){x.beginPath();x.moveTo(gx,-extra);x.lineTo(gx,H+extra);x.stroke()}for(let gy=((-oy%g)+g)%g-extra-g;gy<H+extra;gy+=g){x.beginPath();x.moveTo(-extra,gy);x.lineTo(W+extra,gy);x.stroke()}}
 function rtDeco(x,W,H,lat,z,rot,tiles,bg){const mpp=156543.034*Math.cos(lat*RAD)/2**z;const nice=[5,10,20,50,100,200,500,1000].find(v=>v/mpp>=70)||1000,bw=nice/mpp;
@@ -22879,7 +22879,7 @@ function rtOriStart(R){const on=e=>{if(e.type==='deviceorientationabsolute')RTS.
   window.addEventListener('deviceorientationabsolute',on);window.addEventListener('deviceorientation',on)}
 async function rtOriPermission(){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'&&/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document){const r=await DeviceOrientationEvent.requestPermission();return r!=='denied'}}catch(e){}return !!window.DeviceOrientationEvent}
 /* 標高（国土地理院の標高API。使えないときはGPSの高さ） */
-async function demAt(lat,lon){const k=lat.toFixed(5)+','+lon.toFixed(5);if(RTS.dem.has(k))return RTS.dem.get(k);if(!await SVC.ask('gsi'))throw new Error('svc');
+async function demAt(lat,lon){if(RTS.anonView)throw new Error('anon');const k=lat.toFixed(5)+','+lon.toFixed(5);if(RTS.dem.has(k))return RTS.dem.get(k);if(!await SVC.ask('gsi'))throw new Error('svc');
   USE.add('dem');const r=await fetch(`https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=${lon.toFixed(6)}&lat=${lat.toFixed(6)}&outtype=JSON`);const j=await r.json();const e=parseFloat(j.elevation);const v=isFinite(e)?Math.round(e*10)/10:null;RTS.dem.set(k,v);return v}
 async function demMany(list,onProg){const out=new Array(list.length).fill(null);let i=0,fail=0;const work=async()=>{while(i<list.length){const k=i++;try{out[k]=await demAt(list[k].lat,list[k].lon)}catch(e){fail++;out[k]=null}if(onProg)onProg(k)}};
   await Promise.all([work(),work(),work(),work()]);return{vals:out,fail}}
@@ -22945,7 +22945,7 @@ function mfDraw(cv,D,opt={}){const W=cv.width,H=cv.height,x=cv.getContext('2d');
   D.kom.forEach(k=>{if(k.k==='route'&&k.A.p.length){const[a,b]=P(k.A.p[0]);badge(a,b,k.no,KCOL[(k.no-1)%KCOL.length],'#fff');hits.push({k,a,b})}else if(k.k==='photo'&&k.it.lat!=null){const[a,b]=P(k.it);badge(a,b,k.no,'#F5B942','#4A1D36',1);hits.push({k,a,b})}});
   if(opt.sel){const[a,b]=P(opt.sel);x.beginPath();x.arc(a,b,18,0,Math.PI*2);x.strokeStyle='#3B82F6';x.lineWidth=3;x.stroke()}
   rtDeco(x,W,H,all[0].lat,z,0,tiles,bg);x.restore();return{fit:f,z,ox,oy,hits,P,tiles:tiles>0}}
-async function mfShow(id,keep){rtStopPlayer();if(!keep)rtFreeURLs();RTS.view='map';RTS.mapId=id;RTS.placing=null;const D=await mfLoad(id);if(!D){rtHome();return}RTS.D=D;const {m,kom}=D;
+async function mfShow(id,keep){rtStopPlayer();if(!keep)rtFreeURLs();RTS.view='map';RTS.mapId=id;RTS.placing=null;const D=await mfLoad(id);if(!D){rtHome();return}RTS.D=D;const {m,kom}=D;RTS.anonView=!!m.anon;if(m.anon&&!keep)toast('場所を隠したマップです。向き・距離・高低差の関係だけが入っていて、背景の地図は出ません。高さは最初の地点を0mとした差です',6000);
   const bgSel=Object.entries(BGS).map(([k,b])=>`<option value="${k}" ${k===RTS.bg?'selected':''}>${b.n}</option>`).join('');
   $('#rtB').innerHTML=`<div class="mfwrap"><div class="mfmap"><div class="mfbar"><b class="mfname">${esc(m.name)}</b><button type="button" class="b" id="mfRen" title="名前を変える"><span class="ms">edit</span></button><span class="sp"></span><label>背景 <select id="mfBg">${bgSel}</select></label></div>
       <canvas id="mfCv" width="760" height="560"></canvas><div class="mfhint" id="mfHint"></div><div class="mfsum" id="mfSum"></div></div>
@@ -22987,7 +22987,7 @@ async function mfSummary(D){const el=$('#mfSum');if(!el)return;const {kom}=D;con
   el.innerHTML=base+`<br>いちばん高い所：コマ${mx.no}付近 <b>${Math.round(mx.e)}m</b>／いちばん低い所：コマ${mn.no}付近 <b>${Math.round(mn.e)}m</b>　高低差 <b>${Math.round(mx.e-mn.e)}m</b>（${dir}側が高い）`}
 async function mfOpenKoma(k){if(k.k==='route'){rtShow(k.it.id);return}const D=RTS.D,it=k.it;RTS.sel=it.lat!=null?it:null;if(RTS.redraw)RTS.redraw();
   const ph=D.kom.filter(q=>q.k==='photo');const i=ph.indexOf(k);const u=it.blob?objURL(it.blob):'';
-  const where=it.lat==null?'場所：不明（「場所を決める」で地図に置けます）':`場所：北緯 ${it.lat.toFixed(5)}・東経 ${it.lon.toFixed(5)}`;
+  const where=it.lat==null?'場所：不明（「場所を決める」で地図に置けます）':D.m.anon?'場所：隠してあります（ほかのコマとの位置関係だけ分かります）':`場所：北緯 ${it.lat.toFixed(5)}・東経 ${it.lon.toFixed(5)}`;
   const dir=it.h!=null?`<b>${rtDir16(it.h)}（${Math.round(it.h)}°）</b>を向いて撮影${it.href==='M'?'（磁北基準）':''}<br><span class="mflr">${lrHint(it.h)}</span>`:'向き：記録なし（「向きを決める」で地図に描けます）';
   const fovL=it.fov?`画角 約${it.fov}°（35mm換算 ${it.f35}mm${it.fovEst?'・目安':''}）`:'画角：記録なし（地図の扇形は目安の57°）';const tlt=it.p!=null?`カメラの傾き：${tiltTx(it.p)}`:'';
   const hgt=it.e!=null?`標高 ${Math.round(it.e*10)/10}m（国土地理院）`:it.alt!=null?`高さ ${Math.round(it.alt)}m（GPS・誤差大）`:'標高：不明';
@@ -23017,15 +23017,31 @@ async function mfInsert(D){toast('地図とコマの説明を作っています�
 async function photoThumb(b){const u=URL.createObjectURL(b);try{const im=await loadImg(u);const k=480/Math.max(im.naturalWidth,im.naturalHeight);const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*Math.min(1,k));c.height=Math.round(im.naturalHeight*Math.min(1,k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}catch(e){return''}finally{URL.revokeObjectURL(u)}}
 /* マップファイルの書き出し・読み込み（.beyondmap ＝ 中身はZIP） */
 async function mfExport(D){if(!window.JSZip){toast('部品を読み込み中です。少し待ってからお試しください');return}const hasV=D.kom.some(k=>k.k==='route'&&k.r.video);
-  const go=async withV=>{$('#rtP').classList.add('on');toast('マップファイルを作っています…',20000);const z=new JSZip();const meta={format:'beyondmap',v:1,name:D.m.name,date:D.m.date,items:[]};
+  const nPh=D.kom.filter(k=>k.k==='photo'&&k.it.lat!=null).length,nRt=D.kom.filter(k=>k.k==='route').length;
+  if(D.m.anon){askV({pos:true,time:true});return}
+  dialog('書き出す前に：位置情報について',`<div class="mfpv"><p style="margin:0 0 8px"><b>このマップファイルには、撮った場所が入っています。</b></p><ul style="margin:0 0 8px;padding-left:1.3em;line-height:1.7"><li>写真 ${nPh}枚の撮影地点（緯度・経度・高さ）と向き</li><li>歩いた道のり ${nRt}本（通った道すじ）</li><li>撮った日付と時刻</li></ul>
+    <p class="usenote" style="margin:0 0 10px">人に渡すと、<b>自宅・職場・よく行く場所</b>などが分かってしまうことがあります。写真そのもの（窓の外の景色や表札など）からも場所が分かることがあるので、渡す前に中身を確かめてください。</p>
+    <label class="mfpo"><input type="radio" name="mfpv" value="keep" checked> <span><b>そのまま書き出す</b><br><small>自分用の保存や、場所を知られても困らない相手向け。地図の背景も表示されます。</small></span></label>
+    <label class="mfpo"><input type="radio" name="mfpv" value="hide"> <span><b>場所を隠して書き出す</b><br><small>前後左右・方角・距離・高低差の関係は残し、本当の緯度・経度・標高は消します。地図の背景は出なくなります。写真の中に入っている位置情報も消します。</small></span></label>
+    <label class="mfpo" style="margin-top:6px"><input type="checkbox" id="mfpT"> <span>日付と時刻も消す</span></label></div>`,
+    [['キャンセル',()=>$('#rtP').classList.add('on')],['次へ',()=>{const v=document.querySelector('input[name=mfpv]:checked').value;askV({pos:v==='hide',time:$('#mfpT').checked})},1]]);
+  function askV(pv){if(hasV)dialog('マップファイルを書き出す','動画も入れますか？動画を入れるとファイルが大きくなります（入れなくても、道のり・向き・高さ・写真は残ります）。'+(pv.pos?'<br><small>※動画に映っている景色からは場所が分かることがあります。</small>':''),[['キャンセル',()=>$('#rtP').classList.add('on')],['動画なし',()=>go(false,pv)],['動画も入れる',()=>go(true,pv),1]]);else go(false,pv)}
+  async function go(withV,pv){$('#rtP').classList.add('on');toast('マップファイルを作っています…',20000);const z=new JSZip();const meta={format:'beyondmap',v:1,name:D.m.name,date:D.m.date,items:[]};
     for(const k of D.kom){if(k.k==='photo'){const it=k.it,fn=`photos/${it.id}.jpg`;if(it.blob)z.file(fn,it.blob);const {blob,...rest}=it;meta.items.push({...rest,file:it.blob?fn:null})}
       else{const r=k.r;const {video,...rest}=r;let vf=null;if(withV&&video){vf=`videos/${r.id}.${/mp4/.test(r.mime)?'mp4':'webm'}`;z.file(vf,video)}meta.items.push({k:'route',route:rest,video:vf})}}
-    z.file('map.json',JSON.stringify(meta));const blob=await z.generateAsync({type:'blob'});$('#toast').classList.remove('on');saveFile((D.m.name.replace(/[\\/:*?"<>|#&']/g,'').replace(/\s+/g,'_')||'マップ')+'.beyondmap',blob)};
-  if(hasV)dialog('マップファイルを書き出す','動画も入れますか？動画を入れるとファイルが大きくなります（入れなくても、道のり・向き・高さ・写真は残ります）。',[['キャンセル',()=>$('#rtP').classList.add('on')],['動画なし',()=>go(false)],['動画も入れる',()=>go(true),1]]);else go(false)}
+    if(pv.pos||pv.time)await mfAnon(meta,z,pv);
+    z.file('map.json',JSON.stringify(meta));const blob=await z.generateAsync({type:'blob'});$('#toast').classList.remove('on');saveFile((D.m.name.replace(/[\\/:*?"<>|#&']/g,'').replace(/\s+/g,'_')||'マップ')+'.beyondmap',blob)}}
+/* 場所を隠す：最初の地点を原点(北緯0度・東経0度)へ平行移動し、距離と方角は保つ。標高は最初の地点を0mにする。写真はEXIFを消すため描き直す */
+async function mfAnon(meta,z,pv){const P=[];meta.items.forEach(it=>{if(it.k==='photo'){if(it.lat!=null)P.push(it)}else(it.route.pts||[]).forEach(q=>P.push(q))});
+  if(pv.pos&&P.length){const lat0=P[0].lat,lon0=P[0].lon,cs=Math.cos(lat0*Math.PI/180);P.forEach(q=>{if(q.e!=null){q.alt=q.e;delete q.e}});const a0=P.find(q=>q.alt!=null);const alt0=a0?a0.alt:0;
+    const mv=q=>{if(q.lat==null)return;q.lat=+(q.lat-lat0).toFixed(7);q.lon=+((q.lon-lon0)*cs).toFixed(7);if(q.alt!=null)q.alt=Math.round((q.alt-alt0)*10)/10;delete q.dem;delete q.acc};
+    meta.items.forEach(it=>{if(it.k==='photo'){mv(it);delete it.name}else{(it.route.pts||[]).forEach(mv);delete it.route.elev}});meta.anon=1;
+    for(const it of meta.items){if(it.k==='photo'&&it.file&&z.file(it.file)){try{const b=await z.file(it.file).async('blob');const bm=await createImageBitmap(b);const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);const nb=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(nb)z.file(it.file,nb)}catch(e){z.remove(it.file);it.file=null}}}}
+  if(pv.time){meta.notime=1;meta.date=null;meta.items.forEach((it,i)=>{if(it.k==='photo'){it.t=i+1}else{it.route.date=i+1;if(/^動画 /.test(it.route.name||''))it.route.name='道のり '+(i+1)}});meta.name=String(meta.name||'').replace(/(\d{4}[\/年.-])?\d{1,2}[\/月.-]\d{1,2}日?/g,'').replace(/\d{1,2}:\d{2}(:\d{2})?/g,'').trim()||'マップ'}}
 $('#rtImpIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(!window.JSZip)throw 0;const z=await JSZip.loadAsync(f);const meta=JSON.parse(await z.file('map.json').async('string'));if(meta.format!=='beyondmap')throw 0;
-    const d=Date.now();const m={id:'m'+d.toString(36),name:meta.name||'読み込んだマップ',date:meta.date||d,items:[]};
+    const d=Date.now();const m={id:'m'+d.toString(36),name:meta.name||'読み込んだマップ',date:meta.date||d,items:[],anon:meta.anon?1:0};
     for(const it of meta.items||[]){if(it.k==='photo'){const {file,...rest}=it;const b=file&&z.file(file)?await z.file(file).async('blob'):null;m.items.push({...rest,blob:b?new Blob([b],{type:'image/jpeg'}):null,id:'p'+Math.random().toString(36).slice(2,10)})}
-      else if(it.k==='route'&&it.route){const r={...it.route,id:'r'+Math.random().toString(36).slice(2,10)};if(it.video&&z.file(it.video)){const b=await z.file(it.video).async('blob');r.video=new Blob([b],{type:r.mime||'video/webm'})}else{r.video=null}await rtPut(r);m.items.push({k:'route',id:r.id})}}
+      else if(it.k==='route'&&it.route){const r={...it.route,id:'r'+Math.random().toString(36).slice(2,10),anon:meta.anon?1:0};if(it.video&&z.file(it.video)){const b=await z.file(it.video).async('blob');r.video=new Blob([b],{type:r.mime||'video/webm'})}else{r.video=null}await rtPut(r);m.items.push({k:'route',id:r.id})}}
     await mfPut(m);toast(`「${m.name}」を読み込みました`);mfShow(m.id)}catch(err){dialog('読み込めませんでした','Beyondのマップファイル（.beyondmap）を選んでください。',[['OK',()=>$('#rtP').classList.add('on'),1]])}};
 /* ===== 撮影 ===== */
 async function rtRecStart(withVideo){if(!navigator.geolocation){toast('この画面では位置情報を使えません');return}USE.add('rec');
@@ -23070,7 +23086,7 @@ async function rtRecStop(save){const R=RTS.rec;if(!R)return;RTS.rec=null;clearIn
   if(R.pts.length>=2)rtShow(r.id);else mfShow(RTS.mapId)}
 /* ===== 1本の動画（道のり）のナビ画面 ===== */
 function rtStopPlayer(){if(RTS.raf)cancelAnimationFrame(RTS.raf);RTS.raf=0;if(RTS.url){URL.revokeObjectURL(RTS.url);RTS.url=null}RTS.redraw=null}
-async function rtShow(id){rtStopPlayer();const r=await rtGetR(id);if(!r){RTS.mapId?mfShow(RTS.mapId):rtHome();return}RTS.cur=r;RTS.view='show';const A=rtAnalyze(r);RTS.A=A;
+async function rtShow(id){rtStopPlayer();const r=await rtGetR(id);if(!r){RTS.mapId?mfShow(RTS.mapId):rtHome();return}RTS.cur=r;RTS.view='show';RTS.anonView=!!(r.anon||(RTS.D&&RTS.D.m&&RTS.D.m.anon&&RTS.mapId));const A=rtAnalyze(r);RTS.A=A;
   let photos=[];if(RTS.mapId){const m=await mfGet(RTS.mapId);if(m){const t0=r.date,t1=r.date+(r.dur||A.dur)+1000;photos=(m.items||[]).filter(it=>it.k==='photo'&&it.lat!=null&&it.t>=t0-1000&&it.t<=t1)}}
   const has=!!r.video;if(has)RTS.url=URL.createObjectURL(r.video);const T0=A.p.length?A.p[0].t:0;RTS.rot=RTS.rot||false;
   $('#rtB').innerHTML=`<div class="rtshow"><div class="rtl"><div class="rtvwrap">${has?`<video id="rtVideo" src="${RTS.url}" controls playsinline preload="metadata"></video>`:`<div class="rtnocam">動画はありません<input type="range" id="rtSlide" min="0" max="${Math.max(1,A.dur)}" value="0" style="width:90%"></div>`}<div class="rtcomp rtcompv" id="rtCompV"></div></div>
@@ -24526,6 +24542,7 @@ AIチャット：広い画面では右側（初期は幅の約30%）にAIのチ�
 ・脚注（挿入タブ）：カーソルの位置に番号を入れ、文書の最後に脚注の文を並べる。番号は自動で振り直す。番号を押すと直す・削除できる。Word形式では本物の脚注になる。
 ・コメント（校閲タブ）：文字を選んで「新しいコメント」。黄色の部分を押すと読め、返信や「解決（コメントを消す）」ができる。「コメント一覧」から移動できる。Word形式で保存するとWordのコメントになる。名前は「名前」で決める。
 ・変更履歴（校閲タブ）：「変更を記録」を押した時点を元にして、その後の追加・削除・書き換えを記録する（日本語入力でも確実）。「変更を確認」で緑の下線（加えた所）と赤の取り消し線（消した所）を表示し、1か所ずつ「この変更を戻す」、「すべて戻す」、「すべて確定して記録を終える」ができる。「Word形式で保存（変更履歴つき）」で、Wordの変更履歴として渡せる（書き換えた段落の書式は簡単になる）。
+・マップファイルの書き出しと位置情報：書き出す前に、撮影地点・道のり・日時が入っていることを知らせる。「場所を隠して書き出す」を選ぶと、前後左右・方角・距離・高低差の関係は残したまま本当の緯度・経度・標高を消し（高さは最初の地点を0mとした差）、写真に入っている位置情報（EXIF）も消す。背景の地図は出なくなる。「日付と時刻も消す」も選べる。写真や動画に映った景色からも場所が分かることがあるので、渡す前に確かめる。
 ・ファイルの貼り付け：ファイルそのものをコピーして文書の上で Ctrl+V、またはファイルを文書にドラッグして落とすと、「中身を丸ごと入れる」か「アイコンで入れる（添付）」かを選ぶ画面が出る（画像だけのときは聞かずに画像として入る）。中身を丸ごと：Word（.docx）・テキスト・Markdown・HTMLは文章、Excel（.xlsx/.xls/.ods）とCSVは計算できる表（シートごと、500行まで）、PDFは文字（写真・スキャンのPDFは不可）、画像はそのまま。古い .doc や PowerPoint は中身にできない。アイコン（添付）：元のファイルを文書の中にしまい、ファイル名と大きさのアイコンを表示。押すと「ファイルを保存」（元のファイルを取り出す）、「中身を展開」（アイコンを中身に置き換える）、「削除」ができる。1つ3MBまで、どの種類のファイルでも可。Word形式で保存すると添付はファイル名の文字だけ残る。挿入タブの「ファイルの中身」（中身を丸ごと）と「ファイルを添付」（アイコン）のボタンからも入れられる（スマホはこちら）。
 ・文字を絵にする（ホームタブ、鏡文字ボタンの右）：文書の文字を選んで押すと、同じ書体・大きさ・色のまま絵になり、お絵かきが開く。消しゴムや投げ縄で一部だけ消したり描き足したりして「マイ挿絵に登録」を押すと文書の文字も変わる。1行の中・120文字まで。絵をクリックして「文字に戻す」で元の文字に戻せる。絵の間は検索・翻訳・読み上げの対象外。
 ・印刷プレビュー（お絵かきの「印刷の色を確かめる」、文書の画像をクリックして出るバーの「印刷の色」、挿入タブの「印刷の色」）：画面の色（RGB）の絵や写真を、印刷（CMYK）したときの色で予想して表示する。紙はコート紙・上質紙・新聞用紙。刷り方はカラー・白黒（グレースケール）・モノクロ2階調（境目の明るさを調整）。刷れない色はピンクのしまで印が付き、割合と色の系統（青・緑など）が表示される。「紙の白さ・インクの黒さも再現する」のオン・オフ、元の絵と並べる表示、「押している間だけ元の色にする」で比較できる。「予想の画像を書き出す」でPNG保存、文書の画像は白黒・モノクロに置き換えられる（加工の「元の写真に戻す」で戻せる）。目安であり、正確な色は印刷所の色校正で確認する。
@@ -25225,6 +25242,7 @@ docsInit().then(bakRemind);
    ['読めない字を手書きで入力','読めない 読み方 わからない 漢字 手書き入力 手書きパッド 描いて入力','入力したい場所にカーソルを置き、「挿入」タブの「手書きで入力」を押して字を指で描き、「認識」を押します。端末に手書き認識がある場合は候補が出て、押すとその場に入ります。ない場合は、描いた字をAIアプリに送って調べられます。入れた字は前後の文字と同じ書体になります。'],
    ['ヘッダー・フッター・目次・脚注','ヘッダー フッター ページ番号 目次 脚注 注釈 総ページ','「挿入」タブの「ヘッダー フッター」で、各ページの上と下に文字を入れられます。{ページ}はページ番号、{総ページ}は総ページ数になり、PDF・Word形式・TeXではすべてのページに入ります。「目次」は見出し1〜3から作られ、書き足すと自動で更新されます。「脚注」はカーソルの位置に番号を入れ、文書の最後に脚注の文を並べます。'],
    ['コメント・変更履歴','コメント 校閲 変更履歴 記録 確定 戻す 書き換え','「校閲」タブで、文字を選んで「新しいコメント」を押すとコメントを付けられます。黄色の所を押すと読め、返信や解決ができます。「変更を記録」を押すと、その時点から先の追加・削除・書き換えを記録し、「変更を確認」で緑（加えた所）と赤（消した所）で見られます。1か所ずつ戻す、すべて確定する、Wordの変更履歴として保存する、ができます。'],
+   ['マップファイルと位置情報','マップファイル 書き出す 位置情報 場所 隠す 緯度 経度 プライバシー 自宅','マップファイルを書き出すときは、撮った場所・道のり・日時が入っていることを確認する画面が出ます。人に渡すときは「場所を隠して書き出す」を選ぶと、位置関係（前後左右・方角・距離・高低差）だけを残して、本当の緯度・経度・標高と写真の位置情報を消します。「日付と時刻も消す」も選べます。写っている景色からも場所が分かることがあるので注意してください。'],
    ['文書の一覧・バックアップ','文書 一覧 切り替え 新規 複製 削除 バックアップ 戻す 復元 消えた 保存','文書はこの端末のブラウザの中に何件でも自動で保存され、「ファイル」の「文書の一覧」で切り替えられます。「新規」を押しても前の文書は残ります。ブラウザのデータを消すと文書も消えるので、ときどき「ファイル」→「まとめてバックアップ」で1つのファイルに保存し、ブラウザの外に置いてください。「バックアップから戻す」で元に戻せます。'],
   ['外部サービスの許可','許可 外部 サービス 有料 無料 料金 送る 地図 標高 取り消す','地図の背景（OpenStreetMap・国土地理院）や標高（国土地理院）などの外部サービスは、初めて使う前に、料金と送る情報を示して許可を聞きます。有料のサービスを使う機能では、使うたびに必ず許可を聞きます（いまは有料のサービスはありません）。許可は「使用状況」タブの「詳しく見る」で取り消したり、「使わない」にしたりできます。'],
   ['使用状況','使用状況 容量 メモリ 保存 いっぱい 通信量 回数 電池','「使用状況」タブで、保存容量、下書き用の保存場所（約5MBまで）、メモリ、地図や標高などの外部サービスの使用回数が分かります。「詳しく見る」で内訳や、この文書の大きさ、通信量、電池も見られます。下書き用の場所がいっぱいに近いときは、文書をファイルに保存してください。'],
