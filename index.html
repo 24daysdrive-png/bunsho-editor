@@ -246,7 +246,6 @@ input[type=color].hidden{position:absolute;width:1px;height:1px;opacity:0;pointe
       <button class="big" id="drBtn" title="自分で絵を描いて、挿絵として登録・挿入"><span class="ms">brush</span>お絵かき<br>（漫画・挿絵）</button>
       <button class="big" id="padBtn" title="読み方の分からない字を手書きして入力（読み方も表示）"><span class="ms">gesture</span>手書きで<br>入力</button>
       <button class="big" id="hwBtn" title="マウスや指で文字を描いて、自分だけのフォントを作る"><span class="ms">draw</span>手書き<br>文字</button>
-      <button class="big" id="rtBtn" title="スマホで撮影しながら歩いた道のりを、地図・ナビ画面・道順の説明にする"><span class="ms">route</span>道のり<br>マップ</button>
       <button class="big" id="hbBtn" title="写真から体型とポーズを読み取り、デッサン人形を仰角・俯瞰など好きなアングルで見る"><span class="ms">accessibility_new</span>人体<br>アングル</button>
       <button class="big" id="imgPpBtn" title="選んだ画像を印刷したときの色を確かめる"><span class="ms">print</span>印刷の<br>色</button>
       <button class="big" id="imgFxBtn" title="選んだ画像を加工（線画・少女漫画風・エフェクト）"><span class="ms">auto_fix_high</span>画像の<br>加工</button>
@@ -572,7 +571,7 @@ body.aiopen #aiSplit{display:block}
       <button class="card" data-f="print"><b><span class="ms">print</span>印刷</b><span>プリンターまたはPDFに印刷します</span></button>
       <button class="card" data-f="tex"><b><span class="ms">functions</span>TeX（LaTeX）に変換</b><span>この文書や資料をTeXにしてZIPで保存</span></button>
       <button class="card" data-f="mail"><b><span class="ms">mail</span>メールで送る</b><span>添付用のファイルを保存します</span></button>
-      <button class="card" data-f="bak"><b><span class="ms">backup</span>まとめてバックアップ</b><span>すべての文書・挿絵・手書きフォント・マップを1つのファイルに保存します</span></button>
+      <button class="card" data-f="bak"><b><span class="ms">backup</span>まとめてバックアップ</b><span>すべての文書・挿絵・手書きフォントを1つのファイルに保存します</span></button>
       <button class="card" data-f="ver"><b><span class="ms">new_releases</span>更新のお知らせ</b><span>新しく入った機能と、いまの版</span></button>
       <button class="card" data-f="bug"><b><span class="ms">bug_report</span>不具合を報告</b><span>困ったことを、端末の情報つきでまとめます（文書の中身は入りません）</span></button>
       <button class="card" data-f="restore"><b><span class="ms">settings_backup_restore</span>バックアップから戻す</b><span>バックアップのファイル（.portriumbak）から戻します</span></button>
@@ -906,59 +905,6 @@ body.aiopen #aiSplit{display:block}
 @media(max-width:900px){.ppwrap{flex-direction:column;overflow:auto}.ppview{flex:none;flex-direction:column;height:auto}.ppview figure{height:42vh;flex:none}.ppside{width:auto;overflow:visible}}
 .drstage{position:relative}.drselbar{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:max-content;width:max-content;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:calc(100% - 12px);background:#fffffff0;border:1px solid var(--line);border-radius:8px;padding:4px;box-shadow:0 2px 10px #0003;z-index:2;font-size:12.5px;color:#222}.drselbar button{display:flex;align-items:center;gap:3px;padding:4px 8px;border:1px solid #ccd;border-radius:6px;background:#fff;color:#222;cursor:pointer;font:inherit}.drselbar button .ms{font-size:17px}.drselbar button.pri{background:#C2255C;color:#fff;border-color:#C2255C}.drselbar .hint{align-self:center;padding:0 6px;color:#555}
 .att{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 6px;margin:0 2px;border:1px solid light-dark(#e3c3d0,#5a3a48);border-radius:8px;background:light-dark(#fff,#2a2a2a);cursor:pointer;vertical-align:middle;line-height:1.3;user-select:none;text-indent:0}.att:hover{border-color:#C2255C;box-shadow:0 1px 4px #C2255C33}.att .attn{font-size:.95em;color:var(--ink)}.att .atts{font-size:.75em;color:var(--mut)}@media print{.att{border-color:#999}}
-#rtP .box{width:min(1180px,100%);height:min(94vh,880px);display:flex;flex-direction:column}
-#rtP h3{margin:0;padding:14px 18px 6px;font-size:17px}
-.rtbody{flex:1;min-height:0;overflow:auto;padding:6px 16px}
-.rthome{display:flex;flex-direction:column;gap:12px;max-width:760px}
-.rtstart{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.7}
-.rtstart p{margin:0}.rtnote{font-size:12.5px;color:var(--mut);line-height:1.7;margin:0}
-.rtbig{display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;height:52px;border-radius:26px}
-.rthome h4{margin:6px 0 0;font-size:14px}
-.rtlist{display:flex;flex-direction:column;gap:8px}
-.rtit{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}.rtit>div{flex:1;min-width:0}.rtit small{color:var(--mut)}
-.rtrec{display:flex;gap:14px;height:100%;min-height:420px}
-.rtcam{position:relative;flex:1;min-width:0;background:#111;border-radius:10px;overflow:hidden;display:grid;place-items:center}
-.rtcam video{width:100%;height:100%;object-fit:cover}
-.rtnocam{color:#ddd;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:14px;padding:20px;text-align:center;background:#222;border-radius:10px;min-height:180px;justify-content:center}
-.rtbadge{position:absolute;top:10px;left:10px;background:#000a;color:#fff;border-radius:16px;padding:4px 12px;font-weight:700;display:flex;align-items:center;gap:6px}
-.rtdot{width:10px;height:10px;border-radius:50%;background:#ff3b3b;animation:rtb 1s infinite}@keyframes rtb{50%{opacity:.25}}
-.rtside{width:340px;flex:none;display:flex;flex-direction:column;gap:10px}.rtside canvas{width:100%;aspect-ratio:1;border-radius:10px;border:1px solid var(--line)}
-.rtstat{font-size:14px;line-height:1.8}
-.rtshow{display:flex;gap:16px}
-.rtl{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}.rtl video{width:100%;max-height:56vh;background:#111;border-radius:10px}
-.rtnav{display:flex;align-items:center;gap:12px;background:#4A1D36;color:#fff;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5;min-height:52px}
-.rtr{width:420px;flex:none;display:flex;flex-direction:column;gap:8px}.rtr canvas{width:100%;aspect-ratio:1;border-radius:10px;border:1px solid var(--line);cursor:pointer}
-.rtsum{font-size:14px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.rtsteps{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:14px}
-.rtsteps li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent}.rtsteps li:hover{border-color:var(--line)}.rtsteps li.on{background:light-dark(#FCE4EE,#4A2236);border-color:#C2255C}
-.rtsi{width:28px;height:28px;flex:none;border-radius:50%;background:#C2255C;position:relative}
-.rtsi::after{content:'';position:absolute;inset:0;margin:auto;width:0;height:0}
-.rtsi-start{background:#2E8B57}.rtsi-goal{background:#C2255C}.rtsi-left,.rtsi-right{background:#F5B942}
-.rtsi-right::after{border-left:9px solid #4A1D36;border-top:6px solid transparent;border-bottom:6px solid transparent;left:3px}
-.rtsi-left::after{border-right:9px solid #4A1D36;border-top:6px solid transparent;border-bottom:6px solid transparent;left:-3px}
-.rtsi-start::after{border-bottom:9px solid #fff;border-left:6px solid transparent;border-right:6px solid transparent}
-.rtsi-goal::after{width:9px;height:9px;background:#fff;border-radius:2px}
-@media(max-width:900px){.rtrec{flex-direction:column;min-height:0}.rtcam{height:36vh;flex:none}.rtside{width:auto}.rtside canvas{max-height:30vh;width:auto;align-self:center}.rtshow{flex-direction:column}.rtr{width:auto}}
-.mfwrap{display:flex;gap:14px}
-.mfmap{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;position:relative}
-.mfmap canvas{width:100%;border-radius:10px;border:1px solid var(--line);cursor:pointer;background:#F4F1EC}
-.mfbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}.mfbar .sp{flex:1}.mfname{font-size:15px}.mfbar select{font:inherit;padding:3px}
-.mfhint{display:none;position:absolute;left:8px;right:8px;top:44px;background:#4A1D36;color:#fff;border-radius:8px;padding:8px 12px;font-size:13.5px;line-height:1.6;z-index:2}.mfhint.on{display:block}.mfhint .btn{margin-left:6px}
-.mfsum{font-size:13.5px;line-height:1.7}.mfsum small{color:var(--mut)}
-.mfside{width:390px;flex:none;display:flex;flex-direction:column;gap:10px}
-.mfadd{display:flex;gap:8px;flex-wrap:wrap}.mfadd .btn{display:flex;align-items:center;gap:4px;flex:1;justify-content:center;height:40px}
-.mflist{display:flex;flex-direction:column;gap:6px}
-.mfit{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13.5px}
-.mfno{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:12px}
-.mfic{font-size:26px;width:44px;text-align:center;color:#C2255C;flex:none}.mfth{width:44px;height:44px;object-fit:cover;border-radius:6px;flex:none;background:#eee}
-.mftx{flex:1;min-width:0;line-height:1.5}.mftx small{color:var(--mut)}
-.mfph{display:flex;flex-direction:column;gap:8px}.mfph img{max-width:100%;max-height:52vh;border-radius:8px;align-self:center}.mfphi{font-size:14px;line-height:1.8}.mflr{color:#C2255C;font-weight:700}
-.rtvwrap{position:relative}
-.rtcomp{position:absolute;left:10px;bottom:10px;background:#000b;color:#fff;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.5;pointer-events:none}
-.rtcompv{top:10px;bottom:auto}
-.rtshot{position:absolute;right:14px;bottom:14px;width:62px;height:62px;border-radius:50%;border:4px solid #fff;background:#C2255C;color:#fff;display:grid;place-items:center;cursor:pointer}.rtshot .ms{font-size:28px}.rtshot.flash{background:#fff;color:#C2255C}
-.rtel{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}.rtelh{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;align-items:baseline}.rtelh small{color:var(--mut)}.rtel canvas{width:100%;cursor:pointer}
-@media(max-width:900px){.mfwrap{flex-direction:column}.mfside{width:auto}}
 #hbP .box{width:min(1220px,100%);height:min(95vh,900px);display:flex;flex-direction:column}
 #hbP h3{margin:0;padding:14px 18px 6px;font-size:17px}
 .hbbody{flex:1;min-height:0;overflow:auto;padding:6px 16px}
@@ -1081,11 +1027,6 @@ span.cmt{background:light-dark(#fff1a8,#5a4a10);border-bottom:2px solid #F5B942;
   </div>
   <div class="acts"><span id="ppBusy" class="ppbusy"></span><button class="btn" id="ppPng" type="button">予想の画像を書き出す</button><button class="btn" id="ppApply" type="button" style="display:none">この白黒で文書の画像を置き換える</button><button class="btn" id="ppClose" type="button">閉じる</button></div>
 </div></div>
-<div class="dlg" id="rtP" role="dialog" aria-modal="true" aria-label="道のりマップ"><div class="box">
-  <h3><span class="ms" style="vertical-align:-4px;color:#C2255C">route</span> 道のりマップ — 歩きながら撮影して地図・ナビに</h3>
-  <div class="rtbody" id="rtB"></div>
-  <div class="acts" id="rtA"></div>
-</div></div>
 <div class="dlg" id="hbP" role="dialog" aria-modal="true" aria-label="人体アングル"><div class="box">
   <h3><span class="ms" style="vertical-align:-4px;color:#C2255C">accessibility_new</span> 人体アングル — 写真から体型とポーズを読み取り、好きな角度で見る</h3>
   <div class="hbbody" id="hbB"></div>
@@ -1148,10 +1089,8 @@ body.mobile #status input[type=range],body.mobile #zIn,body.mobile #zOut,body.mo
 <input type="file" id="openIn" accept=".docx,.txt" hidden>
 <input type="file" id="imgIn" accept="image/*" hidden>
 <input type="file" id="fileAttIn" multiple hidden>
-<input type="file" id="mfPhIn" accept="image/jpeg,image/*" multiple hidden>
 <input type="file" id="hbIn" accept="image/*" hidden>
 <input type="file" id="bakIn" accept=".portriumbak,.beyondbak,.zip" hidden>
-<input type="file" id="rtImpIn" accept=".portriummap,.beyondmap,.zip" hidden>
 <input type="file" id="fileInsIn" accept=".docx,.txt,.md,.html,.htm,.csv,.tsv,.xlsx,.xlsm,.xls,.ods,.pdf,image/*" multiple hidden>
 
 <script>/*! @license DOMPurify 3.5.0 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.0/LICENSE */
@@ -22439,7 +22378,6 @@ const ORIG=[
  {k:'pad',ic:'gesture',g:'書く・計算',n:'読めない字を手書き入力',old:'読み方の分からない漢字は、IMEの手書きパッドを探して開くか、部首や画数で調べる必要があり、読み方や意味までは分かりませんでした。',nw:'描いた字をAIが読み取り、候補の字を読み方（音読み・訓読み）と意味つきで出します。押すだけでカーソルの位置に入ります。',st:['入力したい場所にカーソルを置きます。','「挿入」タブの「手書きで入力」を押し、分からない字をマウスで描きます。','「認識」を押し、出てきた候補から正しい字を押します。'],tip:'続けて次の字を描けます。漢字の読み方を調べる辞書がわりにも使えます。',go:()=>padOpen()},
  {k:'draw',ic:'brush',g:'つくる',n:'漫画・イラスト（レイヤー）',old:'Wordの描画は図形を組み合わせるのが中心で、レイヤーもなく、漫画のコマ割りや吹き出し、トーン、集中線は別の専用ソフトが必要でした。',nw:'レイヤー（表示・透明度・ロック・順番・写真の下絵）を使って、イラストや漫画を描けます。コマ割り、吹き出し（ふつう・叫び・考え中）、縦書きのセリフ、トーン、集中線もそろい、描いた絵は「マイ挿絵」に登録して何度でも文書に入れられます。',st:['「挿入」タブの「お絵かき（漫画・挿絵）」を押し、用紙（横長・漫画1ページ・正方形）を選びます。','漫画なら「コマ割りを入れる」でひな形を入れ、レイヤーを分けて絵を描きます（写真を下絵にしてなぞることもできます）。','「吹き出し」をドラッグしてセリフを入れ、「トーン」「集中線」で仕上げます。','名前を付けて「マイ挿絵に登録」し、「文書に入れる」を押します。'],tip:'セリフは縦書きにでき、自分で作った手書きフォントも使えます。',go:()=>drOpen()},
  {k:'body',ic:'accessibility_new',g:'つくる',n:'人体アングル（写真からデッサン人形）',old:'WordやExcelには、人物の絵の参考にできる機能はありませんでした。仰角（あおり）や俯瞰の人物を描くには、別のデッサン人形ソフトでポーズを一から作るか、想像で描くしかありませんでした。',nw:'人物の写真を1〜2枚選ぶと、AIが関節の位置を読み取り、その人の体型とポーズのデッサン人形を作ります。人形は、正面・横・後ろ、仰角（あおり）・俯瞰・鳥瞰、広角〜望遠のレンズ、頭身を変えて見られます。アイレベル（目の高さ）と縦のパース線も表示するので、パースの確認に使えます。できた絵は、お絵かきの下絵にしたり、画像生成AIへの頼み方の文章と一緒に使ったりできます。',st:['「挿入」タブの「人体アングル」を押します。','使ってよい写真であることを確かめてチェックを入れ、写真を1〜2枚選んで「骨格を読み取って人形にする」を押します（写真なしでも標準の人形で使えます）。','アングルのボタン（仰角・俯瞰・鳥瞰など）やスライダー、人形のドラッグで角度を変えます。','「お絵かきの下絵にする」でなぞって描けます。「画像生成AIへの頼み方」で、下絵と写真を使って推定画像を頼む文章も作れます。'],tip:'自分で撮った写真・自作のデータは使えます。使用を許可された共有データやフリー素材は、許可や利用規約の範囲で使えます。ネットなどで見つけた画像は、見本・参考資料としてだけ使えます（人形を作るところまでで、画像生成AIに渡す・描き写す・加工して使うことはできません）。写真を画像生成AIに渡して人物の絵を作るときは、写っている本人の了解が必要です。人形は体型・ポーズ・パースの参考で、写真のような見た目にはなりません。',go:()=>hbOpen()},
- {k:'route',ic:'route',g:'つくる',n:'マップファイル（写真・動画を1枚の地図に）',old:'写真や動画を撮っただけでは、その場所の前後左右の関係、東西南北、高低差が分からなくなります。WordやExcelには地図を作る機能がなく、地図ソフトで経路を描いて切り取り、写真を一つずつ貼る必要がありました。',nw:'歩きながら撮った動画（道のり）や写真を「コマ」として1つのマップファイルにまとめ、1枚の地図に重ねます。コマごとに「どこで・どちらを向いて・標高何mで・いつ」撮ったかが分かり、写真は撮影場所と向きを自動で読み取ります。左手・右手・背後がどの方角か、画角（写る範囲の角度）、カメラの傾き（見上げ・見下ろし）も出るので、絵を描くときに部屋や建物の向き（扉が右か左か）や、パース・画角のおかしさを確かめられます。高低差の断面図、道順、ナビ画面も作れます。',st:['「挿入」タブの「道のりマップ」で「新しいマップファイル」を押します。','「歩いて撮影」で動画と道のりを記録します（撮影中に「写真」ボタンで写真も残せます）。今までの写真は「写真を追加」で入れます。','地図の上の番号やコマを押すと、写真の向き・標高・左右の方角や、動画のナビ画面が出ます。','「文書に入れる」で地図とコマの説明を文書に入れ、「マップファイルを書き出す」で1つのファイル（.portriummap）として保存・共有できます。'],tip:'カメラの向きはスマホの方位センサー、標高は国土地理院のデータ（日本国内・ネットが必要）を使います。写真の場所や向きが記録されていないときは、地図の上で押して決められます。',go:()=>rtOpen()},
  {k:'filepaste',ic:'note_add',g:'書く',n:'ファイルを貼り付け（中身を丸ごと／アイコン）',old:'Wordにも「挿入」→「オブジェクト」→「ファイルからテキスト」で別の文書の中身を入れる機能はありますが、奥まった場所にあって知られていません。また、ファイルをコピーしてWordに貼り付けると、多くの場合は中身ではなくアイコン（埋め込み）になり、「中身を入れたいのか」「ファイルのまま入れたいのか」をその場で選べませんでした。',nw:'ファイルをコピーして貼り付けるか、ドラッグして落とすと、「中身を丸ごと入れる」か「アイコンで入れる（添付）」かを選べます。中身なら、Word・テキストは文章、Excel・CSVは計算できる表、PDFは文字、画像はそのまま展開されます。アイコンなら元のファイルがそのまま文書にしまわれ、押すと取り出したり、あとから中身を展開したりできます。',st:['入れたい場所にカーソルを置きます。','エクスプローラー（Macならファインダー）でファイルを選んで Ctrl+C を押し、文書の上で Ctrl+V を押します（ドラッグして落としても同じです）。','「中身を丸ごと入れる」か「アイコンで入れる（添付）」を選びます。','ボタンから直接入れることもできます。「挿入」タブの「ファイルの中身」は中身を丸ごと、「ファイルを添付」はアイコンで入ります（スマホはこちら）。'],tip:'アイコン（添付）は1つ3MBまでです。Word形式で保存すると、添付はファイル名の文字だけが残ります（中身のファイルはPortriumの中だけで保たれます）。写真やスキャンのPDFは、文字として取り出せません。',go:()=>$('#fileInsIn').click()},
  {k:'cutsel',ic:'lasso_select',g:'つくる',n:'投げ縄で消す・文字の一部を消す',old:'Wordでは絵の一部だけを囲んで消したり動かしたりできず、文字は1文字丸ごとでしか消せませんでした。',nw:'お絵かきで「投げ縄」「四角で選ぶ」「点で囲む」を使って範囲を囲み、中を消す・外側を消す・切り取り・コピー・貼り付け・囲んで動かすができます。文書の文字は「文字を絵にする」で同じ書体のまま絵になり、消しゴムや投げ縄で一部だけ消せます。',st:['絵なら、お絵かきで「投げ縄」などを選び、消したい部分を囲みます。','上に出るボタンで「中を消す」「外を消す」「囲んで動かす」などを選びます。動かすときは、ドラッグで移動、右下の■で大きさを変え、「確定」を押します。','文字なら、文書で文字を選び、「ホーム」タブの鏡文字ボタンの右にある「文字を絵にする」を押します。','お絵かきが開くので、消しゴムや投げ縄で消し、「マイ挿絵に登録」を押すと文書の文字も変わります。'],tip:'絵にした文字は、クリックして出るバーの「文字に戻す」でいつでも元の文字に戻せます。絵になっている間は、検索や翻訳・読み上げの対象から外れます。',go:()=>{drOpen();const b=document.querySelector('#drTl [data-t=lasso]');if(b)b.click()}},
  {k:'proof',ic:'print',g:'つくる',n:'印刷プレビュー（色味の確認）',old:'Wordで描いた絵や写真は画面の色（RGB）のまま扱われ、印刷したときにどんな色になるかは、刷ってみるか専用ソフトを使わないと分かりませんでした。',nw:'絵や写真を、紙の種類（コート紙・上質紙・新聞用紙）ごとに刷ったときの色で予想して表示します。刷れない鮮やかな色にはピンクのしまで印を付け、白黒やモノクロ2階調（白と黒だけ）で刷ったときの見え方も確かめられます。',st:['お絵かき画面の「印刷の色を確かめる」か、文書の画像をクリックして出るバーの「印刷の色」を押します。','紙の種類と刷り方（カラー・白黒・モノクロ2階調）を選びます。','ピンクのしまの部分が刷れない色です。「押している間だけ元の色にする」で見比べられます。','「予想の画像を書き出す」で保存できます。文書の画像は白黒・モノクロに置き換えることもできます。'],tip:'目安の予想です。色をきっちり合わせたいときは、印刷所の色見本（色校正）で確かめてください。',go:()=>ppFromDoc(pickImg)},
@@ -22803,354 +22741,18 @@ $('#t2aBtn').onmousedown=e=>e.preventDefault();$('#t2aBtn').onclick=()=>txtToArt
 $('#drProof').onclick=ppFromDraw;
 $('#drClose').onclick=()=>$('#drP').classList.remove('on');
 
-/* ---------- 道のりマップ／マップファイル（写真・途切れた動画を「コマ」として1枚の地図に統合） ---------- */
-const RTS={db:null,view:'home',cur:null,rec:null,tiles:new Map(),url:null,mapId:null,bg:'osm',dem:new Map(),urls:[]};
+/* ---------- 前の版の「マップファイル」のデータ（機能は外したが、バックアップで失わないよう読み書きだけ残す） ---------- */
+const RTS={db:null};
+const RAD=Math.PI/180;
 function rtDB(){return new Promise((ok,ng)=>{if(RTS.db)return ok(RTS.db);if(!window.indexedDB)return ng(new Error('idb'));const r=indexedDB.open(KEY+'-routes',2);
   r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('r'))d.createObjectStore('r',{keyPath:'id'});if(!d.objectStoreNames.contains('m'))d.createObjectStore('m',{keyPath:'id'})};
   r.onsuccess=()=>{RTS.db=r.result;ok(RTS.db)};r.onerror=()=>ng(r.error)})}
 async function rtTx(st,mode,fn){const db=await rtDB();return new Promise((ok,ng)=>{const tx=db.transaction(st,mode);const s=tx.objectStore(st);let res;const q=fn(s);if(q)q.onsuccess=()=>{res=q.result};tx.oncomplete=()=>ok(res);tx.onerror=()=>ng(tx.error)})}
 const rtPut=o=>rtTx('r','readwrite',s=>s.put(o)),rtAll=()=>rtTx('r','readonly',s=>s.getAll()),rtGetR=id=>rtTx('r','readonly',s=>s.get(id)),rtDelR=id=>rtTx('r','readwrite',s=>s.delete(id));
 const mfPut=o=>rtTx('m','readwrite',s=>s.put(o)),mfAll=()=>rtTx('m','readonly',s=>s.getAll()),mfGet=id=>rtTx('m','readonly',s=>s.get(id)),mfDel=id=>rtTx('m','readwrite',s=>s.delete(id));
-const RAD=Math.PI/180;
-function rtDist(a,b){const dLa=(b.lat-a.lat)*RAD,dLo=(b.lon-a.lon)*RAD;const h=Math.sin(dLa/2)**2+Math.cos(a.lat*RAD)*Math.cos(b.lat*RAD)*Math.sin(dLo/2)**2;return 12742000*Math.asin(Math.min(1,Math.sqrt(h)))}
-function rtBear(a,b){const y=Math.sin((b.lon-a.lon)*RAD)*Math.cos(b.lat*RAD),x=Math.cos(a.lat*RAD)*Math.sin(b.lat*RAD)-Math.sin(a.lat*RAD)*Math.cos(b.lat*RAD)*Math.cos((b.lon-a.lon)*RAD);return(Math.atan2(y,x)/RAD+360)%360}
-const rtDir8=h=>['北','北東','東','南東','南','南西','西','北西'][Math.round(((h%360)+360)%360/45)%8];
-const rtDir16=h=>['北','北北東','北東','東北東','東','東南東','南東','南南東','南','南南西','南西','西南西','西','西北西','北西','北北西'][Math.round(((h%360)+360)%360/22.5)%16];
-function rtMerc(lat,lon,z){const s=256*2**z,sl=Math.sin(lat*RAD);return[(lon+180)/360*s,(.5-Math.log((1+sl)/(1-sl))/(4*Math.PI))*s]}
-const fmtM=m=>m>=1000?(m/1000).toFixed(2)+' km':Math.round(m)+' m';
-const fmtT=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒'};
-const fmtC=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const fmtD=t=>{if(t!=null&&t<1e9)return '';const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
-const tiltTx=p=>p==null?'':Math.abs(p)<4?'ほぼ水平':p>0?(p<15?`やや見上げ ${Math.round(p)}°`:`見上げ ${Math.round(p)}°`):(p>-15?`やや見下ろし ${Math.round(-p)}°`:`見下ろし ${Math.round(-p)}°`);
-const fovOf=(f35,portrait)=>f35?Math.round(2*Math.atan((portrait?24:36)/(2*f35))/RAD):null;
-const lrHint=h=>`左手＝${rtDir8(h-90)}・右手＝${rtDir8(h+90)}・背後＝${rtDir8(h+180)}`;
-const angAvg=(a,b,k)=>{const d=((b-a+540)%360)-180;return(a+d*k+360)%360};
-/* 背景の地図 */
-const BGS={osm:{n:'OpenStreetMap',u:(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`,max:19,a:'© OpenStreetMap contributors'},
-  std:{n:'地理院地図（標準）',u:(z,x,y)=>`https://cyberjapandata.gsi.go.jp/xyz/std/${z}/${x}/${y}.png`,max:18,a:'出典：国土地理院'},
-  photo:{n:'地理院（航空写真）',u:(z,x,y)=>`https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/${z}/${x}/${y}.jpg`,max:18,a:'出典：国土地理院'},
-  hill:{n:'地理院（地形の凸凹）',u:(z,x,y)=>`https://cyberjapandata.gsi.go.jp/xyz/hillshademap/${z}/${x}/${y}.png`,max:16,a:'出典：国土地理院'},
-  none:{n:'背景なし',max:0}};
-try{const b=localStorage.getItem(KEY+'-rtbg');if(b&&BGS[b])RTS.bg=b}catch(e){}
-function rtTileImg(bg,z,x,y){const B=BGS[bg];if(!B||!B.u)return null;const n=2**z;x=((x%n)+n)%n;if(y<0||y>=n)return null;const u=B.u(z,x,y);let im=RTS.tiles.get(u);
-  if(!im){USE.add('tile');im=new Image();im.crossOrigin='anonymous';im.onload=()=>{clearTimeout(RTS.tt);RTS.tt=setTimeout(()=>{if(RTS.redraw)RTS.redraw()},60)};im.onerror=()=>{im.bad=true};im.src=u;RTS.tiles.set(u,im)}return im}
-const bgSvc=bg=>bg==='osm'?'osm':(bg==='std'||bg==='photo'||bg==='hill')?'gsi':null;
-function rtTiles(x,bg,z,ox,oy,W,H,extra=0){if(RTS.anonView)return 0;const B=BGS[bg];if(!B||!B.u)return 0;const sv=bgSvc(bg);if(sv&&!SVC.ok(sv)){if(SVC.state(sv)!=='no'&&SVC.state(sv)!=='never'&&!RTS.asking){RTS.asking=1;SVC.ask(sv).then(ok=>{RTS.asking=0;if(ok&&RTS.redraw)RTS.redraw()})}return 0}const zt=Math.min(z,B.max),sc=2**(z-zt),ts=256*sc;let n=0;
-  for(let ty=Math.floor((oy-extra)/ts);ty<=Math.floor((oy+H+extra)/ts);ty++)for(let tx=Math.floor((ox-extra)/ts);tx<=Math.floor((ox+W+extra)/ts);tx++){const im=rtTileImg(bg,zt,tx,ty);if(im&&im.complete&&im.naturalWidth&&!im.bad){x.drawImage(im,tx*ts-ox,ty*ts-oy,ts,ts);n++}}return n}
-function rtGrid(x,ox,oy,W,H,extra=0){x.strokeStyle='#E4DDD3';x.lineWidth=1;const g=50;for(let gx=((-ox%g)+g)%g-extra-g;gx<W+extra;gx+=g){x.beginPath();x.moveTo(gx,-extra);x.lineTo(gx,H+extra);x.stroke()}for(let gy=((-oy%g)+g)%g-extra-g;gy<H+extra;gy+=g){x.beginPath();x.moveTo(-extra,gy);x.lineTo(W+extra,gy);x.stroke()}}
-function rtDeco(x,W,H,lat,z,rot,tiles,bg){const mpp=156543.034*Math.cos(lat*RAD)/2**z;const nice=[5,10,20,50,100,200,500,1000].find(v=>v/mpp>=70)||1000,bw=nice/mpp;
-  x.fillStyle='#ffffffd9';x.fillRect(10,H-34,bw+20,24);x.fillStyle='#4A1D36';x.fillRect(20,H-18,bw,4);x.fillRect(20,H-24,2,10);x.fillRect(20+bw-2,H-24,2,10);x.font='11px sans-serif';x.textAlign='left';x.textBaseline='alphabetic';x.fillText(fmtM(nice),24,H-21);
-  x.save();x.translate(W-26,30);x.fillStyle='#ffffffd9';x.beginPath();x.arc(0,0,18,0,Math.PI*2);x.fill();x.rotate(-(rot||0)*RAD);x.fillStyle='#C2255C';x.beginPath();x.moveTo(0,-15);x.lineTo(6,2);x.lineTo(-6,2);x.closePath();x.fill();x.fillStyle='#4A1D36';x.font='700 11px sans-serif';x.textAlign='center';x.fillText('N',0,13);x.restore();
-  if(tiles){x.font='10px sans-serif';const t=BGS[bg].a,tw=x.measureText(t).width;x.fillStyle='#ffffffcc';x.fillRect(W-tw-10,H-16,tw+10,16);x.fillStyle='#333';x.textAlign='right';x.fillText(t,W-5,H-4)}}
-function rtFan(x,a,b,h,len,col,fov=57){const w=Math.max(10,Math.min(150,fov))*RAD/2;x.save();x.translate(a,b);x.rotate(h*RAD);x.beginPath();x.moveTo(0,0);x.arc(0,0,len,-Math.PI/2-w,-Math.PI/2+w);x.closePath();const g=x.createRadialGradient(0,0,4,0,0,len);g.addColorStop(0,col+'aa');g.addColorStop(1,col+'10');x.fillStyle=g;x.fill();x.restore()}
-/* 記録した点を整える */
-function rtClean(pts){let p=pts.filter(q=>q.acc<=35);if(p.length<2)p=pts.filter(q=>q.acc<=80);if(p.length<2)p=pts.slice();
-  const out=[];for(const q of p){const l=out[out.length-1];if(l){const d=rtDist(l,q),dt=(q.t-l.t)/1000;if(dt>0&&d/dt>12)continue;if(d<1.2&&q.t-l.t<4000)continue}out.push({...q})}
-  return out.map((q,i)=>{if(i===0||i===out.length-1)return q;const a=out[i-1],b=out[i+1];return{...q,lat:(a.lat+2*q.lat+b.lat)/4,lon:(a.lon+2*q.lon+b.lon)/4}})}
-function rtSimplify(p,tol){if(p.length<3)return p.map((q,i)=>i);const o=p[0],k=Math.cos(o.lat*RAD);const xy=p.map(q=>[(q.lon-o.lon)*111320*k,(q.lat-o.lat)*110540]);const keep=new Set([0,p.length-1]);
-  (function dp(a,b){let mx=0,mi=-1;const[ax,ay]=xy[a],[bx,by]=xy[b],L=Math.hypot(bx-ax,by-ay)||1;for(let i=a+1;i<b;i++){const[x,y]=xy[i];const d=Math.abs((bx-ax)*(ay-y)-(ax-x)*(by-ay))/L;if(d>mx){mx=d;mi=i}}if(mx>tol){keep.add(mi);dp(a,mi);dp(mi,b)}})(0,p.length-1);
-  return[...keep].sort((a,b)=>a-b)}
-function rtAnalyze(r){const p=rtClean(r.pts||[]);const cum=[0];for(let i=1;i<p.length;i++)cum.push(cum[i-1]+rtDist(p[i-1],p[i]));
-  const total=cum[cum.length-1]||0,dur=p.length>1?p[p.length-1].t-p[0].t:0;const steps=[];
-  if(p.length>=2){const idx=rtSimplify(p,7);let h0=null;for(let j=1;j<idx.length;j++){if(cum[idx[j]]-cum[idx[0]]>6){h0=rtBear(p[idx[0]],p[idx[j]]);break}}
-    steps.push({i:0,t:p[0].t,d:0,kind:'start',text:`スタート${h0!=null?`（${rtDir8(h0)}へ進む）`:''}`});let last=0;
-    for(let j=1;j<idx.length-1;j++){const a=p[idx[j-1]],b=p[idx[j]],c=p[idx[j+1]];const l1=cum[idx[j]]-cum[idx[j-1]],l2=cum[idx[j+1]]-cum[idx[j]];if(l1<5||l2<5)continue;
-      const d=((rtBear(b,c)-rtBear(a,b)+540)%360)-180,ad=Math.abs(d);if(ad<30)continue;const s=d>0?'右':'左';
-      const tx=ad<60?`やや${s}へ進む`:ad<140?`${s}に曲がる`:`${s}に大きく曲がる（引き返すように）`;
-      const dd=cum[idx[j]]-cum[last];if(steps.length>1&&dd<10)continue;steps.push({i:idx[j],t:b.t,d:dd,kind:d>0?'right':'left',text:tx+`（${rtDir8(rtBear(b,c))}へ）`});last=idx[j]}
-    steps.push({i:p.length-1,t:p[p.length-1].t,d:total-cum[last],kind:'goal',text:'ゴール'})}
-  return{p,cum,total,dur,steps,hs:r.hs||[],elev:r.elev||null}}
-function rtFitPts(pts,W,H,pad,maxZ=19){if(pts.length===1)pts=[pts[0],{lat:pts[0].lat+.0004,lon:pts[0].lon+.0004},{lat:pts[0].lat-.0004,lon:pts[0].lon-.0004}];
-  for(let z=maxZ;z>=10;z--){const xs=pts.map(q=>rtMerc(q.lat,q.lon,z));const mnx=Math.min(...xs.map(a=>a[0])),mxx=Math.max(...xs.map(a=>a[0])),mny=Math.min(...xs.map(a=>a[1])),mxy=Math.max(...xs.map(a=>a[1]));
-    if((mxx-mnx<=W-2*pad&&mxy-mny<=H-2*pad)||z===10)return{z,cx:(mnx+mxx)/2,cy:(mny+mxy)/2}}}
-const rtFit=(p,W,H,pad)=>rtFitPts(p,W,H,pad);
-function rtTiltAt(A,t){const hs=A.hs;if(!hs||!hs.length||hs[0].p==null)return null;let b=hs[0];for(const q of hs){if(q.t<=t)b=q;else break}return b.p}
-function rtHeadAt(A,t){const hs=A.hs;if(!hs||!hs.length)return null;let lo=0,hi=hs.length-1;if(t<=hs[0].t)return hs[0].h;if(t>=hs[hi].t)return hs[hi].h;while(hi-lo>1){const m=(lo+hi)>>1;if(hs[m].t<=t)lo=m;else hi=m}const a=hs[lo],b=hs[hi];return angAvg(a.h,b.h,(t-a.t)/((b.t-a.t)||1))}
-function rtPosAt(A,t){const p=A.p;if(!p.length)return null;let r;
-  if(t<=p[0].t)r={...p[0],mv:p.length>1?rtBear(p[0],p[1]):0,k:0,f:0};else{let lo=0,hi=p.length-1;if(t>=p[hi].t)r={...p[hi],mv:hi>0?rtBear(p[hi-1],p[hi]):0,k:hi,f:0};
-    else{while(hi-lo>1){const m=(lo+hi)>>1;if(p[m].t<=t)lo=m;else hi=m}const a=p[lo],b=p[hi],f=(t-a.t)/((b.t-a.t)||1);r={lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f,mv:rtBear(a,b),k:lo,f,t}}}
-  const ch=rtHeadAt(A,t);r.cam=ch;r.h=ch!=null?ch:r.mv;return r}
-/* 1本の道のりの地図（ナビ画面・撮影中） */
-function rtDraw(cv,A,opt={}){const W=cv.width,H=cv.height,x=cv.getContext('2d'),p=A.p;x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.fillStyle='#F4F1EC';x.fillRect(0,0,W,H);
-  if(p.length<1){x.fillStyle='#7A4A62';x.font='16px sans-serif';x.textAlign='center';x.fillText('位置情報がまだありません',W/2,H/2);x.restore();return{tiles:false}}
-  const bg=opt.bg||RTS.bg,pad=opt.pad??48;let f=opt.fit||rtFitPts(p,W,H,pad);const rot=opt.rot&&opt.me?opt.me.mv:0;const ax=W/2,ay=rot?H*.62:H/2;
-  let z=f.z,ox=f.cx-W/2,oy=f.cy-H/2;if(rot){z=Math.min(19,f.z+1);const[mx,my]=rtMerc(opt.me.lat,opt.me.lon,z);ox=mx-ax;oy=my-ay}
-  const ext=rot?Math.hypot(W,H)/2:0;if(rot){x.translate(ax,ay);x.rotate(-rot*RAD);x.translate(-ax,-ay)}
-  let tiles=opt.tiles===false?0:rtTiles(x,bg,z,ox,oy,W,H,ext);if(!tiles)rtGrid(x,ox,oy,W,H,ext);
-  const P=q=>{const[a,b]=rtMerc(q.lat,q.lon,z);return[a-ox,b-oy]};const pts=p.map(P);
-  x.lineJoin='round';x.lineCap='round';x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.strokeStyle='#fff';x.lineWidth=9;x.stroke();x.strokeStyle=opt.col||'#C2255C';x.lineWidth=5;x.stroke();
-  const dot=(q,fill,label,r=11)=>{const[a,b]=P(q);x.save();x.translate(a,b);x.rotate(rot*RAD);x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.fillStyle=fill;x.fill();x.lineWidth=2.5;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font=`700 ${r>9?12:10}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(label,0,.5);x.restore()};
-  let n=0;(A.steps||[]).forEach(s=>{if(s.kind==='left'||s.kind==='right')dot(p[s.i],'#4A1D36',String(++n),9)});
-  (opt.photos||[]).forEach(ph=>{const[a,b]=P(ph);if(ph.h!=null)rtFan(x,a,b,ph.h,34,'#F5B942',ph.fov||57);x.save();x.translate(a,b);x.rotate(rot*RAD);x.beginPath();x.arc(0,0,8,0,Math.PI*2);x.fillStyle='#F5B942';x.fill();x.lineWidth=2;x.strokeStyle='#4A1D36';x.stroke();x.restore()});
-  dot(p[0],'#2E8B57','S');if(p.length>1&&opt.live!==true)dot(p[p.length-1],'#C2255C','G');
-  if(opt.me){const[a,b]=P(opt.me);if(opt.me.cam!=null)rtFan(x,a,b,opt.me.cam,70,'#3B82F6');x.save();x.translate(a,b);x.rotate((opt.me.mv||0)*RAD);x.beginPath();x.moveTo(0,-15);x.lineTo(10,10);x.lineTo(0,5);x.lineTo(-10,10);x.closePath();x.fillStyle='#F5B942';x.fill();x.lineWidth=2.5;x.strokeStyle='#4A1D36';x.stroke();x.restore()}
-  x.setTransform(1,0,0,1,0,0);rtDeco(x,W,H,p[0].lat,z,rot,tiles,bg);x.restore();return{tiles:tiles>0,fit:f,P,z,ox,oy,rot}}
-/* 方位センサー（カメラの向き） */
-function rtCamHeading(e){let h=null;
-  if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0){h=e.webkitCompassHeading;const b=e.beta||0;if(Math.abs(b)>50){/* 立てて持つとき：iOSは画面上端の向きを返すため、そのまま使う */}return h}
-  if(e.alpha==null)return null;if(e.type==='deviceorientation'&&e.absolute!==true&&RTS.absSeen)return null;
-  const a=e.alpha*RAD,b=(e.beta||0)*RAD,g=(e.gamma||0)*RAD;const cA=Math.cos(a),sA=Math.sin(a),cB=Math.cos(b),sB=Math.sin(b),cG=Math.cos(g),sG=Math.sin(g);
-  const vx=-(cG*sA*sB+cA*sG),vy=-(sA*sG-cA*cG*sB),vz=-cB*cG;// 背面カメラの向き（東・北・上）
-  if(Math.hypot(vx,vy)<.35){h=(360-e.alpha)%360}else h=(Math.atan2(vx,vy)/RAD+360)%360;
-  RTS.pitch=Math.asin(Math.max(-1,Math.min(1,vz)))/RAD;return h}
-function rtOriStart(R){const on=e=>{if(e.type==='deviceorientationabsolute')RTS.absSeen=true;const h=rtCamHeading(e);if(h==null)return;R.h=R.h==null?h:angAvg(R.h,h,.25);if(RTS.pitch!=null)R.p=R.p==null?RTS.pitch:R.p*.75+RTS.pitch*.25;R.got=true;const t=Date.now()-R.t0;const l=R.hs[R.hs.length-1];if(!l||t-l.t>=250)R.hs.push({t,h:Math.round(R.h),p:R.p!=null?Math.round(R.p):null})};
-  R.oriOff=()=>{window.removeEventListener('deviceorientationabsolute',on);window.removeEventListener('deviceorientation',on)};
-  window.addEventListener('deviceorientationabsolute',on);window.addEventListener('deviceorientation',on)}
-async function rtOriPermission(){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'&&/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document){const r=await DeviceOrientationEvent.requestPermission();return r!=='denied'}}catch(e){}return !!window.DeviceOrientationEvent}
-/* 標高（国土地理院の標高API。使えないときはGPSの高さ） */
-async function demAt(lat,lon){if(RTS.anonView)throw new Error('anon');const k=lat.toFixed(5)+','+lon.toFixed(5);if(RTS.dem.has(k))return RTS.dem.get(k);if(!await SVC.ask('gsi'))throw new Error('svc');
-  USE.add('dem');const r=await fetch(`https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=${lon.toFixed(6)}&lat=${lat.toFixed(6)}&outtype=JSON`);const j=await r.json();const e=parseFloat(j.elevation);const v=isFinite(e)?Math.round(e*10)/10:null;RTS.dem.set(k,v);return v}
-async function demMany(list,onProg){const out=new Array(list.length).fill(null);let i=0,fail=0;const work=async()=>{while(i<list.length){const k=i++;try{out[k]=await demAt(list[k].lat,list[k].lon)}catch(e){fail++;out[k]=null}if(onProg)onProg(k)}};
-  await Promise.all([work(),work(),work(),work()]);return{vals:out,fail}}
-async function rtElev(r,A){if(A.p.length<2)return null;if(r.elev&&r.elev.v===2)return r.elev;const step=Math.max(8,A.total/90);const idx=[0];let lastD=0;for(let i=1;i<A.p.length;i++){if(A.cum[i]-lastD>=step){idx.push(i);lastD=A.cum[i]}}if(idx[idx.length-1]!==A.p.length-1)idx.push(A.p.length-1);
-  let src='gsi',vals;try{const res=await demMany(idx.map(i=>A.p[i]));vals=res.vals;if(vals.filter(v=>v!=null).length<idx.length*.6)throw 0}catch(e){src='gps';vals=idx.map(i=>A.p[i].alt!=null?A.p[i].alt:null);if(vals.filter(v=>v!=null).length<2)return null}
-  const pts=idx.map((i,k)=>({i,d:A.cum[i],e:vals[k]})).filter(q=>q.e!=null);if(pts.length<2)return null;
-  const sm=pts.map((q,k)=>({...q,e:k&&k<pts.length-1?(pts[k-1].e+2*q.e+pts[k+1].e)/4:q.e}));let up=0,dn=0;for(let k=1;k<sm.length;k++){const d=sm[k].e-sm[k-1].e;if(d>0)up+=d;else dn-=d}
-  let mxg=0,mxgAt=0;for(let k=0;k<sm.length;k++){let j=k;while(j<sm.length-1&&sm[j].d-sm[k].d<20)j++;const dd=sm[j].d-sm[k].d;if(dd>=15){const g=(sm[j].e-sm[k].e)/dd*100;if(Math.abs(g)>Math.abs(mxg)){mxg=g;mxgAt=sm[k].d}}}
-  const es=sm.map(q=>q.e);const el={v:2,src,pts:sm,min:Math.min(...es),max:Math.max(...es),up:Math.round(up),dn:Math.round(dn),grade:Math.round(mxg*10)/10,gradeAt:mxgAt};r.elev=el;try{await rtPut(r)}catch(e){}return el}
-function elevDraw(cv,el,total,curD){const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);x.fillStyle='#fff';x.fillRect(0,0,W,H);if(!el){x.fillStyle='#7A4A62';x.font='13px sans-serif';x.textAlign='center';x.fillText('高さのデータがありません',W/2,H/2);return}
-  const L=40,R=10,T=12,B=22;let lo=el.min,hi=el.max;if(hi-lo<6){const m=(hi+lo)/2;lo=m-3;hi=m+3}const pad=(hi-lo)*.15;lo-=pad;hi+=pad;
-  const X=d=>L+(W-L-R)*d/(total||1),Y=e=>T+(H-T-B)*(1-(e-lo)/(hi-lo));
-  x.strokeStyle='#eee';x.fillStyle='#666';x.font='10px sans-serif';x.textAlign='right';for(let k=0;k<=3;k++){const e=lo+(hi-lo)*k/3;x.beginPath();x.moveTo(L,Y(e));x.lineTo(W-R,Y(e));x.stroke();x.fillText(Math.round(e)+'m',L-4,Y(e)+3)}
-  x.beginPath();x.moveTo(X(el.pts[0].d),H-B);el.pts.forEach(q=>x.lineTo(X(q.d),Y(q.e)));x.lineTo(X(el.pts[el.pts.length-1].d),H-B);x.closePath();x.fillStyle='#C2255C22';x.fill();
-  x.beginPath();el.pts.forEach((q,k)=>k?x.lineTo(X(q.d),Y(q.e)):x.moveTo(X(q.d),Y(q.e)));x.strokeStyle='#C2255C';x.lineWidth=2;x.stroke();
-  x.fillStyle='#666';x.textAlign='center';x.fillText('0',L,H-6);x.fillText(fmtM(total),W-R-14,H-6);
-  if(curD!=null){let e=el.pts[0].e;for(let k=1;k<el.pts.length;k++){if(el.pts[k].d>=curD){const a=el.pts[k-1],b=el.pts[k];e=a.e+(b.e-a.e)*((curD-a.d)/((b.d-a.d)||1));break}e=el.pts[k].e}
-    x.strokeStyle='#4A1D36';x.lineWidth=1;x.beginPath();x.moveTo(X(curD),T);x.lineTo(X(curD),H-B);x.stroke();x.beginPath();x.arc(X(curD),Y(e),5,0,Math.PI*2);x.fillStyle='#F5B942';x.fill();x.strokeStyle='#4A1D36';x.lineWidth=2;x.stroke();
-    x.fillStyle='#4A1D36';x.font='700 11px sans-serif';x.textAlign=X(curD)>W-60?'right':'left';x.fillText(Math.round(e)+'m',X(curD)+(X(curD)>W-60?-8:8),T+10)}}
-/* 写真の位置・向き（EXIF）を読む */
-function exifRead(buf){try{const v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return null;let o=2;while(o<v.byteLength-4){const m=v.getUint16(o);if(m===0xFFE1){if(v.getUint32(o+4)===0x45786966)return exifTiff(v,o+10);o+=2+v.getUint16(o+2)}else if(m===0xFFDA)break;else if((m&0xFF00)===0xFF00)o+=2+v.getUint16(o+2);else break}}catch(e){}return null}
-function exifTiff(v,s){const le=v.getUint16(s)===0x4949;const g16=p=>v.getUint16(p,le),g32=p=>v.getUint32(p,le);
-  const ifd=p=>{const n=g16(p),out={};for(let i=0;i<n;i++){const e=p+2+i*12,tag=g16(e),type=g16(e+2),cnt=g32(e+4);const sz={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8}[type]||1;const vo=cnt*sz>4?s+g32(e+8):e+8;let val;
-    if(type===2){val='';for(let k=0;k<cnt-1;k++)val+=String.fromCharCode(v.getUint8(vo+k))}else if(type===5||type===10){val=[];for(let k=0;k<cnt;k++){const a=type===5?g32(vo+k*8):v.getInt32(vo+k*8,le),b=type===5?g32(vo+k*8+4):v.getInt32(vo+k*8+4,le);val.push(b?a/b:0)}}
-    else if(type===3)val=g16(vo);else if(type===4)val=g32(vo);else val=v.getUint8(vo);out[tag]=val}return out};
-  const i0=ifd(s+g32(s+4)),r={};r.ori=i0[0x0112];if(i0[0x8769]){const ex=ifd(s+i0[0x8769]);r.time=ex[0x9003]||ex[0x9004];if(ex[0xA405])r.f35=ex[0xA405];r.ew=ex[0xA002];r.eh=ex[0xA003]}
-  if(i0[0x8825]){const g=ifd(s+i0[0x8825]);const dms=a=>Array.isArray(a)?a[0]+(a[1]||0)/60+(a[2]||0)/3600:null;if(g[2]&&g[4]){r.lat=dms(g[2])*(g[1]==='S'?-1:1);r.lon=dms(g[4])*(g[3]==='W'?-1:1);if(!r.lat&&!r.lon){delete r.lat;delete r.lon}}
-    if(g[6]!=null){const a=Array.isArray(g[6])?g[6][0]:g[6];r.alt=Math.round(a*(g[5]===1?-1:1)*10)/10}if(g[0x11]!=null){r.h=Array.isArray(g[0x11])?g[0x11][0]:g[0x11];r.href=g[0x10]}}
-  if(r.time){const m=/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/.exec(r.time);r.t=m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime():null}return r}
 async function photoBlob(file,max=1600){let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){const u=URL.createObjectURL(file);try{bmp=await loadImg(u)}finally{setTimeout(()=>URL.revokeObjectURL(u),3000)}}
   const w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight,k=Math.min(1,max/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
   return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.86))}
-const objURL=b=>{const u=URL.createObjectURL(b);RTS.urls.push(u);return u};
-function rtFreeURLs(){RTS.urls.forEach(u=>URL.revokeObjectURL(u));RTS.urls=[]}
-/* ===== 画面 ===== */
-function rtOpen(){$('#rtP').classList.add('on');rtHome()}
-function rtClose(){if(RTS.rec){toast('撮影中です。先に「止めて保存」か「やめる」を押してください');return}rtStopPlayer();rtFreeURLs();RTS.placing=null;$('#rtP').classList.remove('on')}
-async function rtMigrate(){const [rs,ms]=await Promise.all([rtAll(),mfAll()]);const used=new Set();ms.forEach(m=>(m.items||[]).forEach(it=>{if(it.k==='route')used.add(it.id)}));
-  for(const r of rs){if(used.has(r.id))continue;await mfPut({id:'m'+r.id.slice(1),name:r.name,date:r.date,items:[{k:'route',id:r.id}]})}}
-async function rtHome(){RTS.view='home';RTS.mapId=null;rtStopPlayer();rtFreeURLs();let ms=[];try{await rtMigrate();ms=(await mfAll()).sort((a,b)=>b.date-a.date)}catch(e){}
-  $('#rtB').innerHTML=`<div class="rthome"><div class="rtstart"><p><b>マップファイル</b>には、歩きながら撮った動画（道のり）や写真を「コマ」として何個でも入れられます。コマは1枚の地図にまとめられ、それぞれ<b>どこで・どちらを向いて・標高何mで</b>撮ったかが分かります。半径1kmくらいまでの局所マップ向きです。</p>
-    <button type="button" class="btn pri rtbig" id="rtNewMap"><span class="ms">add_location_alt</span>新しいマップファイル</button>
-    <button type="button" class="btn" id="rtImport"><span class="ms">upload_file</span> マップファイルを読み込む（.portriummap）</button></div>
-    <h4>マップファイル</h4><div class="rtlist">${ms.length?ms.map(m=>`<div class="rtit"><div><b>${esc(m.name)}</b><br><small>${fmtD(m.date)}　コマ ${(m.items||[]).length} 個</small></div><button type="button" class="btn" data-op="${m.id}">開く</button><button type="button" class="btn" data-del="${m.id}">削除</button></div>`).join(''):'<p class="rtnote">まだありません。</p>'}</div></div>`;
-  $('#rtA').innerHTML='<button type="button" class="btn" id="rtClose">閉じる</button>';$('#rtClose').onclick=rtClose;
-  $('#rtNewMap').onclick=async()=>{const d=new Date();const m={id:'m'+d.getTime().toString(36),name:`マップ ${d.getMonth()+1}/${d.getDate()}`,date:d.getTime(),items:[]};await mfPut(m);mfShow(m.id)};
-  $('#rtImport').onclick=()=>$('#rtImpIn').click();
-  $$('#rtB [data-op]').forEach(b=>b.onclick=()=>mfShow(b.dataset.op));
-  $$('#rtB [data-del]').forEach(b=>b.onclick=()=>dialog('マップファイルの削除','このマップファイルと、中の動画・写真をすべて削除しますか？元に戻せません。',[['キャンセル',()=>$('#rtP').classList.add('on')],['削除',async()=>{const m=await mfGet(b.dataset.del);if(m)for(const it of m.items||[])if(it.k==='route')await rtDelR(it.id);await mfDel(b.dataset.del);$('#rtP').classList.add('on');rtHome()},1]]))}
-/* マップファイルの中身を整理 */
-async function mfLoad(id){const m=await mfGet(id);if(!m)return null;const kom=[];for(const it of m.items||[]){if(it.k==='route'){const r=await rtGetR(it.id);if(!r)continue;const A=rtAnalyze(r);kom.push({k:'route',it,r,A,t:r.date+(A.p.length?A.p[0].t:0)})}else if(it.k==='photo')kom.push({k:'photo',it,t:it.t||m.date})}
-  kom.sort((a,b)=>a.t-b.t);kom.forEach((k,i)=>k.no=i+1);return{m,kom}}
-const KCOL=['#C2255C','#2563EB','#2E8B57','#9333EA','#EA580C','#0891B2','#B45309','#DB2777'];
-function mfDraw(cv,D,opt={}){const W=cv.width,H=cv.height,x=cv.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.fillStyle='#F4F1EC';x.fillRect(0,0,W,H);
-  const all=[];D.kom.forEach(k=>{if(k.k==='route')k.A.p.forEach(q=>all.push(q));else if(k.it.lat!=null)all.push(k.it)});
-  if(!all.length){x.fillStyle='#7A4A62';x.font='15px sans-serif';x.textAlign='center';x.fillText('まだ場所の分かるコマがありません',W/2,H/2-10);x.fillText('「歩いて撮影」か「写真を追加」で始めましょう',W/2,H/2+14);x.restore();return null}
-  const bg=opt.bg||RTS.bg,f=opt.fit||rtFitPts(all,W,H,opt.pad??56),z=f.z,ox=f.cx-W/2,oy=f.cy-H/2;let tiles=opt.tiles===false?0:rtTiles(x,bg,z,ox,oy,W,H);if(!tiles)rtGrid(x,ox,oy,W,H);
-  const P=q=>{const[a,b]=rtMerc(q.lat,q.lon,z);return[a-ox,b-oy]};const hits=[];
-  D.kom.forEach(k=>{if(k.k!=='route'||!k.A.p.length)return;const c=KCOL[(k.no-1)%KCOL.length];const pts=k.A.p.map(P);x.lineJoin='round';x.lineCap='round';x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.strokeStyle='#fff';x.lineWidth=8;x.stroke();x.strokeStyle=c;x.lineWidth=4.5;x.stroke();
-    const[ea,eb]=pts[pts.length-1];x.beginPath();x.arc(ea,eb,5,0,Math.PI*2);x.fillStyle=c;x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();hits.push({k,pts})});
-  D.kom.forEach(k=>{if(k.k==='photo'&&k.it.lat!=null&&k.it.h!=null){const[a,b]=P(k.it);rtFan(x,a,b,k.it.h,k.it.fov?60:46,'#F5B942',k.it.fov||57)}});
-  const badge=(a,b,no,fill,ring,photo)=>{x.beginPath();x.arc(a,b,12,0,Math.PI*2);x.fillStyle=fill;x.fill();x.lineWidth=2.5;x.strokeStyle=ring;x.stroke();x.fillStyle=photo?'#4A1D36':'#fff';x.font='700 12px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(no),a,b+.5)};
-  D.kom.forEach(k=>{if(k.k==='route'&&k.A.p.length){const[a,b]=P(k.A.p[0]);badge(a,b,k.no,KCOL[(k.no-1)%KCOL.length],'#fff');hits.push({k,a,b})}else if(k.k==='photo'&&k.it.lat!=null){const[a,b]=P(k.it);badge(a,b,k.no,'#F5B942','#4A1D36',1);hits.push({k,a,b})}});
-  if(opt.sel){const[a,b]=P(opt.sel);x.beginPath();x.arc(a,b,18,0,Math.PI*2);x.strokeStyle='#3B82F6';x.lineWidth=3;x.stroke()}
-  rtDeco(x,W,H,all[0].lat,z,0,tiles,bg);x.restore();return{fit:f,z,ox,oy,hits,P,tiles:tiles>0}}
-async function mfShow(id,keep){rtStopPlayer();if(!keep)rtFreeURLs();RTS.view='map';RTS.mapId=id;RTS.placing=null;const D=await mfLoad(id);if(!D){rtHome();return}RTS.D=D;const {m,kom}=D;RTS.anonView=!!m.anon;if(m.anon&&!keep)toast('場所を隠したマップです。向き・距離・高低差の関係だけが入っていて、背景の地図は出ません。高さは最初の地点を0mとした差です',6000);
-  const bgSel=Object.entries(BGS).map(([k,b])=>`<option value="${k}" ${k===RTS.bg?'selected':''}>${b.n}</option>`).join('');
-  $('#rtB').innerHTML=`<div class="mfwrap"><div class="mfmap"><div class="mfbar"><b class="mfname">${esc(m.name)}</b><button type="button" class="b" id="mfRen" title="名前を変える"><span class="ms">edit</span></button><span class="sp"></span><label>背景 <select id="mfBg">${bgSel}</select></label></div>
-      <canvas id="mfCv" width="760" height="560"></canvas><div class="mfhint" id="mfHint"></div><div class="mfsum" id="mfSum"></div></div>
-    <div class="mfside"><div class="mfadd"><button type="button" class="btn pri" id="mfRec"><span class="ms">videocam</span> 歩いて撮影</button><button type="button" class="btn" id="mfPh"><span class="ms">add_photo_alternate</span> 写真を追加</button></div>
-      <div class="mflist" id="mfList">${kom.length?kom.map(k=>mfItemHTML(k)).join(''):'<p class="rtnote">コマがまだありません。「歩いて撮影」で動画と道のりを、「写真を追加」でスマホの写真を入れられます。写真は撮影場所と向きを自動で読み取ります。</p>'}</div></div></div>`;
-  $('#rtA').innerHTML=`<button type="button" class="btn" id="rtBack">一覧に戻る</button><button type="button" class="btn" id="mfExp">マップファイルを書き出す</button><button type="button" class="btn" id="mfPng">地図を画像で保存</button><button type="button" class="btn pri" id="mfIns">文書に入れる</button>`;
-  const cv=$('#mfCv');let L=null;const draw=()=>{L=mfDraw(cv,D,{sel:RTS.sel})};RTS.redraw=draw;draw();
-  kom.forEach(k=>{if(k.k==='photo'&&k.it.blob){const im=$(`#mfList [data-th="${k.it.id}"]`);if(im)im.src=objURL(k.it.blob)}});
-  mfSummary(D);
-  $('#mfBg').onchange=()=>{RTS.bg=$('#mfBg').value;try{localStorage.setItem(KEY+'-rtbg',RTS.bg)}catch(e){}draw()};
-  $('#rtBack').onclick=rtHome;$('#mfRec').onclick=()=>rtRecStart(true);$('#mfPh').onclick=()=>$('#mfPhIn').click();
-  $('#mfRen').onclick=()=>dialog('名前を変える',`<input id="rtNm" class="fld" style="width:100%;height:36px;font-size:16px" value="${esc(m.name)}">`,[['キャンセル',()=>$('#rtP').classList.add('on')],['変える',async()=>{const n=($('#rtNm').value||'').trim();if(n){m.name=n;await mfPut(m)}$('#rtP').classList.add('on');mfShow(m.id,1)},1]]);
-  cv.onclick=e=>{const rc=cv.getBoundingClientRect(),mx=(e.clientX-rc.left)*cv.width/rc.width,my=(e.clientY-rc.top)*cv.height/rc.height;
-    if(RTS.placing){if(!L)return;const wx=mx+L.ox,wy=my+L.oy,s=256*2**L.z;const lon=wx/s*360-180,n=Math.PI-2*Math.PI*wy/s,lat=Math.atan(Math.sinh(n))/RAD;mfPlace(lat,lon);return}
-    if(!L)return;let best=null,bd=1e9;for(const h of L.hits){if(h.a!=null){const d=Math.hypot(h.a-mx,h.b-my);if(d<bd){bd=d;best=h.k}}else{for(const[a,b]of h.pts){const d=Math.hypot(a-mx,b-my);if(d<bd){bd=d;best=h.k}}}}
-    if(best&&bd<22)mfOpenKoma(best)};
-  $$('#mfList [data-open]').forEach(b=>b.onclick=()=>{const k=kom.find(q=>q.it.id===b.dataset.open);if(k)mfOpenKoma(k)});
-  $$('#mfList [data-rm]').forEach(b=>b.onclick=()=>dialog('コマを外す','このコマをマップファイルから外して削除しますか？元に戻せません。',[['キャンセル',()=>$('#rtP').classList.add('on')],['削除',async()=>{const k=kom.find(q=>q.it.id===b.dataset.rm);m.items=m.items.filter(it=>it.id!==b.dataset.rm);await mfPut(m);if(k&&k.k==='route')await rtDelR(k.it.id);$('#rtP').classList.add('on');mfShow(m.id)},1]]));
-  $$('#mfList [data-place]').forEach(b=>b.onclick=()=>{RTS.placing={id:b.dataset.place,stage:'pos'};$('#mfHint').textContent='写真を撮った場所を、地図の上で押してください';$('#mfHint').classList.add('on')});
-  $('#mfPng').onclick=async()=>{const u=await mfPng(D);if(u)saveFile((m.name.replace(/[\\/:*?"<>|#&']/g,'').replace(/\s+/g,'_')||'マップ')+'.png',new Blob([b64bytes(u)],{type:'image/png'}))};
-  $('#mfIns').onclick=()=>mfInsert(D);$('#mfExp').onclick=()=>mfExport(D)}
-function mfItemHTML(k){const no=`<span class="mfno" style="background:${k.k==='route'?KCOL[(k.no-1)%KCOL.length]:'#F5B942'};color:${k.k==='route'?'#fff':'#4A1D36'}">${k.no}</span>`;
-  if(k.k==='route'){const A=k.A,el=k.r.elev;const h0=A.hs&&A.hs.length?`・カメラ ${rtDir8(A.hs[0].h)}向き`:'';return`<div class="mfit">${no}<span class="ms mfic">videocam</span><div class="mftx"><b>動画（道のり）</b>　${fmtD(k.t)}<br><small>${fmtM(A.total)}・${fmtT(A.dur)}${h0}${el?`・標高 ${Math.round(el.min)}〜${Math.round(el.max)}m`:''}</small></div><button type="button" class="btn" data-open="${k.it.id}">開く</button><button type="button" class="b" data-rm="${k.it.id}" title="外す"><span class="ms">delete</span></button></div>`}
-  const it=k.it;const info=it.lat==null?'<b style="color:#C2255C">場所が分かりません</b>':`${it.h!=null?`${rtDir16(it.h)}（${Math.round(it.h)}°）を向いて撮影`:'向きは不明'}${it.fov?`・画角${it.fov}°`:''}${it.p!=null?`・${tiltTx(it.p)}`:''}${it.e!=null?`・標高 ${Math.round(it.e)}m`:it.alt!=null?`・高さ ${Math.round(it.alt)}m（GPS）`:''}`;
-  return`<div class="mfit">${no}<img class="mfth" data-th="${it.id}" alt=""><div class="mftx"><b>写真</b>　${fmtD(k.t)}<br><small>${info}</small></div>${it.lat==null?`<button type="button" class="btn" data-place="${it.id}">場所を決める</button>`:`<button type="button" class="btn" data-open="${it.id}">開く</button>`}<button type="button" class="b" data-rm="${it.id}" title="外す"><span class="ms">delete</span></button></div>`}
-async function mfSummary(D){const el=$('#mfSum');if(!el)return;const {kom}=D;const pts=[];kom.forEach(k=>{if(k.k==='route')k.A.p.forEach(q=>pts.push(q));else if(k.it.lat!=null)pts.push(k.it)});
-  if(!pts.length){el.textContent='';return}const c={lat:pts.reduce((s,q)=>s+q.lat,0)/pts.length,lon:pts.reduce((s,q)=>s+q.lon,0)/pts.length};const rad=Math.max(...pts.map(q=>rtDist(c,q)));
-  const base=`コマ ${kom.length} 個`+(rad>=5?`・範囲 半径 約${fmtM(rad)}`:'');el.innerHTML=base+'<br><small>高低差を調べています…</small>';
-  // 標高：写真は地点ごと、道のりは断面
-  let changed=false;const hi=[];for(const k of kom){if(k.k==='photo'&&k.it.lat!=null){if(k.it.e==null){try{const e=await demAt(k.it.lat,k.it.lon);if(e!=null){k.it.e=e;changed=true}}catch(e){}}const e=k.it.e!=null?k.it.e:k.it.alt;if(e!=null)hi.push({no:k.no,e,lat:k.it.lat,lon:k.it.lon})}
-    else if(k.k==='route'&&k.A.p.length>1){const ev=await rtElev(k.r,k.A);if(ev){k.A.elev=ev;const pmax=ev.pts.reduce((a,b)=>b.e>a.e?b:a),pmin=ev.pts.reduce((a,b)=>b.e<a.e?b:a);hi.push({no:k.no,e:pmax.e,...k.A.p[pmax.i]});hi.push({no:k.no,e:pmin.e,...k.A.p[pmin.i]})}}}
-  if(changed){try{await mfPut(D.m)}catch(e){}}
-  if(RTS.view!=='map'||RTS.D!==D)return;const list=$('#mfList');if(list){list.innerHTML=D.kom.map(k=>mfItemHTML(k)).join('');D.kom.forEach(k=>{if(k.k==='photo'&&k.it.blob){const im=$(`#mfList [data-th="${k.it.id}"]`);if(im)im.src=objURL(k.it.blob)}});
-    $$('#mfList [data-open]').forEach(b=>b.onclick=()=>{const k=D.kom.find(q=>q.it.id===b.dataset.open);if(k)mfOpenKoma(k)});
-    $$('#mfList [data-rm]').forEach(b=>b.onclick=()=>dialog('コマを外す','このコマをマップファイルから外して削除しますか？元に戻せません。',[['キャンセル',()=>$('#rtP').classList.add('on')],['削除',async()=>{const k=D.kom.find(q=>q.it.id===b.dataset.rm);D.m.items=D.m.items.filter(it=>it.id!==b.dataset.rm);await mfPut(D.m);if(k&&k.k==='route')await rtDelR(k.it.id);$('#rtP').classList.add('on');mfShow(D.m.id)},1]]));
-    $$('#mfList [data-place]').forEach(b=>b.onclick=()=>{RTS.placing={id:b.dataset.place,stage:'pos'};$('#mfHint').textContent='写真を撮った場所を、地図の上で押してください';$('#mfHint').classList.add('on')})}
-  if(hi.length<2){el.innerHTML=base+(hi.length?`<br><small>標高 ${Math.round(hi[0].e)}m</small>`:'<br><small>高さのデータは取れませんでした（日本国内でネットにつながっているときに調べられます）</small>');D.hi=hi;return}
-  const mx=hi.reduce((a,b)=>b.e>a.e?b:a),mn=hi.reduce((a,b)=>b.e<a.e?b:a);const dir=rtDir8(rtBear(mn,mx));D.hi={mx,mn,dir};
-  el.innerHTML=base+`<br>いちばん高い所：コマ${mx.no}付近 <b>${Math.round(mx.e)}m</b>／いちばん低い所：コマ${mn.no}付近 <b>${Math.round(mn.e)}m</b>　高低差 <b>${Math.round(mx.e-mn.e)}m</b>（${dir}側が高い）`}
-async function mfOpenKoma(k){if(k.k==='route'){rtShow(k.it.id);return}const D=RTS.D,it=k.it;RTS.sel=it.lat!=null?it:null;if(RTS.redraw)RTS.redraw();
-  const ph=D.kom.filter(q=>q.k==='photo');const i=ph.indexOf(k);const u=it.blob?objURL(it.blob):'';
-  const where=it.lat==null?'場所：不明（「場所を決める」で地図に置けます）':D.m.anon?'場所：隠してあります（ほかのコマとの位置関係だけ分かります）':`場所：北緯 ${it.lat.toFixed(5)}・東経 ${it.lon.toFixed(5)}`;
-  const dir=it.h!=null?`<b>${rtDir16(it.h)}（${Math.round(it.h)}°）</b>を向いて撮影${it.href==='M'?'（磁北基準）':''}<br><span class="mflr">${lrHint(it.h)}</span>`:'向き：記録なし（「向きを決める」で地図に描けます）';
-  const fovL=it.fov?`画角 約${it.fov}°（35mm換算 ${it.f35}mm${it.fovEst?'・目安':''}）`:'画角：記録なし（地図の扇形は目安の57°）';const tlt=it.p!=null?`カメラの傾き：${tiltTx(it.p)}`:'';
-  const hgt=it.e!=null?`標高 ${Math.round(it.e*10)/10}m（国土地理院）`:it.alt!=null?`高さ ${Math.round(it.alt)}m（GPS・誤差大）`:'標高：不明';
-  dialog(`コマ ${k.no}：写真`,`<div class="mfph"><img src="${u}" alt=""><div class="mfphi">${fmtD(k.t)}<br>${dir}<br>${fovL}${tlt?'<br>'+tlt:''}<br>${hgt}<br><small>${where}</small></div></div>`,
-    [['閉じる',()=>$('#rtP').classList.add('on')],...(i>0?[['前の写真',()=>{$('#rtP').classList.add('on');mfOpenKoma(ph[i-1])}]]:[]),...(i<ph.length-1?[['次の写真',()=>{$('#rtP').classList.add('on');mfOpenKoma(ph[i+1])}]]:[]),
-     ...(it.lat!=null?[['向きを決める',()=>{$('#rtP').classList.add('on');RTS.placing={id:it.id,stage:'dir'};$('#mfHint').textContent='写真に写っている方向（カメラが向いていた方向）を、地図の上で押してください';$('#mfHint').classList.add('on')}]]:[]),
-     ...(it.lat==null?[['場所を決める',()=>{$('#rtP').classList.add('on');RTS.placing={id:it.id,stage:'pos'};$('#mfHint').textContent='写真を撮った場所を、地図の上で押してください';$('#mfHint').classList.add('on')},1]]:[])])}
-async function mfPlace(lat,lon){const pl=RTS.placing,D=RTS.D;if(!pl||!D)return;const it=D.m.items.find(x=>x.id===pl.id);if(!it){RTS.placing=null;return}
-  if(pl.stage==='pos'){it.lat=lat;it.lon=lon;it.e=null;it.src='manual';RTS.placing={id:it.id,stage:'dir'};$('#mfHint').textContent='続けて、カメラが向いていた方向を地図の上で押してください（向きが分からなければ「向きはなし」）';
-    $('#mfHint').innerHTML=esc($('#mfHint').textContent)+' <button type="button" class="btn" id="mfNoDir">向きはなし</button>';$('#mfNoDir').onclick=async()=>{RTS.placing=null;$('#mfHint').classList.remove('on');await mfPut(D.m);mfShow(D.m.id,1)};await mfPut(D.m);const k=D.kom.find(q=>q.it===it);RTS.redraw&&RTS.redraw();return}
-  it.h=Math.round(rtBear(it,{lat,lon}));it.href='T';RTS.placing=null;$('#mfHint').classList.remove('on');await mfPut(D.m);toast(`向きを ${rtDir16(it.h)} にしました`);mfShow(D.m.id,1)}
-$('#mfPhIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const D=RTS.D;if(!D||!fs.length)return;toast(`写真を ${fs.length} 枚読み込んでいます…`,20000);let ok=0,noPos=0,noDir=0;
-  for(const f of fs){try{const ex=exifRead(await f.slice(0,262144).arrayBuffer())||{};const blob=await photoBlob(f);const it={k:'photo',id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),blob,name:f.name,t:ex.t||f.lastModified||Date.now(),src:'exif'};
-    if(ex.lat!=null){it.lat=ex.lat;it.lon=ex.lon}else noPos++;if(ex.h!=null){it.h=Math.round(ex.h);it.href=ex.href}else noDir++;if(ex.alt!=null)it.alt=ex.alt;if(ex.f35){it.f35=ex.f35;let portrait=false;try{const bm=await createImageBitmap(blob);portrait=bm.height>bm.width;bm.close&&bm.close()}catch(e){}it.fov=fovOf(ex.f35,portrait)}D.m.items.push(it);ok++}catch(err){}}
-  try{await mfPut(D.m)}catch(err){$('#toast').classList.remove('on');dialog('保存できませんでした','スマホの空き容量が足りない可能性があります。',[['OK',null,1]]);return}
-  $('#toast').classList.remove('on');let msg=`写真を ${ok} 枚追加しました。`;if(noPos)msg+=`<br>${noPos} 枚は撮影場所が記録されていませんでした。一覧の「場所を決める」で、地図の上に置けます。<br><small>（スマホのカメラの設定で「位置情報を記録」をオンにすると、次からは自動で置けます）</small>`;if(ok-noPos>0&&noDir)msg+=`<br>${noDir} 枚は向きが記録されていません。写真を開いて「向きを決める」で描けます。`;
-  if(noPos||noDir)dialog('写真を追加しました',msg,[['OK',()=>$('#rtP').classList.add('on'),1]]);else toast(`写真を ${ok} 枚追加しました（場所と向きを自動で読み取りました）`,5000);mfShow(D.m.id)};
-async function mfPng(D){const c=document.createElement('canvas');c.width=1200;c.height=900;mfDraw(c,D,{pad:70});await new Promise(ok=>setTimeout(ok,1400));const L=mfDraw(c,D,{pad:70});if(!L){toast('場所の分かるコマがありません');return null}
-  try{return c.toDataURL('image/png')}catch(e){mfDraw(c,D,{pad:70,tiles:false});toast('背景の地図を画像にできなかったため、道のりと印だけにしました',5000);return c.toDataURL('image/png')}}
-async function blobURL(b){return await readURL(b)}
-async function mfInsert(D){toast('地図とコマの説明を作っています…',20000);const map=await mfPng(D);const {m,kom}=D;let h=`<h2>${esc(m.name)}</h2>`;
-  if(map)h+=`<p><img src="${map}" style="width:100%" alt="マップ"></p>`;
-  if(D.hi&&D.hi.mx)h+=`<p>いちばん高い所：コマ${D.hi.mx.no}付近 ${Math.round(D.hi.mx.e)}m／いちばん低い所：コマ${D.hi.mn.no}付近 ${Math.round(D.hi.mn.e)}m（高低差 ${Math.round(D.hi.mx.e-D.hi.mn.e)}m、${D.hi.dir}側が高い）</p>`;
-  h+='<ol>';for(const k of kom){if(k.k==='photo'){const it=k.it;const th=it.blob?await photoThumb(it.blob):'';h+=`<li><b>写真</b>（${fmtD(k.t)}）　${it.h!=null?`${rtDir16(it.h)}を向いて撮影（${lrHint(it.h)}）${it.fov?`・画角 約${it.fov}°`:''}${it.p!=null?`・${tiltTx(it.p)}`:''}`:'向き不明'}${it.e!=null?`・標高 ${Math.round(it.e)}m`:''}${it.lat==null?'・場所不明':''}${th?`<br><img src="${th}" style="width:45%" alt="">`:''}</li>`}
-    else{const A=k.A;h+=`<li><b>動画（道のり）</b>（${fmtD(k.t)}）　${fmtM(A.total)}・${fmtT(A.dur)}${k.r.elev?`・標高 ${Math.round(k.r.elev.min)}〜${Math.round(k.r.elev.max)}m（登り ${k.r.elev.up}m／下り ${k.r.elev.dn}m）`:''}<br>${A.steps.map(s=>(s.kind==='start'?'':`約${fmtM(s.d)}進んで`)+s.text).join(' → ')}</li>`}}
-  h+='</ol><p><br></p>';$('#rtP').classList.remove('on');rtStopPlayer();restore();insertHTML(h);changed();$('#toast').classList.remove('on');toast('マップとコマの説明を文書に入れました',4000)}
-async function photoThumb(b){const u=URL.createObjectURL(b);try{const im=await loadImg(u);const k=480/Math.max(im.naturalWidth,im.naturalHeight);const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*Math.min(1,k));c.height=Math.round(im.naturalHeight*Math.min(1,k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}catch(e){return''}finally{URL.revokeObjectURL(u)}}
-/* マップファイルの書き出し・読み込み（.portriummap ＝ 中身はZIP） */
-async function mfExport(D){await libsReady();if(!window.JSZip){toast('部品を読み込み中です。少し待ってからお試しください');return}const hasV=D.kom.some(k=>k.k==='route'&&k.r.video);
-  const nPh=D.kom.filter(k=>k.k==='photo'&&k.it.lat!=null).length,nRt=D.kom.filter(k=>k.k==='route').length;
-  if(D.m.anon){askV({pos:true,time:true});return}
-  dialog('書き出す前に：位置情報について',`<div class="mfpv"><p style="margin:0 0 8px"><b>このマップファイルには、撮った場所が入っています。</b></p><ul style="margin:0 0 8px;padding-left:1.3em;line-height:1.7"><li>写真 ${nPh}枚の撮影地点（緯度・経度・高さ）と向き</li><li>歩いた道のり ${nRt}本（通った道すじ）</li><li>撮った日付と時刻</li></ul>
-    <p class="usenote" style="margin:0 0 10px">人に渡すと、<b>自宅・職場・よく行く場所</b>などが分かってしまうことがあります。写真そのもの（窓の外の景色や表札など）からも場所が分かることがあるので、渡す前に中身を確かめてください。</p>
-    <label class="mfpo"><input type="radio" name="mfpv" value="keep" checked> <span><b>そのまま書き出す</b><br><small>自分用の保存や、場所を知られても困らない相手向け。地図の背景も表示されます。</small></span></label>
-    <label class="mfpo"><input type="radio" name="mfpv" value="hide"> <span><b>場所を隠して書き出す</b><br><small>前後左右・方角・距離・高低差の関係は残し、本当の緯度・経度・標高は消します。地図の背景は出なくなります。写真の中に入っている位置情報も消します。</small></span></label>
-    <label class="mfpo" style="margin-top:6px"><input type="checkbox" id="mfpT"> <span>日付と時刻も消す</span></label></div>`,
-    [['キャンセル',()=>$('#rtP').classList.add('on')],['次へ',()=>{const v=document.querySelector('input[name=mfpv]:checked').value;askV({pos:v==='hide',time:$('#mfpT').checked})},1]]);
-  function askV(pv){if(hasV)dialog('マップファイルを書き出す','動画も入れますか？動画を入れるとファイルが大きくなります（入れなくても、道のり・向き・高さ・写真は残ります）。'+(pv.pos?'<br><small>※動画に映っている景色からは場所が分かることがあります。</small>':''),[['キャンセル',()=>$('#rtP').classList.add('on')],['動画なし',()=>go(false,pv)],['動画も入れる',()=>go(true,pv),1]]);else go(false,pv)}
-  async function go(withV,pv){$('#rtP').classList.add('on');toast('マップファイルを作っています…',20000);const z=new JSZip();const meta={format:'beyondmap',v:1,name:D.m.name,date:D.m.date,items:[]};
-    for(const k of D.kom){if(k.k==='photo'){const it=k.it,fn=`photos/${it.id}.jpg`;if(it.blob)z.file(fn,it.blob);const {blob,...rest}=it;meta.items.push({...rest,file:it.blob?fn:null})}
-      else{const r=k.r;const {video,...rest}=r;let vf=null;if(withV&&video){vf=`videos/${r.id}.${/mp4/.test(r.mime)?'mp4':'webm'}`;z.file(vf,video)}meta.items.push({k:'route',route:rest,video:vf})}}
-    if(pv.pos||pv.time)await mfAnon(meta,z,pv);
-    z.file('map.json',JSON.stringify(meta));const blob=await z.generateAsync({type:'blob'});$('#toast').classList.remove('on');saveFile((D.m.name.replace(/[\\/:*?"<>|#&']/g,'').replace(/\s+/g,'_')||'マップ')+'.portriummap',blob)}}
-/* 場所を隠す：最初の地点を原点(北緯0度・東経0度)へ平行移動し、距離と方角は保つ。標高は最初の地点を0mにする。写真はEXIFを消すため描き直す */
-async function mfAnon(meta,z,pv){const P=[];meta.items.forEach(it=>{if(it.k==='photo'){if(it.lat!=null)P.push(it)}else(it.route.pts||[]).forEach(q=>P.push(q))});
-  if(pv.pos&&P.length){const lat0=P[0].lat,lon0=P[0].lon,cs=Math.cos(lat0*Math.PI/180);P.forEach(q=>{if(q.e!=null){q.alt=q.e;delete q.e}});const a0=P.find(q=>q.alt!=null);const alt0=a0?a0.alt:0;
-    const mv=q=>{if(q.lat==null)return;q.lat=+(q.lat-lat0).toFixed(7);q.lon=+((q.lon-lon0)*cs).toFixed(7);if(q.alt!=null)q.alt=Math.round((q.alt-alt0)*10)/10;delete q.dem;delete q.acc};
-    meta.items.forEach(it=>{if(it.k==='photo'){mv(it);delete it.name}else{(it.route.pts||[]).forEach(mv);delete it.route.elev}});meta.anon=1;
-    for(const it of meta.items){if(it.k==='photo'&&it.file&&z.file(it.file)){try{const b=await z.file(it.file).async('blob');const bm=await createImageBitmap(b);const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);const nb=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(nb)z.file(it.file,nb)}catch(e){z.remove(it.file);it.file=null}}}}
-  if(pv.time){meta.notime=1;meta.date=null;meta.items.forEach((it,i)=>{if(it.k==='photo'){it.t=i+1}else{it.route.date=i+1;if(/^動画 /.test(it.route.name||''))it.route.name='道のり '+(i+1)}});meta.name=String(meta.name||'').replace(/(\d{4}[\/年.-])?\d{1,2}[\/月.-]\d{1,2}日?/g,'').replace(/\d{1,2}:\d{2}(:\d{2})?/g,'').trim()||'マップ'}}
-$('#rtImpIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await libsReady();if(!window.JSZip)throw 0;const z=await JSZip.loadAsync(f);const meta=JSON.parse(await z.file('map.json').async('string'));if(meta.format!=='beyondmap')throw 0;
-    const d=Date.now();const m={id:'m'+d.toString(36),name:meta.name||'読み込んだマップ',date:meta.date||d,items:[],anon:meta.anon?1:0};
-    for(const it of meta.items||[]){if(it.k==='photo'){const {file,...rest}=it;const b=file&&z.file(file)?await z.file(file).async('blob'):null;m.items.push({...rest,blob:b?new Blob([b],{type:'image/jpeg'}):null,id:'p'+Math.random().toString(36).slice(2,10)})}
-      else if(it.k==='route'&&it.route){const r={...it.route,id:'r'+Math.random().toString(36).slice(2,10),anon:meta.anon?1:0};if(it.video&&z.file(it.video)){const b=await z.file(it.video).async('blob');r.video=new Blob([b],{type:r.mime||'video/webm'})}else{r.video=null}await rtPut(r);m.items.push({k:'route',id:r.id})}}
-    await mfPut(m);toast(`「${m.name}」を読み込みました`);mfShow(m.id)}catch(err){dialog('読み込めませんでした','Portriumのマップファイル（.portriummap）を選んでください。',[['OK',()=>$('#rtP').classList.add('on'),1]])}};
-/* ===== 撮影 ===== */
-async function rtRecStart(withVideo){if(!navigator.geolocation){toast('この画面では位置情報を使えません');return}USE.add('rec');
-  const oriOK=await rtOriPermission();
-  const R={pts:[],hs:[],photos:[],chunks:[],t0:Date.now(),video:withVideo,stream:null,mr:null,watch:null,lock:null,mime:'',h:null};
-  if(withVideo){try{R.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:true})}
-    catch(e){try{R.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}})}catch(e2){R.stream=null}}
-    if(!R.stream){toast('カメラを使えなかったため、位置と向きだけを記録します',5000);R.video=false}}
-  R.watch=navigator.geolocation.watchPosition(pos=>{const c=pos.coords;R.pts.push({t:Date.now()-R.t0,lat:c.latitude,lon:c.longitude,acc:Math.round(c.accuracy||99),alt:c.altitude!=null?Math.round(c.altitude*10)/10:null,h:R.h!=null?Math.round(R.h):null});R.err=null;rtRecUI()},
-    err=>{R.err=err.code===1?'位置情報が許可されていません。ブラウザの設定で、このページの位置情報を許可してください':'位置を取得できません（屋外でお試しください）';rtRecUI()},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
-  if(oriOK)rtOriStart(R);
-  if(R.stream){const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];R.mime=types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
-    try{R.mr=new MediaRecorder(R.stream,R.mime?{mimeType:R.mime,videoBitsPerSecond:2500000}:{});R.mr.ondataavailable=e=>{if(e.data&&e.data.size)R.chunks.push(e.data)};R.mr.start(1000);R.mime=R.mr.mimeType||R.mime||'video/webm'}catch(e){R.mr=null;R.video=false}}
-  try{if(navigator.wakeLock)R.lock=await navigator.wakeLock.request('screen')}catch(e){}
-  R.t0=Date.now();RTS.rec=R;RTS.view='rec';
-  $('#rtB').innerHTML=`<div class="rtrec"><div class="rtcam">${R.stream?'<video id="rtPrev" muted playsinline autoplay></video>':'<div class="rtnocam">位置と向きだけを記録しています</div>'}<div class="rtbadge"><span class="rtdot"></span><span id="rtTime">0:00</span></div><div class="rtcomp" id="rtComp"></div>
-      ${R.stream?'<button type="button" class="rtshot" id="rtShot" aria-label="写真を撮る"><span class="ms">photo_camera</span></button>':''}</div>
-    <div class="rtside"><canvas id="rtLive" width="420" height="420"></canvas><div id="rtStat" class="rtstat"></div></div></div>`;
-  $('#rtA').innerHTML='<button type="button" class="btn" id="rtCancel">やめる</button><button type="button" class="btn pri" id="rtStop"><span class="ms">stop</span> 止めて保存</button>';
-  if(R.stream){const v=$('#rtPrev');v.srcObject=R.stream;v.play().catch(()=>{});$('#rtShot').onclick=()=>rtShot(R)}
-  $('#rtStop').onclick=()=>rtRecStop(true);$('#rtCancel').onclick=()=>dialog('撮影をやめる','記録を保存せずにやめますか？',[['続ける',()=>$('#rtP').classList.add('on')],['やめる',()=>{rtRecStop(false);$('#rtP').classList.add('on')},1]]);
-  R.tick=setInterval(()=>{const el=Date.now()-R.t0;const t=$('#rtTime');if(t)t.textContent=fmtC(el);const c=$('#rtComp');if(c)c.innerHTML=R.h!=null?`<span style="display:inline-block;transform:rotate(${-R.h}deg)">▲</span> カメラの向き <b>${rtDir16(R.h)}</b> ${Math.round(R.h)}°${R.p!=null?`・${tiltTx(R.p)}`:''}`:(oriOK&&el<5000?'方位センサー：取得中…':'方位センサーが使えないため、向きは記録できません');if(el>20*60000){toast('20分たったので、自動で止めて保存しました',6000);rtRecStop(true)}},300);
-  rtRecUI()}
-async function rtShot(R){const v=$('#rtPrev');if(!v||!v.videoWidth)return;const c=document.createElement('canvas');const k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
-  const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88));const l=R.pts[R.pts.length-1];R.photos.push({k:'photo',id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),blob,t:Date.now(),lat:l?l.lat:null,lon:l?l.lon:null,alt:l?l.alt:null,h:R.h!=null?Math.round(R.h):null,href:'T',src:'shot',p:R.p!=null?Math.round(R.p):null,f35:26,fovEst:true,fov:fovOf(26,c.height>c.width)});
-  const s=$('#rtShot');if(s){s.classList.add('flash');setTimeout(()=>s.classList.remove('flash'),250)}toast(`写真を撮りました（${R.photos.length}枚目）`,1500);rtRecUI()}
-function rtRecUI(){const R=RTS.rec;if(!R||!$('#rtStat'))return;const A=rtAnalyze({pts:R.pts});const last=R.pts[R.pts.length-1];
-  $('#rtStat').innerHTML=R.err?`<b style="color:#C2255C">${esc(R.err)}</b>`:`歩いた距離 <b>${fmtM(A.total)}</b>　写真 ${R.photos.length}枚<br>記録した地点 ${R.pts.length}　GPSの精度 ${last?'±'+last.acc+' m'+(last.acc>35?'（弱い）':''):'取得中…'}${last&&last.alt!=null?`<br>高さ（GPS） 約${Math.round(last.alt)}m`:''}`+(R.gapMsg?`<br><small>${R.gapMsg}</small>`:'');
-  const cv=$('#rtLive');if(cv){RTS.redraw=()=>rtRecUI();rtDraw(cv,A,{live:true,pad:30,photos:R.photos.filter(p=>p.lat!=null),me:last?{lat:last.lat,lon:last.lon,mv:A.p.length>1?rtBear(A.p[A.p.length-2],A.p[A.p.length-1]):0,cam:R.h}:null})}}
-document.addEventListener('visibilitychange',()=>{const R=RTS.rec;if(!R)return;if(document.hidden)R.hid=Date.now();else if(R.hid){R.gapMsg=`画面が消えていた ${fmtT(Date.now()-R.hid)} の間は記録が止まっていました`;R.hid=0;toast(R.gapMsg,6000);if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>R.lock=l).catch(()=>{});rtRecUI()}});
-async function rtRecStop(save){const R=RTS.rec;if(!R)return;RTS.rec=null;clearInterval(R.tick);navigator.geolocation.clearWatch(R.watch);if(R.oriOff)R.oriOff();try{R.lock&&R.lock.release()}catch(e){}
-  let blob=null;if(R.mr&&R.mr.state!=='inactive'){await new Promise(ok=>{R.mr.onstop=ok;try{R.mr.stop()}catch(e){ok()}})}
-  if(R.stream)R.stream.getTracks().forEach(t=>t.stop());
-  const back=()=>RTS.mapId?mfShow(RTS.mapId):rtHome();if(!save){back();return}
-  if(R.chunks.length)blob=new Blob(R.chunks,{type:(R.mime||'video/webm').split(';')[0]});
-  if(R.pts.length<2&&!blob&&!R.photos.length){toast('位置情報も動画も記録できなかったため、保存しませんでした',6000);back();return}
-  const d=new Date(R.t0);const r={id:'r'+Date.now().toString(36),name:`動画 ${fmtD(R.t0)}`,date:R.t0,pts:R.pts,hs:R.hs,video:blob,mime:blob?blob.type:'',dur:Date.now()-R.t0};
-  try{await rtPut(r);let m=RTS.mapId&&await mfGet(RTS.mapId);if(!m){m={id:'m'+Date.now().toString(36),name:`マップ ${d.getMonth()+1}/${d.getDate()}`,date:R.t0,items:[]};RTS.mapId=m.id}
-    if(R.pts.length>=2||blob)m.items.push({k:'route',id:r.id});R.photos.forEach(p=>m.items.push(p));await mfPut(m)}
-  catch(e){dialog('保存できませんでした','スマホの空き容量が足りない可能性があります。不要なマップやコマを削除してからお試しください。',[['OK',()=>$('#rtP').classList.add('on'),1]]);back();return}
-  if(R.pts.length<2)toast('位置情報が取れなかったため、道のりは描けませんでした（動画と写真は保存しました）',6000);
-  if(R.pts.length>=2)rtShow(r.id);else mfShow(RTS.mapId)}
-/* ===== 1本の動画（道のり）のナビ画面 ===== */
-function rtStopPlayer(){if(RTS.raf)cancelAnimationFrame(RTS.raf);RTS.raf=0;if(RTS.url){URL.revokeObjectURL(RTS.url);RTS.url=null}RTS.redraw=null}
-async function rtShow(id){rtStopPlayer();const r=await rtGetR(id);if(!r){RTS.mapId?mfShow(RTS.mapId):rtHome();return}RTS.cur=r;RTS.view='show';RTS.anonView=!!(r.anon||(RTS.D&&RTS.D.m&&RTS.D.m.anon&&RTS.mapId));const A=rtAnalyze(r);RTS.A=A;
-  let photos=[];if(RTS.mapId){const m=await mfGet(RTS.mapId);if(m){const t0=r.date,t1=r.date+(r.dur||A.dur)+1000;photos=(m.items||[]).filter(it=>it.k==='photo'&&it.lat!=null&&it.t>=t0-1000&&it.t<=t1)}}
-  const has=!!r.video;if(has)RTS.url=URL.createObjectURL(r.video);const T0=A.p.length?A.p[0].t:0;RTS.rot=RTS.rot||false;
-  $('#rtB').innerHTML=`<div class="rtshow"><div class="rtl"><div class="rtvwrap">${has?`<video id="rtVideo" src="${RTS.url}" controls playsinline preload="metadata"></video>`:`<div class="rtnocam">動画はありません<input type="range" id="rtSlide" min="0" max="${Math.max(1,A.dur)}" value="0" style="width:90%"></div>`}<div class="rtcomp rtcompv" id="rtCompV"></div></div>
-      <div class="rtnav" id="rtNav"></div><div class="rtel"><div class="rtelh"><b>高低差</b><span id="rtElS">調べています…</span></div><canvas id="rtEl" width="640" height="150"></canvas></div></div>
-    <div class="rtr"><div class="mfbar"><label class="row"><input type="checkbox" id="rtRot" ${RTS.rot?'checked':''}>&nbsp;進行方向を上にする</label></div><canvas id="rtMap" width="560" height="560"></canvas>
-      <div class="rtsum"><b>${esc(r.name)}</b>　${fmtM(A.total)}・${fmtT(A.dur)}　<button type="button" class="b" id="rtRen" title="名前を変える"><span class="ms">edit</span></button></div>
-      <ol class="rtsteps" id="rtSteps">${A.steps.map((s,k)=>`<li data-k="${k}"><span class="rtsi rtsi-${s.kind}"></span><span>${s.kind==='start'?'':`約${fmtM(s.d)}進んで、`}${esc(s.text)}</span></li>`).join('')||'<li>位置情報が少ないため、道順は作れませんでした</li>'}</ol></div></div>`;
-  $('#rtA').innerHTML=`<button type="button" class="btn" id="rtBack">${RTS.mapId?'マップに戻る':'一覧に戻る'}</button><button type="button" class="btn" id="rtGpx">GPXで書き出す</button>${has?'<button type="button" class="btn" id="rtVSave">動画を保存</button>':''}<button type="button" class="btn" id="rtPng">地図を画像で保存</button><button type="button" class="btn pri" id="rtIns">文書に入れる</button>`;
-  const cv=$('#rtMap'),ec=$('#rtEl');const fit=A.p.length?rtFitPts(A.p,cv.width,cv.height,48):null;let curT=T0,ev=null;
-  const curD=me=>me?A.cum[me.k]+(A.cum[me.k+1]!=null&&me.f?(A.cum[me.k+1]-A.cum[me.k])*me.f:0):0;
-  const draw=()=>{const me=rtPosAt(A,curT);rtDraw(cv,A,{fit,me,rot:RTS.rot,photos});if(ec)elevDraw(ec,ev,A.total,me?curD(me):null);
-    const cp=$('#rtCompV');if(cp&&me)cp.innerHTML=me.cam!=null?`<span style="display:inline-block;transform:rotate(${-me.cam}deg)">▲</span> カメラは <b>${rtDir16(me.cam)}</b>（${Math.round(me.cam)}°）を向いています${(()=>{const tp=rtTiltAt(A,curT);return tp!=null?`（${tiltTx(tp)}）`:''})()}<br><small>${lrHint(me.cam)}</small>`:`進んでいる方向 <b>${rtDir16(me.mv)}</b>（カメラの向きは記録なし）`;
-    const nx=A.steps.find(s=>s.t>curT+300);const nav=$('#rtNav');if(nav&&me){nav.innerHTML=nx?`<span class="rtsi rtsi-${nx.kind}"></span><div><b>あと約${fmtM(Math.max(0,A.cum[nx.i]-curD(me)))}で</b><br>${esc(nx.text)}</div>`:'<div><b>ゴールに着きました</b></div>'}
-    $$('#rtSteps li').forEach((li,k)=>{const s=A.steps[k];li.classList.toggle('on',!!s&&s.t<=curT+300&&(!A.steps[k+1]||A.steps[k+1].t>curT+300))})};
-  RTS.redraw=draw;draw();
-  rtElev(r,A).then(e=>{ev=e;const s=$('#rtElS');if(s)s.innerHTML=e?`${Math.round(e.min)}〜${Math.round(e.max)}m（高低差 ${Math.round(e.max-e.min)}m）・登り ${e.up}m／下り ${e.dn}m${Math.abs(e.grade)>=3?`・いちばん急な所 ${e.grade>0?'上り':'下り'} ${Math.abs(e.grade)}%`:''}<small>（${e.src==='gsi'?'国土地理院の標高':'GPSの高さ・誤差大'}）</small>`:'高さのデータが取れませんでした';if(RTS.redraw===draw)draw()});
-  const v=$('#rtVideo');if(v){const loop=()=>{curT=T0+v.currentTime*1000;draw();if(!v.paused)RTS.raf=requestAnimationFrame(loop)};v.onplay=()=>{RTS.raf=requestAnimationFrame(loop)};v.onseeked=v.ontimeupdate=()=>{curT=T0+v.currentTime*1000;draw()}}
-  const sl=$('#rtSlide');if(sl)sl.oninput=()=>{curT=T0+ +sl.value;draw()};
-  const seek=t=>{if(v){v.currentTime=Math.max(0,(t-T0)/1000)}else if(sl){sl.value=t-T0;curT=t;draw()}else{curT=t;draw()}};
-  $('#rtRot').onchange=()=>{RTS.rot=$('#rtRot').checked;draw()};
-  $$('#rtSteps li[data-k]').forEach(li=>li.onclick=()=>seek(A.steps[+li.dataset.k].t));
-  ec.onclick=e=>{if(!ev)return;const rc=ec.getBoundingClientRect(),mx=(e.clientX-rc.left)*ec.width/rc.width;const d=(mx-40)/(ec.width-50)*A.total;let bi=0;for(let i=0;i<A.cum.length;i++){if(A.cum[i]<=d)bi=i}seek(A.p[bi].t)};
-  cv.onclick=e=>{if(!A.p.length||RTS.rot)return;const rc=cv.getBoundingClientRect(),mx=(e.clientX-rc.left)*cv.width/rc.width,my=(e.clientY-rc.top)*cv.height/rc.height;const ox=fit.cx-cv.width/2,oy=fit.cy-cv.height/2;let bi=0,bd=1e9;A.p.forEach((q,i)=>{const[a,b]=rtMerc(q.lat,q.lon,fit.z);const d=Math.hypot(a-ox-mx,b-oy-my);if(d<bd){bd=d;bi=i}});if(bd<40)seek(A.p[bi].t)};
-  $('#rtBack').onclick=()=>RTS.mapId?mfShow(RTS.mapId):rtHome();
-  $('#rtRen').onclick=()=>dialog('名前を変える',`<input id="rtNm" class="fld" style="width:100%;height:36px;font-size:16px" value="${esc(r.name)}">`,[['キャンセル',()=>$('#rtP').classList.add('on')],['変える',async()=>{const n=($('#rtNm').value||'').trim();if(n){r.name=n;await rtPut(r)}$('#rtP').classList.add('on');rtShow(r.id)},1]]);
-  $('#rtGpx').onclick=()=>{if(A.p.length<2){toast('位置情報が足りません');return}const g=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Portrium" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${esc(r.name)}</name><trkseg>\n`+A.p.map(q=>`<trkpt lat="${q.lat.toFixed(7)}" lon="${q.lon.toFixed(7)}">${q.alt!=null?`<ele>${q.alt}</ele>`:''}<time>${new Date(r.date+q.t).toISOString()}</time></trkpt>`).join('\n')+'\n</trkseg></trk></gpx>\n';saveFile(rtFn(r,'gpx'),new Blob([g],{type:'application/gpx+xml'}))};
-  if($('#rtVSave'))$('#rtVSave').onclick=()=>saveFile(rtFn(r,/mp4/.test(r.mime)?'mp4':'webm'),r.video);
-  $('#rtPng').onclick=async()=>{const u=await rtMapPng(A);if(u)saveFile(rtFn(r,'png'),new Blob([b64bytes(u)],{type:'image/png'}))};
-  $('#rtIns').onclick=()=>rtInsert(r,A)}
-const rtFn=(r,ext)=>(r.name.replace(/[\\/:*?"<>|#&']/g,'').replace(/\s+/g,'_')||'道のり')+'.'+ext;
-async function rtMapPng(A){if(A.p.length<1){toast('位置情報がないため地図を作れません');return null}const c=document.createElement('canvas');c.width=1000;c.height=760;
-  const once=()=>rtDraw(c,A,{pad:60});once();await new Promise(ok=>setTimeout(ok,1200));once();
-  try{return c.toDataURL('image/png')}catch(e){rtDraw(c,A,{pad:60,tiles:false});toast('地図の背景を画像にできなかったため、道のりの線だけにしました',5000);return c.toDataURL('image/png')}}
-async function rtFrames(r,A){if(!r.video)return{};const out={};const v=document.createElement('video');v.muted=true;v.playsInline=true;v.src=RTS.url||URL.createObjectURL(r.video);
-  try{await new Promise((ok,ng)=>{v.onloadeddata=ok;v.onerror=ng;setTimeout(ng,8000)});const T0=A.p.length?A.p[0].t:0;
-    for(const s of A.steps.slice(0,14)){await new Promise(ok=>{v.onseeked=ok;v.currentTime=Math.max(0,Math.min((v.duration||1e9)-.1,(s.t-T0)/1000+.2));setTimeout(ok,2500)});
-      const c=document.createElement('canvas'),k=360/Math.max(1,v.videoWidth);c.width=360;c.height=Math.round(v.videoHeight*k)||200;c.getContext('2d').drawImage(v,0,0,c.width,c.height);out[s.t]=c.toDataURL('image/jpeg',.8)}}catch(e){}
-  return out}
-async function rtInsert(r,A){toast('地図と道順を作っています…',15000);const map=await rtMapPng(A);const fr=await rtFrames(r,A);const el=r.elev;
-  const d=new Date(r.date);let h=`<h2>道のり：${esc(r.name)}</h2><p>${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日　歩いた距離 約${fmtM(A.total)}・かかった時間 ${fmtT(A.dur)}${el?`・標高 ${Math.round(el.min)}〜${Math.round(el.max)}m（登り ${el.up}m／下り ${el.dn}m）`:''}</p>`;
-  if(map)h+=`<p><img src="${map}" style="width:100%" alt="道のりの地図"></p>`;
-  if(A.steps.length)h+='<ol>'+A.steps.map(s=>{const hh=rtHeadAt(A,s.t);return`<li>${s.kind==='start'?'':`約${fmtM(s.d)}進んで、`}${esc(s.text)}${fr[s.t]?`<br><img src="${fr[s.t]}" style="width:45%" alt=""><br><small>${hh!=null?`カメラは${rtDir16(hh)}向き`:''}</small>`:''}</li>`}).join('')+'</ol>';
-  h+='<p><br></p>';$('#rtP').classList.remove('on');rtStopPlayer();restore();insertHTML(h);changed();$('#toast').classList.remove('on');toast('地図と道順を文書に入れました',4000)}
-$('#rtBtn').onclick=rtOpen;
-
 /* ---------- 人体アングル（写真から体型とポーズを読み取り、デッサン人形を好きなアングルで見る） ---------- */
 const HB={photos:[null,null],res:[null,null],pose:null,cam:{yaw:0,pitch:0,f:35},k:7.5,grid:true,eye:true,vp:true,pose0:null,busy:false};
 const MP_BASE=window.MP_BASE||'https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/';
@@ -23314,14 +22916,14 @@ function useMem(){const m=performance.memory;return m?{used:m.usedJSHeapSize,lim
 function useDoc(){const h=ed.innerHTML;let img=0,n=0;ed.querySelectorAll('img').forEach(i=>{n++;const s=i.getAttribute('src')||'';if(s.startsWith('data:'))img+=Math.round(s.length*.75)});let att=0,na=0;ed.querySelectorAll('.att').forEach(a=>{na++;att+=+a.dataset.size||0});
   return{html:h.length*2,img,n,att,na,chars:(ed.innerText||'').replace(/\s/g,'').length}}
 function useNet(){let s=0;const by={};try{performance.getEntriesByType('resource').forEach(e=>{const t=e.transferSize||0;s+=t;let h='このアプリ';try{const u=new URL(e.name);if(u.origin!==location.origin)h=/tile\.openstreetmap|cyberjapandata\.gsi/.test(u.host)&&!/getelevation/.test(u.pathname)?'地図の画像':/getelevation/.test(u.pathname)?'標高データ':/mediapipe/.test(u.pathname)?'骨格読み取りAIの部品':/fonts\.(googleapis|gstatic)/.test(u.host)?'フォント':/cdn|cdnjs|jsdelivr/.test(u.host)?'ソフトの部品':u.host}catch(x){}by[h]=(by[h]||0)+t})}catch(e){}return{s,by}}
-const USEROWS=[['ai','AI（Claude）に頼んだ回数','回'],['aiIn','　AIに送った文字数','字'],['aiOut','　AIから返ってきた文字数','字'],['aiImg','　AIに送った画像','枚'],['tts','読み上げ','回'],['dic','音声入力','回'],['tile','地図の画像（背景）','枚'],['dem','標高データ（国土地理院）','回'],['pose','骨格の読み取り','回'],['rec','道のりの撮影','回'],['file','ファイルの貼り付け・添付','個']];
+const USEROWS=[['ai','AI（Claude）に頼んだ回数','回'],['aiIn','　AIに送った文字数','字'],['aiOut','　AIから返ってきた文字数','字'],['aiImg','　AIに送った画像','枚'],['tts','読み上げ','回'],['dic','音声入力','回'],['pose','骨格の読み取り','回'],['file','ファイルの貼り付け・添付','個']];
 async function usePanel(){const p=$('#p-use');if(!p)return;let est=null;try{est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null}catch(e){}const L=useLocal(),M=useMem();
   const pct=est&&est.quota?Math.min(100,est.usage/est.quota*100):null,lp=Math.min(100,L.all/(5*1048576)*100);
   p.innerHTML=`<div class="grp"><div class="body usebox"><div class="usev">${est?fmtB(est.usage):'不明'}</div><div class="usesub">${est&&est.quota?'上限 約'+fmtB(est.quota):'このブラウザでは分かりません'}</div><div class="usebar"><i style="width:${pct||0}%"></i></div></div><div class="lab">保存容量（全体）</div></div>
     <div class="grp"><div class="body usebox"><div class="usev ${lp>80?'usewarn':''}">${Math.round(lp)}%</div><div class="usesub">${fmtB(L.all)} ／ 約5MB</div><div class="usebar"><i style="width:${lp}%;${lp>80?'background:#d13438':''}"></i></div></div><div class="lab">下書き用の保存場所</div></div>
     <div class="grp"><div class="body usebox"><div class="usev">${M?fmtB(M.used):'—'}</div><div class="usesub">${M?'上限 約'+fmtB(M.limit):'このブラウザでは分かりません'}</div></div><div class="lab">メモリ（いま）</div></div>
     <div class="grp"><div class="body usebox"><div class="usev">${USE.sum('ai','today')}回</div><div class="usesub">今月 ${USE.sum('ai','month')}回</div></div><div class="lab">AI（今日）</div></div>
-    <div class="grp"><div class="body usebox"><div class="usev">${USE.sum('tile','today')+USE.sum('dem','today')+USE.sum('pose','today')}回</div><div class="usesub">地図・標高・骨格など</div></div><div class="lab">外部サービス（今日）</div></div>
+    <div class="grp"><div class="body usebox"><div class="usev">${USE.sum('pose','today')}回</div><div class="usesub">骨格の読み取り</div></div><div class="lab">外部サービス（今日）</div></div>
     <div class="grp"><div class="body"><button class="big" id="useMore"><span class="ms">monitoring</span>詳しく<br>見る</button><button class="big" id="useRef"><span class="ms">refresh</span>更新</button></div><div class="lab">使用状況</div></div>`;
   $('#useMore').onclick=useDetail;$('#useRef').onclick=()=>{usePanel();toast('更新しました')}}
 async function useDetail(){dialog('使用状況（詳しく）','<div id="useD" class="used">調べています…</div>',[['記録を消す',()=>dialog('使用回数の記録を消す','AIや外部サービスの使用回数の記録を消しますか？（文書や絵は消えません）',[['キャンセル'],['消す',()=>{USE.reset();usePanel();toast('使用回数の記録を消しました')},1]])],['閉じる',null,1]]);
@@ -23330,7 +22932,7 @@ async function useDetail(){dialog('使用状況（詳しく）','<div id="useD" 
   const tr=(a,b,c='')=>`<tr><th>${a}</th><td>${b}</td>${c!==null?`<td>${c}</td>`:''}</tr>`;
   let h=`<h4>保存容量（この端末のブラウザの中）</h4><table class="uset">${tr('全体',est?`${fmtB(est.usage)} ／ 上限 約${fmtB(est.quota)}`:'このブラウザでは分かりません','')}
     ${L.rows.map(([n,s])=>tr('　'+n,fmtB(s),'下書き用の場所')).join('')}
-    ${tr('　マップファイルの写真',`${fmtB(I.photos)}（${I.np}枚）`,'')}${tr('　道のりの動画',`${fmtB(I.videos)}（${I.nv}本）`,'')}${tr('　道のりの位置・向きの記録',fmtB(I.routes*2),'')}
+    ${I.np||I.nv||I.nm?tr('　前の版のマップのデータ',`${fmtB(I.photos+I.videos+I.routes*2)}（写真${I.np}枚・動画${I.nv}本）`,''):''}
     ${C?tr('　アプリ本体と部品の保存（ネットなしで使うため）',`${fmtB(C.s)}（${C.n}個）`,''):''}</table>
     <p class="usenote">最後のバックアップ：${(()=>{const b=+localStorage.getItem(BAKKEY)||0;return b?new Date(b).toLocaleString('ja-JP'):'まだしていません（「ファイル」→「まとめてバックアップ」）'})()}<br>文書の本体は大きな保存場所に入れ、「下書き用の場所」（約5MB）には控えを置いています（いま ${fmtB(L.all)}）。控えが入りきらない大きな文書も、文書の本体は保存されます。${per===false?'<br>このブラウザは、容量が足りなくなると保存したデータを消すことがあります。<button type="button" class="btn" id="usePer">消されにくくする</button>':per?'<br>このブラウザでは、保存したデータが消されにくい設定になっています。':''}</p>
     <h4>この文書</h4><table class="uset">${tr('文字数',D.chars.toLocaleString()+' 字','')}${tr('画像',`${D.n}枚（${fmtB(D.img)}）`,'')}${tr('添付ファイル',`${D.na}個（${fmtB(D.att)}）`,'')}${tr('文書全体の大きさ',fmtB(D.html),'')}</table>
@@ -23338,7 +22940,7 @@ async function useDetail(){dialog('使用状況（詳しく）','<div id="useD" 
     <h4>通信量（今回開いてから）</h4><table class="uset">${tr('合計',fmtB(N.s),'')}${Object.entries(N.by).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>tr('　'+esc(k),fmtB(v),'')).join('')}</table>
     <h4>外部サービスの許可</h4><table class="uset">${Object.entries(SVCS).map(([id,S])=>{const v=SVC.state(id);const lab=v==='always'?'許可（次から聞かない）':v==='never'?'使わない':v==='once'?'今回だけ許可':v==='no'?'今回は使わない':'まだ聞いていません';return`<tr><th>${esc(S.n)}<br><small>${esc(SVCFEE[S.fee])}</small></th><td>${lab}</td><td>${v?`<button type="button" class="btn" data-svcr="${id}">取り消す</button>`:''}${v!=='never'?`<button type="button" class="btn" data-svcn="${id}">使わない</button>`:''}</td></tr>`}).join('')}</table><p class="usenote">外部のサービスは、初めて使う前に「何を送るか」と料金を確認します。<b>有料のサービスを使う機能では、使うたびに必ず許可を確認します</b>（いまのPortriumには有料のサービスはありません）。ソフトの部品とフォントは、開いたときにjsDelivr・cdnjs・Google Fonts（いずれも無料）から読み込みます。</p>
     <h4>AI・外部サービスの使用回数</h4><table class="uset"><tr><th></th><td><b>今日</b></td><td><b>今月</b></td></tr>${USEROWS.map(([k,n,u])=>tr(n,USE.sum(k,'today').toLocaleString()+' '+u,USE.sum(k,'month').toLocaleString()+' '+u)).join('')}</table>
-    <p class="usenote">回数はこの端末のPortriumで数えたものです（${USE.since()} から）。Claudeの利用上限や残りは、Portriumからは分かりません。claude.ai の「設定」の使用状況で確かめてください。地図の画像は OpenStreetMap と国土地理院、標高は国土地理院の無料のサービスを使っています。短い時間に大量に使うと、一時的に使えなくなることがあります。</p>`;
+    <p class="usenote">回数はこの端末のPortriumで数えたものです（${USE.since()} から）。Claudeの利用上限や残りは、Portriumからは分かりません。claude.ai の「設定」の使用状況で確かめてください。</p>`;
   box().innerHTML=h;$$('#useD [data-svcr]').forEach(b=>b.onclick=()=>{SVC.reset(b.dataset.svcr);toast('取り消しました。次に使うときに、もう一度確認します');useDetail()});$$('#useD [data-svcn]').forEach(b=>b.onclick=()=>{SVC.set(b.dataset.svcn,'never');toast('このサービスは使わない設定にしました');useDetail()});
   if($('#usePer'))$('#usePer').onclick=async()=>{try{const ok=await navigator.storage.persist();toast(ok?'消されにくい設定にしました':'ブラウザが許可しませんでした（ホーム画面に追加したアプリやよく使うサイトなら許可されやすくなります）',6000);useDetail()}catch(e){}};
   try{if(navigator.getBattery){const b=await navigator.getBattery();const r=$('#useBat');if(r){r.style.display='';r.innerHTML=`<th>電池</th><td>${Math.round(b.level*100)}%${b.charging?'（充電中）':''}</td><td></td>`}}}catch(e){}}
@@ -23374,17 +22976,17 @@ async function bakMake(withVideo){await libsReady();if(!window.JSZip){toast('部
     for(const r of await rtAll()){const {video,...rest}=r;let vf=null;if(withVideo&&video){vf=`videos/${r.id}.${/mp4/.test(r.mime)?'mp4':'webm'}`;z.file(vf,video);man.videos++}z.file(`routes/${r.id}.json`,JSON.stringify({...rest,videoFile:vf}));man.routes++}}catch(e){}
   z.file('manifest.json',JSON.stringify(man));const blob=await z.generateAsync({type:'blob'});const d=new Date();$('#toast').classList.remove('on');
   const ok=await saveFile(`Portrium_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.portriumbak`,blob);
-  if(ok!==false){try{localStorage.setItem(BAKKEY,String(Date.now()))}catch(e){}dialog('バックアップしました',`文書 ${man.docs} 件、マップファイル ${man.maps} 件、写真 ${man.photos} 枚${withVideo?`、動画 ${man.videos} 本`:''}、マイ挿絵・手書きフォント・設定を1つのファイル（${fmtB(blob.size)}）にまとめました。<br><br>このファイルは、パソコンやクラウドなど、<b>このブラウザの外</b>に置いておいてください。ブラウザのデータが消えても、「バックアップから戻す」で元に戻せます。`,[['OK',null,1]])}}
-function bakAsk(){let hasV=false;rtAll().then(rs=>{hasV=rs.some(r=>r.video)}).catch(()=>{}).finally(()=>{if(hasV)dialog('まとめてバックアップ','道のりの動画も入れますか？動画を入れるとファイルが大きくなります（入れなくても、道のり・向き・高さ・写真は残ります）。',[['キャンセル'],['動画なし',()=>bakMake(false)],['動画も入れる',()=>bakMake(true),1]]);else bakMake(false)})}
+  if(ok!==false){try{localStorage.setItem(BAKKEY,String(Date.now()))}catch(e){}dialog('バックアップしました',`文書 ${man.docs} 件${man.maps?`、前の版のマップ ${man.maps} 件（写真 ${man.photos} 枚${withVideo?`、動画 ${man.videos} 本`:''}）`:''}、マイ挿絵・手書きフォント・設定を1つのファイル（${fmtB(blob.size)}）にまとめました。<br><br>このファイルは、パソコンやクラウドなど、<b>このブラウザの外</b>に置いておいてください。ブラウザのデータが消えても、「バックアップから戻す」で元に戻せます。`,[['OK',null,1]])}}
+function bakAsk(){let hasV=false;rtAll().then(rs=>{hasV=rs.some(r=>r.video)}).catch(()=>{}).finally(()=>{if(hasV)dialog('まとめてバックアップ','前の版で作ったマップに動画があります。動画も入れますか？動画を入れるとファイルが大きくなります。',[['キャンセル'],['動画なし',()=>bakMake(false)],['動画も入れる',()=>bakMake(true),1]]);else bakMake(false)})}
 async function bakRestore(f){try{await libsReady();if(!window.JSZip)throw 0;const z=await JSZip.loadAsync(f);const man=JSON.parse(await z.file('manifest.json').async('string'));if(man.format!=='beyondbak')throw 0;
-  dialog('バックアップから戻す',`${new Date(man.date).toLocaleString('ja-JP')} のバックアップです（文書 ${man.docs} 件、マップファイル ${man.maps} 件）。<br><br>いまのデータに<b>付け足して</b>戻します。同じ文書が両方にあるときは、新しいほうを残します。いまのデータは消えません。`,[['キャンセル'],['戻す',async()=>{toast('戻しています…',30000);let nd=0,nm=0;
+  dialog('バックアップから戻す',`${new Date(man.date).toLocaleString('ja-JP')} のバックアップです（文書 ${man.docs} 件${man.maps?`、前の版のマップ ${man.maps} 件`:''}）。<br><br>いまのデータに<b>付け足して</b>戻します。同じ文書が両方にあるときは、新しいほうを残します。いまのデータは消えません。`,[['キャンセル'],['戻す',async()=>{toast('戻しています…',30000);let nd=0,nm=0;
     for(const fn of Object.keys(z.files).filter(n=>/^docs\/.+\.json$/.test(n))){const d=JSON.parse(await z.file(fn).async('string'));const cur=await docsGet(d.id).catch(()=>null);if(!cur||(d.t||0)>(cur.t||0)){await docsPut(d);nd++}}
     const loc=JSON.parse(await z.file('local.json').async('string')||'{}');
     for(const [k,v] of Object.entries(loc)){if(k===KEY||k===KEY+'-cur')continue;try{if(k===KEY+'-arts'){const a=JSON.parse(v||'[]'),b=JSON.parse(localStorage.getItem(k)||'[]');const ids=new Set(b.map(x=>x.id));localStorage.setItem(k,JSON.stringify(b.concat(a.filter(x=>!ids.has(x.id)))))}else if(localStorage.getItem(k)==null)localStorage.setItem(k,v)}catch(e){}}
     for(const fn of Object.keys(z.files).filter(n=>/^routes\/.+\.json$/.test(n))){const r=JSON.parse(await z.file(fn).async('string'));const vf=r.videoFile;delete r.videoFile;r.video=vf&&z.file(vf)?new Blob([await z.file(vf).async('arraybuffer')],{type:r.mime||'video/webm'}):null;if(!await rtGetR(r.id).catch(()=>null))await rtPut(r)}
     for(const fn of Object.keys(z.files).filter(n=>/^maps\/.+\.json$/.test(n))){const m=JSON.parse(await z.file(fn).async('string'));if(await mfGet(m.id).catch(()=>null))continue;for(const it of m.items||[]){if(it.file){it.blob=z.file(it.file)?new Blob([await z.file(it.file).async('arraybuffer')],{type:'image/jpeg'}):null;delete it.file}}await mfPut(m);nm++}
     try{const cd=DOCS.cur&&await docsGet(DOCS.cur);if(!cd||cd.html===SAMPLE||(cd.html||'').replace(/\s/g,'')===String(SAMPLE).replace(/\s/g,'')){if(cd)await docsDel(cd.id);localStorage.removeItem(KEY+'-cur');localStorage.removeItem(KEY)}}catch(e){}
-    $('#toast').classList.remove('on');dialog('戻しました',`文書 ${nd} 件、マップファイル ${nm} 件を戻しました。マイ挿絵や設定を反映するため、画面を読み込み直します。`,[['読み込み直す',()=>location.reload(),1]])},1]])}
+    $('#toast').classList.remove('on');dialog('戻しました',`文書 ${nd} 件${nm?`、前の版のマップ ${nm} 件`:''}を戻しました。マイ挿絵や設定を反映するため、画面を読み込み直します。`,[['読み込み直す',()=>location.reload(),1]])},1]])}
   catch(e){dialog('戻せませんでした','Portriumのバックアップファイル（.portriumbak）を選んでください。',[['OK',null,1]])}}
 function bakRemind(){try{const last=+localStorage.getItem(BAKKEY)||0,shown=+localStorage.getItem(BAKKEY+'-r')||0;const day=864e5;if(Date.now()-shown<day)return;
   docsAll().then(all=>{if(all.length<1)return;const edited=all.some(d=>(d.t||0)>last);if(edited&&Date.now()-last>14*day){localStorage.setItem(BAKKEY+'-r',String(Date.now()));setTimeout(()=>toast(last?'2週間以上バックアップしていません。「ファイル」→「まとめてバックアップ」で、データをファイルに残せます':'文書はこのブラウザの中にだけ保存されています。「ファイル」→「まとめてバックアップ」で、ファイルに残しておくと安心です',8000),4000)}}).catch(()=>{})}catch(e){}}
@@ -23913,8 +23515,6 @@ try{Object.assign(T,JSON.parse(localStorage.getItem(KEY+'-tr')||'{}'))}catch(e){
 /* ---------- 外部サービスの利用確認（初めて使う前に許可を聞く。有料のものは毎回聞く） ---------- */
 const SVCS={
   claude:{n:'Claude（AI）',who:'Anthropic',fee:'plan',sends:'頼んだ文章、選んだ部分や文書の内容、送った画像',why:'AIチャット・要約・校正・翻訳・表づくりなど'},
-  osm:{n:'OpenStreetMap（地図の画像）',who:'OpenStreetMap財団',fee:'free',sends:'表示している地図の範囲（場所が分かります）',why:'道のりマップの背景'},
-  gsi:{n:'国土地理院（地図の画像・標高）',who:'国土地理院',fee:'free',sends:'表示している地図の範囲、歩いた場所や写真の場所の緯度・経度',why:'地理院地図の背景と、高低差の計算'},
   mp:{n:'骨格読み取りAIの部品（jsDelivr）',who:'jsDelivr／Google（MediaPipe）',fee:'free',sends:'なし（部品を受け取るだけで、写真は送りません。読み取りはこの端末の中で行います）',why:'人体アングル'}};
 const SVCFEE={free:'無料',plan:'claude.aiのプランの範囲（追加料金はかかりませんが、プランの使用量に数えられます）',paid:'有料'};
 var SVC=(function(){const K=KEY+'-svc';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}const ses={},pend={};
@@ -24552,17 +24152,15 @@ AIチャット：広い画面では右側（初期は幅の約30%）にAIのチ�
 ・手書き文字（挿入タブの「手書き文字」）：作りたい文字を追加し（「一式を追加」でひらがな・数字など）、マウスや指で1文字ずつ描く（1画戻す・消す・ペンの太さ・前／次の文字）。「フォントを登録」で自分の手書きフォントを作り、フォントの一覧の「手書き」から選べる（文字を選んで「選んだ文字にこのフォントを使う」でも可）。描いていない文字はふつうのフォントで表示。描いた文字はブラウザに保存され次回も使える。「フォントを書き出す（.otf）」でフォントのファイルとして保存し、パソコンにインストールできる。「今の絵を画像として挿入」で描いた絵を画像として文書に入れる。画面とPDFでは手書きのまま出るが、Word形式で渡した相手のパソコンにはこのフォントがないため置き換わる。
 ・お絵かき（挿入タブの「お絵かき（漫画・挿絵）」）：道具はペン、消しゴム、直線、スプレー、四角、丸、塗りつぶし、文字（縦書き・横書き、大きさ、書体、手書きフォントも可）、移動（レイヤーごと動かす）、コマ枠、吹き出し（ふつう・叫び・考え中、中にセリフ）、トーン（網点の四角・丸）、集中線（中心からドラッグ）。用紙は横長・縦長（漫画1ページ）・正方形、「コマ割りを入れる」で4コマ・2×2・3段・大ゴマ＋2コマ。レイヤーは追加・複製・削除・上へ・下へ、表示・非表示（目のマーク）、ロック（鍵）、透明度、名前の変更（ダブルクリック）、「写真を下絵にする」。戻す・やり直し、このレイヤーを消す、背景を白にする。名前を付けて「マイ挿絵に登録」すると一覧に並び、押すと文書に入る（何度でも）。一覧の「描き直す」や、文書の絵をクリックして「描き直す」で修正でき、登録し直すと文書の中の同じ絵も新しくなる。「PNGで書き出す」で画像として保存。描いた絵はブラウザに保存される。
 ・選択（お絵かきの「投げ縄」「四角で選ぶ」「点で囲む」）：範囲を囲むと上にボタンが出て、「中を消す」「外を消す」「囲んで動かす」「切り取り」「コピー」「貼り付け」「選択を解除」ができる。点で囲むは、点を打って最初の点を押す（またはダブルクリック）と閉じる。貼り付けた絵や動かす絵はドラッグで移動、右下の■で大きさ、「左右反転」もでき、「確定」で置く。選んでいるレイヤーの絵が対象。キーボードは Delete で中を消す、Ctrl+C／X／V、Enter で確定、Esc で解除。
-・外部サービスの許可：AI（Claude）、地図の画像（OpenStreetMap・国土地理院）、標高（国土地理院）、骨格読み取りAIの部品（jsDelivr）などの外部サービスは、初めて使う前に、使う機能・料金・送る情報・運営者を示して「使わない／今回だけ／許可する（次から聞かない）」を聞く。有料のサービスを使う機能は、使うたびに必ず許可を聞く（いまのPortriumには有料のサービスはない。Claudeはclaude.aiのプランの範囲で追加料金なし、使用量には数えられる）。許可は使用状況タブの「詳しく見る」の「外部サービスの許可」で取り消したり「使わない」にしたりできる。「使わない」にしても、ほかの機能はそのまま使える（地図は背景なし、標高はGPSの高さで代用）。
-・使用状況タブ（オリジナル機能の左）：保存容量（全体と上限）、下書き用の保存場所（約5MBまで。いっぱいになると自動保存できない）、いまのメモリ（Chrome・Edgeのみ）、今日のAIの回数、地図・標高・骨格などの外部サービスの回数。「詳しく見る」で、保存容量の内訳（下書きの文書・マイ挿絵・手書きフォント・設定、マップの写真・道のりの動画・位置の記録、アプリ本体の保存）、この文書の文字数・画像・添付ファイルの大きさ、メモリ・端末のメモリ・CPU・電池、今回開いてからの通信量、AI（回数・送った文字数・返ってきた文字数・画像）と読み上げ・音声入力・地図の画像・標高データ・骨格の読み取り・道のりの撮影・ファイルの貼り付けの今日と今月の回数。「消されにくくする」でブラウザに保存データを残すよう頼める。「記録を消す」で回数の記録を消せる。Claudeの利用上限や残りはPortriumからは分からない（claude.aiの設定の使用状況で確認）。
+・外部サービスの許可：AI（Claude）、骨格読み取りAIの部品（jsDelivr）などの外部サービスは、初めて使う前に、使う機能・料金・送る情報・運営者を示して「使わない／今回だけ／許可する（次から聞かない）」を聞く。有料のサービスを使う機能は、使うたびに必ず許可を聞く（いまのPortriumには有料のサービスはない。Claudeはclaude.aiのプランの範囲で追加料金なし、使用量には数えられる）。許可は使用状況タブの「詳しく見る」の「外部サービスの許可」で取り消したり「使わない」にしたりできる。「使わない」にしても、ほかの機能はそのまま使える。
+・使用状況タブ（オリジナル機能の左）：保存容量（全体と上限）、下書き用の保存場所（約5MBまで。いっぱいになると自動保存できない）、いまのメモリ（Chrome・Edgeのみ）、今日のAIの回数、骨格の読み取りなど外部サービスの回数。「詳しく見る」で、保存容量の内訳（下書きの文書・マイ挿絵・手書きフォント・設定、アプリ本体の保存）、この文書の文字数・画像・添付ファイルの大きさ、メモリ・端末のメモリ・CPU・電池、今回開いてからの通信量、AI（回数・送った文字数・返ってきた文字数・画像）と読み上げ・音声入力・骨格の読み取り・ファイルの貼り付けの今日と今月の回数。「消されにくくする」でブラウザに保存データを残すよう頼める。「記録を消す」で回数の記録を消せる。Claudeの利用上限や残りはPortriumからは分からない（claude.aiの設定の使用状況で確認）。
 ・人体アングル（挿入タブ）：人物の写真を1〜2枚選び、「使ってよい写真であることを確認しました」にチェックを入れて「骨格を読み取って人形にする」を押すと、AI（MediaPipe Pose）が関節の位置を読み取り、その人の体型（手足の長さ）とポーズのデッサン人形を作る（ポーズは写真1、手足の長さは2枚の平均）。写真なしでも標準の立ちポーズの人形で使える。アングルのボタン（正面・斜め前・横・後ろ・仰角（あおり）・強い仰角・俯瞰・鳥瞰・真上）、スライダー（周りの角度、見上げる⇔見下ろす、レンズ14〜200mm、頭身2〜9）、人形のドラッグで角度を変える。地面のマス目、アイレベル（目の高さ）の線、縦のパース線と消失点を表示。顔の向きは十字線で示す。「お絵かきの下絵にする」（薄く表示・ロック済みのレイヤー）、「画像を保存」、「文書に入れる」、「画像生成AIへの頼み方」（下絵と参考写真を使って推定画像を頼む日本語と英語の文章。コピーできる）。写真に写っていない手足は標準のポーズで補う。人形は写真のような見た目にはならない（体型・ポーズ・パースの参考）。写真の注意（最初に出どころを選ぶ）：自分で撮った写真・自作のデータは使える（人物は本人の了解を）。使用を許可された共有データ・フリー素材は許可や利用規約（商用利用・加工・AIへの入力・クレジット）の範囲で使える。ネットなどで見つけた画像は見本・参考資料としてだけ使える（人形を作るところまで。画像生成AIに渡す・描き写す・加工して使うのは不可。その場合、画像生成AIへの頼み方には写真を含めない）。他の人が撮った写真には撮影者の著作権、写っている人には肖像権がある。写真を画像生成AIに渡して人物の絵を作るのは「見本」ではなく「その人物を描く」ことになり、本人の了解が必要。写真は画面の中だけで使い、保存しない。
-・道のりマップ／マップファイル（挿入タブの「道のりマップ」）：写真や途切れた動画を「コマ」として1つのマップファイルにまとめ、1枚の局所マップ（半径1kmくらいまで）に重ねる。「新しいマップファイル」→「歩いて撮影」（動画＋GPS＋カメラの向き。撮影中は右下の「写真」ボタンで向き付きの写真も撮れる）、「写真を追加」（今までの写真。撮影場所・向き・日時を自動で読み取る。記録がない写真は「場所を決める」「向きを決める」で地図を押して決める）。地図にはコマの番号、動画の道のり（色分け）、写真の向きの扇形、縮尺、北の印。背景は OpenStreetMap／地理院地図（標準・航空写真・地形の凸凹）／背景なしを選べる。写真を開くと、向いている方角と「左手＝西・右手＝東・背後＝南」のような左右の方角、標高（国土地理院）、日時が出る（絵を描くときの部屋や建物の向きの確認に使える）。画角（写真のデータの35mm換算焦点距離から計算し、地図の扇形の幅に反映。Portriumで撮った写真は目安の値）とカメラの傾き（ほぼ水平・やや見上げ・見下ろしなど。Portriumで撮影したときに記録）も出るので、パースや画角の確認にも使える。マップ全体の範囲（半径）と、いちばん高い所・低い所・高低差・どちら側が高いかを表示。動画のコマを開くとナビ画面：動画と地図が連動し、カメラの向き・左右の方角・「あと約40mで右に曲がる」・高低差の断面図（登り・下り・いちばん急な所）、「進行方向を上にする」切り替え。「文書に入れる」（地図＋コマの説明＋写真）、「地図を画像で保存」、「マップファイルを書き出す」（.portriummap、動画を入れるか選べる）、「マップファイルを読み込む」、動画ごとの「GPXで書き出す」「動画を保存」。画面を消すと記録が止まる。1回最大20分。標高は日本国内でネットにつながっているときのみ（ほかはGPSの高さで代用、誤差大）。コンパスは鉄骨や車の近くでずれることがある。
-・文書の一覧とバックアップ（ファイル）：文書はブラウザの中に何件でも自動保存され、「ファイル」の「文書の一覧」で切り替え・複製・削除できる。「新規」は前の文書を残したまま新しい文書を作る。「開く」で読み込んだ.docxも新しい文書として一覧に加わる。「まとめてバックアップ」で、すべての文書・マイ挿絵・手書きフォント・設定・マップファイル（写真、動画は選べる）を1つのファイル（.portriumbak）に保存。「バックアップから戻す」で、いまのデータに付け足して戻す（同じ文書は新しいほうを残す）。2週間以上バックアップしていないと、ときどきお知らせが出る。ブラウザのデータを消すと文書も消えるので、バックアップのファイルはブラウザの外（パソコンやクラウド）に置く。
+・文書の一覧とバックアップ（ファイル）：文書はブラウザの中に何件でも自動保存され、「ファイル」の「文書の一覧」で切り替え・複製・削除できる。「新規」は前の文書を残したまま新しい文書を作る。「開く」で読み込んだ.docxも新しい文書として一覧に加わる。「まとめてバックアップ」で、すべての文書・マイ挿絵・手書きフォント・設定を1つのファイル（.portriumbak）に保存。「バックアップから戻す」で、いまのデータに付け足して戻す（同じ文書は新しいほうを残す）。2週間以上バックアップしていないと、ときどきお知らせが出る。ブラウザのデータを消すと文書も消えるので、バックアップのファイルはブラウザの外（パソコンやクラウド）に置く。
 ・ヘッダーとフッター（挿入タブ）：各ページの上と下に文字を入れる。{ページ}（ページ番号）{総ページ}{日付}{文書名}を使え、位置は左・中央・右。画面では1ページ目の上と最後の下に見本、印刷・PDF・Word・TeXではすべてのページに入る。
 ・目次（挿入タブ）：見出し1〜3から目次を作り、書き足すと自動で更新。項目を押すとその見出しへ移る。ページ番号は目安（Word形式で保存すると、Wordで開いたときに正しく更新される）。
 ・脚注（挿入タブ）：カーソルの位置に番号を入れ、文書の最後に脚注の文を並べる。番号は自動で振り直す。番号を押すと直す・削除できる。Word形式では本物の脚注になる。
 ・コメント（校閲タブ）：文字を選んで「新しいコメント」。黄色の部分を押すと読め、返信や「解決（コメントを消す）」ができる。「コメント一覧」から移動できる。Word形式で保存するとWordのコメントになる。名前は「名前」で決める。
 ・変更履歴（校閲タブ）：「変更を記録」を押した時点を元にして、その後の追加・削除・書き換えを記録する（日本語入力でも確実）。「変更を確認」で緑の下線（加えた所）と赤の取り消し線（消した所）を表示し、1か所ずつ「この変更を戻す」、「すべて戻す」、「すべて確定して記録を終える」ができる。「Word形式で保存（変更履歴つき）」で、Wordの変更履歴として渡せる（書き換えた段落の書式は簡単になる）。
-・マップファイルの書き出しと位置情報：書き出す前に、撮影地点・道のり・日時が入っていることを知らせる。「場所を隠して書き出す」を選ぶと、前後左右・方角・距離・高低差の関係は残したまま本当の緯度・経度・標高を消し（高さは最初の地点を0mとした差）、写真に入っている位置情報（EXIF）も消す。背景の地図は出なくなる。「日付と時刻も消す」も選べる。写真や動画に映った景色からも場所が分かることがあるので、渡す前に確かめる。
 ・表示する機能（表示タブ）：使わない機能をリボンから隠せる（機能は消えない）。「かんたん」はよく使う機能だけ、「すべて」は全部。タブごと・ボタンごとに選べる。「はじめての案内」で最初の説明をもう一度見られる。重い部品（Word・PDF・画像化など）は画面が出てから読み込むので、開くのが速い。
 ・更新のお知らせ（ファイル）：新しく入った機能といまの版を見られる。新しい版で開いたときは自動で知らせる。スマホ版（ホームに追加）は、新しい版が届くと「読み込み直す」ボタンが出る。
 ・不具合を報告（ファイル）：起きたこと・していたことを書き、端末の情報（版・ブラウザ・画面・メモリ・保存容量・最近のエラー）を付けてまとめる。文書の中身・名前・写真・位置情報は入らない。自動では送らず、メールにする・コピー・ファイルに保存から選ぶ。
@@ -25049,7 +24647,7 @@ $('#cXAll').onclick=()=>saveXlsx([...ed.querySelectorAll('table')]);
 /* ---------- キーボード ---------- */
 document.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase(),m=e.ctrlKey||e.metaKey;
-  if(e.key==='Escape'){const open=['#dlg','#texP','#ipP','#fxP','#hwP','#orP','#mirP','#padP','#drP','#ppP','#rtP','#hbP','#file','#findBar'].map(s=>$(s)).filter(x=>x.classList.contains('on'));if(open.length){e.preventDefault();open.forEach(x=>x.classList.remove('on'))}}
+  if(e.key==='Escape'){const open=['#dlg','#texP','#ipP','#fxP','#hwP','#orP','#mirP','#padP','#drP','#ppP','#hbP','#file','#findBar'].map(s=>$(s)).filter(x=>x.classList.contains('on'));if(open.length){e.preventDefault();open.forEach(x=>x.classList.remove('on'))}}
   if(!m)return;
   const map={s:()=>saveDocx(),o:()=>FILE.open(),p:()=>FILE.print(),f:()=>openFind(false),h:()=>openFind(true),e:()=>exec('justifyCenter'),l:()=>exec('justifyLeft'),r:()=>exec('justifyRight'),j:()=>exec('justifyFull'),']':()=>stepSize(1),'[':()=>stepSize(-1)};
   if(k==='enter'&&inEd(e.target)){e.preventDefault();$('#pbBtn').onclick();return}
@@ -25076,7 +24674,7 @@ document.fonts&&document.fonts.ready.then(()=>{setZoom(zoom);stats()});
 docsInit().then(bakRemind);
 /* ---------- 表示の整理（よく使う機能だけ出す）と、はじめての案内 ---------- */
 const UIK=KEY+'-ui';
-const UI_EASY={tabs:['calc','tex','use'],items:['padBtn','hwBtn','rtBtn','hbBtn','imgPpBtn','imgFxBtn','fileAttBtn','trkBtn','trkRvBtn','meBtn','symBtn','fnBtn','tocBtn']};
+const UI_EASY={tabs:['calc','tex','use'],items:['padBtn','hwBtn','hbBtn','imgPpBtn','imgFxBtn','fileAttBtn','trkBtn','trkRvBtn','meBtn','symBtn','fnBtn','tocBtn']};
 function uiTabName(t){const b=document.querySelector(`#tabs [data-tab="${t}"]`);return b?b.textContent.replace(/^\S+\s(?=\S)/,m=>/[a-z_]/.test(m)?'':m).trim():t}
 function uiList(){const out=[];$$('#tabs [data-tab]').forEach(b=>{const t=b.dataset.tab;if(['file','home','ai','view'].includes(t))return;const P=$('#p-'+t);
   const tab={t,name:b.textContent.replace(/(monitoring|stars)\s*/,'').trim(),items:[]};
@@ -25101,7 +24699,7 @@ function uiOpen(){const c=uiGet()||{tabs:[],items:[]};const L0=uiList();
 const INTRO=[
  ['ようこそ Portrium へ','edit_document','白い紙に、そのまま文字を書きはじめられます。書いた内容は<b>この端末の中に自動で保存</b>されるので、保存ボタンを押し忘れても消えません。<br><br>文書はいくつでも作れます（「ファイル」→「文書の一覧」）。'],
  ['保存・印刷・送る','save','<b>ファイル</b>タブから、Word形式（.docx）・PDF・印刷・メールで送る、ができます。<br>ブラウザのデータを消すと文書も消えるので、ときどき「ファイル」→<b>まとめてバックアップ</b>で1つのファイルにしておくと安心です。'],
- ['オリジナル機能','stars','<b>オリジナル機能</b>タブには、手書き文字・お絵かき・道のりマップ・人体アングルなど、Portriumならではの機能が並んでいます。'],
+ ['オリジナル機能','stars','<b>オリジナル機能</b>タブには、手書き文字・お絵かき・人体アングルなど、Portriumならではの機能が並んでいます。'],
  ['画面の見やすさを選ぶ','tune','機能がたくさんあるので、最初は<b>かんたん</b>表示もおすすめです。あとから「表示」タブの<b>表示する機能</b>でいつでも変えられます。<br>分からないときは、右上の <b>？</b> で使い方を探せます。']];
 function introOpen(i=0){const [t,ic,b]=INTRO[i];const last=i===INTRO.length-1;
   dialog(t,`<div class="intro"><span class="ms">${ic}</span><div>${b}</div></div><div class="introdots">${INTRO.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`,
@@ -25111,8 +24709,9 @@ function introDone(){try{localStorage.setItem(KEY+'-intro','1')}catch(e){}}
 $('#uiBtn').onclick=uiOpen;$('#introBtn').onclick=()=>introOpen(0);
 uiApply();
 /* ---------- 更新のお知らせ と 不具合の報告 ---------- */
-const APP_VER='1.7';
+const APP_VER='1.8';
 const CHANGES=[
+ ['1.8','2026-12-19',['道のりマップ・マップファイルの機能を外しました（使いにくかったため）。前に作ったマップのデータは消さず、「まとめてバックアップ」には入ります']],
  ['1.7','2026-12-16',['名前を「Portrium（ポートリウム）」に変更し、ロゴを「層になった P」（港のさざ波と、重なって集まる文書）に','マップファイルは .portriummap、バックアップは .portriumbak で保存（前の .beyondmap・.beyondbak も読み込めます）']],
  ['1.6','2026-12-16',['更新のお知らせ（この画面）と「不具合を報告」ボタン','表示する機能の整理（かんたん／すべて）と、はじめての案内','開くのが速くなりました（重い部品を後から読み込み）','マップファイルを書き出す前に位置情報の注意。「場所を隠して書き出す」も選べます','ヘッダー・フッター、目次、脚注、コメント、変更履歴']],
  ['1.5','2026-12-15',['文書をいくつでも保存できる「文書の一覧」と、まとめてバックアップ','使用状況タブ（保存容量・メモリ・AIや外部サービスの利用回数）','有料・外部サービスを使う前に、毎回の許可を確認']],
@@ -25337,14 +24936,12 @@ setTimeout(()=>{let seen=null;try{seen=localStorage.getItem(KEY+'-intro')}catch(
    ['読めない字を手書きで入力','読めない 読み方 わからない 漢字 手書き入力 手書きパッド 描いて入力','入力したい場所にカーソルを置き、「挿入」タブの「手書きで入力」を押して字を指で描き、「認識」を押します。端末に手書き認識がある場合は候補が出て、押すとその場に入ります。ない場合は、描いた字をAIアプリに送って調べられます。入れた字は前後の文字と同じ書体になります。'],
    ['ヘッダー・フッター・目次・脚注','ヘッダー フッター ページ番号 目次 脚注 注釈 総ページ','「挿入」タブの「ヘッダー フッター」で、各ページの上と下に文字を入れられます。{ページ}はページ番号、{総ページ}は総ページ数になり、PDF・Word形式・TeXではすべてのページに入ります。「目次」は見出し1〜3から作られ、書き足すと自動で更新されます。「脚注」はカーソルの位置に番号を入れ、文書の最後に脚注の文を並べます。'],
    ['コメント・変更履歴','コメント 校閲 変更履歴 記録 確定 戻す 書き換え','「校閲」タブで、文字を選んで「新しいコメント」を押すとコメントを付けられます。黄色の所を押すと読め、返信や解決ができます。「変更を記録」を押すと、その時点から先の追加・削除・書き換えを記録し、「変更を確認」で緑（加えた所）と赤（消した所）で見られます。1か所ずつ戻す、すべて確定する、Wordの変更履歴として保存する、ができます。'],
-   ['マップファイルと位置情報','マップファイル 書き出す 位置情報 場所 隠す 緯度 経度 プライバシー 自宅','マップファイルを書き出すときは、撮った場所・道のり・日時が入っていることを確認する画面が出ます。人に渡すときは「場所を隠して書き出す」を選ぶと、位置関係（前後左右・方角・距離・高低差）だけを残して、本当の緯度・経度・標高と写真の位置情報を消します。「日付と時刻も消す」も選べます。写っている景色からも場所が分かることがあるので注意してください。'],
    ['表示する機能・はじめての案内','表示 整理 かんたん 隠す 戻す ボタン 消えた タブ 案内 多すぎる','「表示」タブの「表示する機能」で、使わない機能をリボンから隠せます。「かんたん」はよく使う機能だけ、「すべて」は全部を出します。ボタンが見つからないときは、ここで隠れていないか確かめてください。「はじめての案内」で最初の説明をもう一度見られます。'],
    ['不具合の報告・更新のお知らせ','不具合 バグ 報告 おかしい 動かない 固まる エラー 更新 新しい 版 バージョン お知らせ','おかしな動きがあったときは「ファイル」→「不具合を報告」で、起きたことと端末の情報（版・ブラウザ・画面・最近のエラーなど。文書の中身は入りません）をまとめられます。自動では送られないので、メール・コピー・ファイル保存から選んでください。新しく入った機能は「ファイル」→「更新のお知らせ」で見られます。スマホ版は、新しい版が届くと「読み込み直す」ボタンが出ます。'],
    ['文書の一覧・バックアップ','文書 一覧 切り替え 新規 複製 削除 バックアップ 戻す 復元 消えた 保存','文書はこの端末のブラウザの中に何件でも自動で保存され、「ファイル」の「文書の一覧」で切り替えられます。「新規」を押しても前の文書は残ります。ブラウザのデータを消すと文書も消えるので、ときどき「ファイル」→「まとめてバックアップ」で1つのファイルに保存し、ブラウザの外に置いてください。「バックアップから戻す」で元に戻せます。'],
-  ['外部サービスの許可','許可 外部 サービス 有料 無料 料金 送る 地図 標高 取り消す','地図の背景（OpenStreetMap・国土地理院）や標高（国土地理院）などの外部サービスは、初めて使う前に、料金と送る情報を示して許可を聞きます。有料のサービスを使う機能では、使うたびに必ず許可を聞きます（いまは有料のサービスはありません）。許可は「使用状況」タブの「詳しく見る」で取り消したり、「使わない」にしたりできます。'],
-  ['使用状況','使用状況 容量 メモリ 保存 いっぱい 通信量 回数 電池','「使用状況」タブで、保存容量、下書き用の保存場所（約5MBまで）、メモリ、地図や標高などの外部サービスの使用回数が分かります。「詳しく見る」で内訳や、この文書の大きさ、通信量、電池も見られます。下書き用の場所がいっぱいに近いときは、文書をファイルに保存してください。'],
+  ['外部サービスの許可','許可 外部 サービス 有料 無料 料金 送る 取り消す','骨格を読み取るAIの部品やAI（Claude）などの外部サービスは、初めて使う前に、料金と送る情報を示して許可を聞きます。有料のサービスを使う機能では、使うたびに必ず許可を聞きます（いまは有料のサービスはありません）。許可は「使用状況」タブの「詳しく見る」で取り消したり、「使わない」にしたりできます。'],
+  ['使用状況','使用状況 容量 メモリ 保存 いっぱい 通信量 回数 電池','「使用状況」タブで、保存容量、下書き用の保存場所（約5MBまで）、メモリ、AIや骨格の読み取りなど外部サービスの使用回数が分かります。「詳しく見る」で内訳や、この文書の大きさ、通信量、電池も見られます。下書き用の場所がいっぱいに近いときは、文書をファイルに保存してください。'],
   ['人体アングル','人体 アングル デッサン人形 ポーズ 骨格 仰角 あおり 俯瞰 鳥瞰 パース 頭身 画角 人物','「挿入」タブの「人体アングル」で、人物の写真を1〜2枚選び、使ってよい写真であることを確認してチェックを入れ、「骨格を読み取って人形にする」を押すと、その人の体型とポーズのデッサン人形ができます。仰角・俯瞰・鳥瞰のボタンやスライダーで角度・レンズ・頭身を変え、「お絵かきの下絵にする」でなぞって描けます。写真は、最初に出どころを選びます。自分で撮った写真・自作のデータは使えます。許可を得た共有データやフリー素材は、その範囲で使えます。ネットなどで見つけた画像は、見本・参考資料としてだけ使えます（画像生成AIに渡したり、描き写したりはできません）。骨格を読み取るAIは、初めて使うときだけネットが必要です。'],
-  ['道のりマップ・マップファイル','道のり マップ 地図 ナビ 道順 歩く 撮影 GPS 位置 案内図 写真 向き 方角 標高 高低差 画角 パース 左右 コマ','「挿入」タブの「道のりマップ」で「新しいマップファイル」を作り、「歩いて撮影」（動画と道のりとカメラの向きを記録。撮影中は右下のボタンで写真も撮れます）や「写真を追加」（今までの写真の撮影場所と向きを読み取ります）で「コマ」を入れると、1枚の地図にまとまります。写真を開くと、向いている方角、左手・右手・背後の方角、画角、カメラの傾き、標高が出るので、絵を描くときの向きやパースの確認にも使えます。動画のコマを開くと、地図と連動したナビ画面と高低差のグラフが出ます。標高と地図の背景はネットにつながっているときだけ表示されます。'],
   ['ファイルの貼り付け（中身・添付）','ファイル 丸ごと 貼り付け 中身 取り込む ドラッグ ワード エクセル PDF CSV 挿入 添付 アイコン','ファイルの入れ方は2つあります。「挿入」タブの「ファイルの中身」は、中身を丸ごと文章・表・画像として入れます。「ファイルを添付」は、元のファイルをアイコンのまま文書にしまいます（1つ3MBまで）。アイコンを押すと、ファイルを保存して取り出したり、あとから中身を展開したりできます。パソコンでファイルをコピーして貼り付けたときは、どちらで入れるかを聞かれます。'],
   ['投げ縄で消す・文字の一部を消す','投げ縄 切り取り 切り抜き 選択 囲む 消す コピー 貼り付け 移動 文字を絵にする 一部 部分','お絵かきの「投げ縄」「四角で選ぶ」「点で囲む」で範囲を囲むと、上に「中を消す」「外を消す」「囲んで動かす」「切り取り」「コピー」「貼り付け」が出ます。文書の文字を一部だけ消したいときは、文字を選んで「ホーム」タブの「文字を絵にする」（鏡文字ボタンの右）を押すと、お絵かきが開くので消しゴムで消し、「マイ挿絵に登録」を押します。絵をタップして「文字に戻す」で元に戻せます。'],
   ['印刷の色（印刷プレビュー）','印刷 色味 プレビュー CMYK RGB 刷る 色校正 白黒 グレースケール モノクロ 2階調 コート紙 上質紙 新聞','お絵かきの「印刷の色を確かめる」か、文書の画像を押して出るバーの「印刷の色」で開きます。紙の種類（コート紙・上質紙・新聞用紙）と刷り方（カラー・白黒・モノクロ2階調）を選ぶと、刷ったときの色の予想が出ます。ピンクのしまは刷れない色です。「予想の画像を書き出す」で保存でき、文書の画像は白黒にも置き換えられます。目安なので、正確な色は印刷所の色校正で確かめてください。'],
